@@ -42,8 +42,10 @@ img{max-width:100%}
 /* ---------- En-tête ---------- */
 header{position:sticky;top:0;z-index:60;background:rgba(20,17,14,.86);backdrop-filter:blur(14px);border-bottom:1px solid rgba(201,162,75,.25)}
 .hwrap{max-width:1080px;margin:0 auto;padding:calc(var(--st) + 10px) 16px 10px;display:flex;align-items:center;gap:14px}
-.logo{font-family:'Playfair Display',serif;font-weight:900;font-size:20px;line-height:1.1;color:var(--creme);text-decoration:none}
-.logo span{display:block;font-family:'Jost',sans-serif;font-weight:500;font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--or)}
+.logo{font-family:'Playfair Display',serif;font-weight:900;font-size:20px;line-height:1.1;color:var(--creme);text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo .logo-txt span{display:block;font-family:'Jost',sans-serif;font-weight:500;font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--or)}
+.logo-img{display:none;width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid var(--or);flex:none}
+.tel-link{display:none}
 nav.mainnav{margin-left:auto;display:flex;gap:4px;align-items:center}
 nav.mainnav a{color:var(--creme2);text-decoration:none;font-weight:500;padding:10px 10px;border-radius:12px;font-size:15px}
 nav.mainnav a:hover{background:var(--noir3);color:var(--orclair)}
@@ -73,6 +75,8 @@ nav.mainnav a:hover{background:var(--noir3);color:var(--orclair)}
 .hero h1 em{font-style:italic;background:linear-gradient(92deg,#F3D98B,#C9A24B 55%,#9A7A2E);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p.sub{color:var(--creme2);font-size:19px;margin:0 auto 26px;max-width:520px}
 .hero-logo{display:block;width:128px;height:128px;object-fit:cover;border-radius:50%;border:3px solid var(--or);box-shadow:0 14px 34px rgba(0,0,0,.5),0 0 0 6px rgba(201,162,75,.15);margin:0 auto 20px;animation:logoIn .9s cubic-bezier(.22,1,.36,1) both}
+.hero-vis{display:none}
+.hero-logo-big{display:block;width:100%;max-width:460px;aspect-ratio:1;object-fit:cover;border-radius:50%;border:4px solid var(--or);box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 0 10px rgba(201,162,75,.14);animation:logoIn 1s cubic-bezier(.22,1,.36,1) both}
 @keyframes logoIn{from{opacity:0;transform:scale(.88) translateY(10px)}to{opacity:1;transform:none}}
 .hero .note{display:inline-flex;align-items:center;gap:8px;background:rgba(247,239,221,.07);border:1px solid rgba(201,162,75,.35);padding:8px 16px;border-radius:99px;font-weight:600}
 .hero .note .star{color:var(--orclair)}
@@ -145,10 +149,14 @@ section.bloc{max-width:1080px;margin:0 auto;padding:56px 16px 8px}
 .info-card h3{margin:0 0 10px;font-size:20px;color:var(--orclair)}
 .info-card p{margin:4px 0;color:var(--creme2)}
 .info-card .tel{font-size:22px;font-weight:700;color:var(--creme);text-decoration:none}
-.hrow{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dashed rgba(201,162,75,.18);color:var(--creme2)}
+/* Correctif horaires : jour à gauche, horaires à droite, jamais collés —
+   le nom du jour ne se replie pas et les horaires restent sur une ligne. */
+.hrow{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:7px 0;border-bottom:1px dashed rgba(201,162,75,.18);color:var(--creme2)}
 .hrow:last-child{border-bottom:none}
-.hrow b{color:var(--creme)}
+.hrow .hday{flex:none;font-weight:600;color:var(--creme)}
+.hrow b{color:var(--creme);text-align:right;font-weight:600;white-space:nowrap}
 .hrow.ferme{color:var(--muted)}
+.hrow.ferme b{color:var(--muted)}
 
 /* ---------- Assistant de réservation ---------- */
 .wizard{background:linear-gradient(180deg,#1E1912,var(--noir2));border:1px solid rgba(201,162,75,.35);border-radius:26px;padding:22px;box-shadow:var(--shadow)}
@@ -226,6 +234,10 @@ section.bloc{max-width:1080px;margin:0 auto;padding:56px 16px 8px}
 footer{margin-top:64px;border-top:1px solid rgba(201,162,75,.25);padding:30px 16px calc(var(--sb) + 30px);text-align:center;color:var(--muted)}
 footer .flogo{font-family:'Playfair Display',serif;font-size:22px;color:var(--creme)}
 footer .flogo-img{display:block;width:200px;max-width:70vw;height:auto;margin:0 auto}
+.fwrap{display:contents}
+.fcol h4{font-family:'Playfair Display',serif;color:var(--orclair);font-size:17px;margin:22px 0 6px}
+.fcol p{margin:4px 0}
+.fbot{margin-top:14px}
 .demo-tag{display:inline-block;margin-top:10px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;border:1px dashed rgba(201,162,75,.5);color:var(--orclair);padding:4px 12px;border-radius:99px}
 
 @media (max-width:640px){
@@ -237,6 +249,86 @@ footer .flogo-img{display:block;width:200px;max-width:70vw;height:auto;margin:0 
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   .reveal{opacity:1;transform:none}
+}
+
+/* =====================================================================
+   VERSION ORDINATEUR — à partir de 1024 px, le site devient un vrai site
+   pleine largeur (références : Sua Hair, salons premium). Toutes les règles
+   ci-dessous vivent dans des media queries min-width : la mise en page
+   mobile (~390 px) reste strictement identique à la version d'origine.
+   ===================================================================== */
+@media (min-width:1024px){
+  body{font-size:18px}
+  /* Barre de navigation supérieure fixe, pleine largeur */
+  .hwrap{max-width:1240px;padding:14px 32px}
+  .logo{font-size:23px}
+  .logo-img{display:block}
+  nav.mainnav{gap:6px}
+  nav.mainnav a{font-size:16px;padding:11px 14px}
+  .tel-link{display:inline-flex;align-items:center;font-weight:700;color:var(--orclair);text-decoration:none;padding:10px 12px;font-size:16px}
+  .tel-link::before{content:"☎";margin-right:7px;color:var(--or)}
+  /* Héros 2 colonnes pleine largeur */
+  .hero{padding:92px 32px 104px;text-align:left}
+  .hero .inner{max-width:1240px;display:grid;grid-template-columns:1.08fr .92fr;gap:64px;align-items:center}
+  .hero-txt .hero-logo{display:none}
+  .hero-vis{display:flex;justify-content:center}
+  .hero h1{font-size:clamp(56px,5.6vw,84px)}
+  .hero p.sub{margin:0 0 28px;font-size:21px;max-width:560px}
+  .hero .cta-row{justify-content:flex-start;margin-top:34px}
+  .hero .btn{padding:17px 30px;font-size:17px}
+  .orb.o1{width:480px;height:480px}
+  .orb.o2{width:400px;height:400px}
+  .orb.o3{width:200px;height:200px}
+  .marquee .track{font-size:19px}
+  /* Sections larges */
+  section.bloc{max-width:1240px;padding:76px 32px 12px}
+  .sec-head{margin-bottom:36px}
+  .sec-head h2{font-size:clamp(36px,3.6vw,50px)}
+  .cta-card{padding:30px 34px}
+  .cta-card b{font-size:32px}
+  .cta-card small{font-size:18px}
+  .cta-card .ic{width:68px;height:68px;font-size:33px}
+  .cats{grid-template-columns:repeat(6,1fr);gap:14px}
+  .cat{padding:22px 10px;font-size:16px}
+  .cat .ci{font-size:32px}
+  .chips{gap:12px}
+  .chip{padding:15px 20px;font-size:16px}
+  .svc-grid{grid-template-columns:repeat(3,1fr);gap:18px}
+  .svc{padding:26px}
+  .svc h3{font-size:23px}
+  .avis-box{padding:48px 40px}
+  .avis-box .big{font-size:84px}
+  .gal{grid-template-columns:repeat(3,1fr);gap:16px}
+  .tile{aspect-ratio:16/10;font-size:19px}
+  .infos{grid-template-columns:repeat(3,1fr);gap:18px}
+  .info-card{padding:28px}
+  /* Réservation : panneau large, étapes côte à côte */
+  .wizard{max-width:920px;margin:0 auto;padding:34px 40px}
+  .wpanel h3{font-size:28px}
+  #bookServices{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+  #bookServices .pick{margin-bottom:0}
+  .seg button{padding:15px 10px}
+  .dates{gap:10px}
+  .dbtn{padding:12px 2px;font-size:16px}
+  .slots{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+  .slot{padding:14px 4px}
+  .field input{padding:16px}
+  .rdv-card{padding:22px 24px}
+  /* Panneau récapitulatif : colonne centrée fixe sur desktop
+     (le slide-up depuis le bas reste le comportement mobile) */
+  .overlay{align-items:center;padding:32px}
+  .sheet{max-width:620px;max-height:88vh;border-radius:26px;border-bottom:1px solid rgba(201,162,75,.45);transform:translateY(28px) scale(.97);opacity:0;padding-bottom:26px}
+  .overlay.open .sheet{transform:none;opacity:1}
+  /* Pied de page en colonnes */
+  footer{padding:56px 32px 34px;text-align:left}
+  .fwrap{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;max-width:1240px;margin:0 auto}
+  footer .flogo-img{margin:0;width:220px}
+  .fcol h4{margin:4px 0 12px;font-size:18px}
+  .fbot{max-width:1240px;margin:36px auto 0;padding-top:20px;border-top:1px solid rgba(201,162,75,.18);text-align:center}
+}
+@media (min-width:1400px){
+  .svc-grid{grid-template-columns:repeat(4,1fr)}
+  .gal{grid-template-columns:repeat(3,1fr)}
 }
 </style>
 </head>
@@ -250,13 +342,15 @@ footer .flogo-img{display:block;width:200px;max-width:70vw;height:auto;margin:0 
 
 <header>
   <div class="hwrap">
-    <a class="logo" href="#accueil">Les ciseaux de Maëva<span>Ginestas</span></a>
+    <a class="logo" href="#accueil"><img class="logo-img" src="assets/logo-maeva-officiel.jpg" alt="" width="1179" height="1179" loading="eager" decoding="async"><span class="logo-txt">Les ciseaux de Maëva<span>Ginestas</span></span></a>
     <nav class="mainnav">
       <a href="#prestations">Prestations</a>
       <a href="#avis">Avis</a>
+      <a href="#galerie">Galerie</a>
       <a href="#infos">Infos</a>
       <a href="#mes-rendez-vous">Mes rendez-vous</a>
-      <a class="btn gold small keep" href="#reservation" style="color:#171106">Réserver</a>
+      <a class="tel-link" href="tel:+33468463707">04 68 46 37 07</a>
+      <a class="btn gold small keep" href="#reservation" style="color:#171106">Prendre rendez-vous</a>
     </nav>
   </div>
 </header>
@@ -265,14 +359,19 @@ footer .flogo-img{display:block;width:200px;max-width:70vw;height:auto;margin:0 
   <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
   <div id="particles"></div>
   <div class="inner">
-    <img class="hero-logo" src="assets/logo-maeva-officiel.jpg" alt="Les ciseaux de Maëva — enseigne du salon" width="1179" height="1179" loading="eager" decoding="async">
-    <div class="kicker">Salon de coiffure · Ginestas</div>
-    <h1>L’art de la coiffure,<br><em>en toute simplicité</em></h1>
-    <p class="sub">Réservez votre rendez-vous en ligne, sans créer de compte : choisissez vos prestations, votre jour, votre coiffeuse.</p>
-    <div class="note"><span class="star">★</span> <span>5,0 sur Google · 21 avis</span></div>
-    <div class="cta-row">
-      <a class="btn gold" href="#reservation">Prendre rendez-vous</a>
-      <a class="btn ghost" href="#prestations">Voir les prestations</a>
+    <div class="hero-txt">
+      <img class="hero-logo" src="assets/logo-maeva-officiel.jpg" alt="Les ciseaux de Maëva — enseigne du salon" width="1179" height="1179" loading="eager" decoding="async">
+      <div class="kicker">Salon de coiffure · Ginestas</div>
+      <h1>L’art de la coiffure,<br><em>en toute simplicité</em></h1>
+      <p class="sub">Réservez votre rendez-vous en ligne, sans créer de compte : choisissez vos prestations, votre jour, votre coiffeuse.</p>
+      <div class="note"><span class="star">★</span> <span>5,0 sur Google · 21 avis</span></div>
+      <div class="cta-row">
+        <a class="btn gold" href="#reservation">Prendre rendez-vous</a>
+        <a class="btn ghost" href="#prestations">Voir les prestations</a>
+      </div>
+    </div>
+    <div class="hero-vis">
+      <img class="hero-logo-big" src="assets/logo-maeva-officiel.jpg" alt="Les ciseaux de Maëva — enseigne du salon" width="1179" height="1179" loading="eager" decoding="async">
     </div>
   </div>
 </div>
@@ -359,7 +458,7 @@ footer .flogo-img{display:block;width:200px;max-width:70vw;height:auto;margin:0 
   </div>
 </section>
 
-<section class="bloc reveal">
+<section class="bloc reveal" id="galerie">
   <div class="sec-head"><div class="kicker">Galerie</div><h2>Le salon en images</h2><p>Les photos du salon arriveront bientôt.</p></div>
   <div class="gal">
     <div class="tile t1">L’espace coupe</div>
@@ -397,9 +496,32 @@ footer .flogo-img{display:block;width:200px;max-width:70vw;height:auto;margin:0 
 </section>
 
 <footer>
-  <div class="flogo"><img class="flogo-img" src="assets/logo.svg" alt="Les ciseaux de Maëva" width="640" height="240" loading="lazy" decoding="async"></div>
-  <p>4 rue de la Peyrade, 11120 Ginestas · <a href="tel:+33468463707">04 68 46 37 07</a></p>
-  <span class="demo-tag">Version de démonstration — données fictives</span>
+  <div class="fwrap">
+    <div class="fcol fbrand">
+      <div class="flogo"><img class="flogo-img" src="assets/logo.svg" alt="Les ciseaux de Maëva" width="640" height="240" loading="lazy" decoding="async"></div>
+      <p>Salon de coiffure à Ginestas, ouvert depuis le 20 avril 2026.<br>Réservation en ligne, sans compte.</p>
+    </div>
+    <div class="fcol">
+      <h4>Horaires</h4>
+      <p>Mardi – Vendredi<br>09 h 00 – 12 h 00 · 14 h 00 – 18 h 00</p>
+      <p>Samedi<br>09 h 00 – 14 h 00</p>
+      <p>Dimanche &amp; lundi : fermé</p>
+    </div>
+    <div class="fcol">
+      <h4>Contact</h4>
+      <p>4 rue de la Peyrade<br>11120 Ginestas</p>
+      <p><a href="tel:+33468463707">04 68 46 37 07</a></p>
+      <p>Instagram : <a href="https://www.instagram.com/lesciseauxdemaeva11/" target="_blank" rel="noopener">@lesciseauxdemaeva11</a></p>
+    </div>
+    <div class="fcol">
+      <h4>Le salon</h4>
+      <p><a href="#prestations">Nos prestations</a></p>
+      <p><a href="#reservation">Prendre rendez-vous</a></p>
+      <p><a href="#mes-rendez-vous">Mes rendez-vous</a></p>
+      <p><a href="#avis">Avis Google — 5,0 · 21 avis</a></p>
+    </div>
+  </div>
+  <div class="fbot"><span class="demo-tag">Version de démonstration — données fictives</span></div>
 </footer>
 
 <!-- Panneau récapitulatif (slide-up, façon Sua Hair) -->
@@ -617,7 +739,7 @@ function renderHours(){
   $('#hoursList').innerHTML = order.map(gd=>{
     const ranges = st.hours[String(gd)]||[];
     const txt = ranges.length ? ranges.map(r=>minToStr(r[0]).replace(':',' h ')+' – '+minToStr(r[1]).replace(':',' h ')).join(' · ') : 'Fermé';
-    return '<div class="hrow'+(ranges.length?'':' ferme')+'"><span>'+DAY_NAMES[gd]+'</span><b>'+txt+'</b></div>';
+    return '<div class="hrow'+(ranges.length?'':' ferme')+'"><span class="hday">'+DAY_NAMES[gd]+'</span><b>'+txt+'</b></div>';
   }).join('');
 }
 function renderNextSlots(){
