@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Gestion — Les ciseaux de Maëva</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icone-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/icone-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -34,6 +37,9 @@ a{color:var(--orclair)}
 .login-box{width:100%;max-width:380px;background:#211A10;border:1px solid rgba(201,162,75,.45);border-radius:26px;padding:34px 26px;text-align:center;animation:pop .5s cubic-bezier(.22,1.3,.36,1) both}
 @keyframes pop{from{opacity:0;transform:scale(.9) translateY(20px)}to{opacity:1;transform:none}}
 .login-box .sc{font-size:40px}
+.login-logo{display:block;width:104px;height:104px;object-fit:cover;border-radius:50%;border:3px solid var(--or);box-shadow:0 12px 28px rgba(0,0,0,.5),0 0 0 5px rgba(201,162,75,.14);margin:0 auto 8px;animation:logoIn .8s cubic-bezier(.22,1,.36,1) both}
+@keyframes logoIn{from{opacity:0;transform:scale(.88) translateY(8px)}to{opacity:1;transform:none}}
+.brand-logo{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid var(--or);flex:none;display:block}
 .login-box h1{font-size:27px;margin:8px 0 2px}
 .login-box p{color:var(--muted);margin:0 0 20px}
 .login-box input{width:100%;text-align:center;font-size:26px;letter-spacing:.5em;background:var(--noir);border:1.5px solid rgba(201,162,75,.4);border-radius:14px;padding:14px;color:var(--creme);margin-bottom:14px}
@@ -73,12 +79,12 @@ main{max-width:1180px;margin:0 auto;padding:22px 16px calc(var(--sb) + 40px)}
 .empty{color:var(--muted);border:1px dashed rgba(201,162,75,.35);border-radius:var(--radius);padding:22px;text-align:center}
 
 /* ---------- Planning du jour (grille façon Sua Hair) ---------- */
-.timeline-wrap{overflow-x:auto;border:1px solid var(--ligne);border-radius:var(--radius);background:var(--noir2)}
+.timeline-wrap{overflow-x:auto;overflow-y:hidden;border:1px solid var(--ligne);border-radius:var(--radius);background:var(--noir2)}
 .timeline{min-width:560px;display:grid;grid-template-columns:56px 1fr 1fr;position:relative}
 .tl-head{padding:12px;text-align:center;font-family:'Playfair Display',serif;font-size:18px;border-bottom:1px solid var(--ligne);background:#211A10;position:sticky;top:0;z-index:3}
 .tl-body{position:relative;border-left:1px solid rgba(201,162,75,.14)}
 .tl-hours{position:relative}
-.tl-hour{position:absolute;right:8px;transform:translateY(-50%);font-size:12px;color:var(--muted);font-weight:600}
+.tl-hour{position:absolute;right:8px;transform:translateY(-50%);font-size:12px;line-height:1.2;color:var(--muted);font-weight:600;white-space:nowrap}
 .tl-line{position:absolute;left:0;right:0;border-top:1px dashed rgba(201,162,75,.13)}
 .tl-pause{position:absolute;left:0;right:0;background:repeating-linear-gradient(45deg,rgba(201,162,75,.05) 0 8px,transparent 8px 16px);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12px;letter-spacing:.2em;text-transform:uppercase}
 .blk{position:absolute;left:6px;right:6px;border-radius:12px;padding:7px 10px;font-size:13.5px;line-height:1.3;overflow:hidden;cursor:pointer;border:1px solid rgba(0,0,0,.35);transition:transform .12s,box-shadow .12s;color:#171106}
@@ -142,7 +148,7 @@ footer{max-width:1180px;margin:0 auto;padding:0 16px calc(var(--sb) + 26px);colo
 <!-- ======== Connexion (code de démonstration) ======== -->
 <div id="login">
   <div class="login-box">
-    <div class="sc">✂</div>
+    <img class="login-logo" src="../assets/logo-maeva-officiel.jpg" alt="Les ciseaux de Maëva — enseigne du salon" width="1179" height="1179" loading="eager" decoding="async">
     <h1>Mon espace</h1>
     <p>Les ciseaux de Maëva — gestion du salon</p>
     <input id="codeInput" type="password" inputmode="numeric" autocomplete="off" placeholder="••••" maxlength="12" aria-label="Code d’accès">
@@ -156,6 +162,7 @@ footer{max-width:1180px;margin:0 auto;padding:0 16px calc(var(--sb) + 26px);colo
 <div id="app">
   <div class="topbar">
     <div class="row">
+      <img class="brand-logo" src="../assets/logo-maeva-officiel.jpg" alt="" width="1179" height="1179" loading="lazy" decoding="async">
       <div class="ttl">Les ciseaux de Maëva<span>Gestion du salon</span></div>
       <span style="flex:1"></span>
       <a class="btn small" href="../index.html">Voir le site clientes</a>
@@ -287,10 +294,10 @@ footer{max-width:1180px;margin:0 auto;padding:0 16px calc(var(--sb) + 26px);colo
    Branchement Supabase ultérieur : remplacer les méthodes de DB.
    ===================================================================== */
 const LS_KEYS = {
-  services: 'maevaWeb.services.v1',
-  appointments: 'maevaWeb.appointments.v1',
-  settings: 'maevaWeb.settings.v1',
-  myPhone: 'maevaWeb.myPhone.v1'
+  services: 'maevaWeb.services.v2',
+  appointments: 'maevaWeb.appointments.v2',
+  settings: 'maevaWeb.settings.v2',
+  myPhone: 'maevaWeb.myPhone.v2'
 };
 const STAFF = ['Maëva', 'Collègue'];
 const DAY_NAMES = ['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
@@ -336,18 +343,45 @@ function nextOpenISO(fromISO, settings){
   }
   return iso;
 }
+function demoOpenISO(fromISO, st, dir){
+  // Premier jour OUVERT à partir de fromISO, dans le sens dir (+1 / -1) :
+  // un RDV de démonstration ne tombe donc jamais un dimanche ni un lundi.
+  let iso = fromISO;
+  for(let i=0;i<40;i++){
+    const d = parseISO(iso);
+    if((st.hours[String(d.getDay())]||[]).length && !st.closures.includes(iso)) return iso;
+    iso = addDays(iso, dir);
+  }
+  return iso;
+}
+function demoFitStart(iso, preferred, duration, placed, staff, st){
+  // Garantit que [start, start+duration] tient ENTIÈREMENT dans une seule plage
+  // d'ouverture du jour : jamais pendant la pause 12 h-14 h, jamais après la
+  // fermeture (samedi 14 h inclus), jamais en chevauchement avec un autre RDV
+  // de démonstration de la même coiffeuse le même jour.
+  const ranges = (st.hours[String(parseISO(iso).getDay())]||[]);
+  const candidates = [preferred];
+  ranges.forEach(r=>{ candidates.push(r[0], r[1]-duration); });
+  for(const c of candidates){
+    if(!ranges.some(r=> c>=r[0] && c+duration<=r[1])) continue;
+    const clash = placed.some(p=> p.staff===staff && p.date===iso && c < p.start+p.duration && p.start < c+duration);
+    if(!clash) return c;
+  }
+  return ranges.length ? ranges[0][0] : preferred;
+}
 function seedAppointments(){
   const t = todayISO();
   const st = defaultSettings();
-  const d0 = nextOpenISO(t, st);
-  const d1 = nextOpenISO(addDays(d0,1), st);
-  let past = addDays(t,-1), guard=0;
-  while(guard++<40){ const d=parseISO(past); if((st.hours[String(d.getDay())]||[]).length) break; past=addDays(past,-1); }
+  const d0 = demoOpenISO(t, st, 1);
+  const d1 = demoOpenISO(addDays(d0,1), st, 1);
+  const past = demoOpenISO(addDays(t,-1), st, -1);
+  const placed = [];
+  const mk = o => { o.start = demoFitStart(o.date, o.start, o.duration, placed, o.staff, st); placed.push(o); return o; };
   return [
-    {id:'demo-1', firstName:'Exemple', lastName:'Camille', phone:'0600000001', email:'exemple.camille@exemple.fr', serviceIds:['coupe-femme'], staff:'Maëva', requestedStaff:'Maëva', date:d0, start:600, duration:45, status:'confirmed', reminded:false, createdAt:'demo'},
-    {id:'demo-2', firstName:'Exemple', lastName:'Nora', phone:'0600000002', email:'exemple.nora@exemple.fr', serviceIds:['coloration'], staff:'Collègue', requestedStaff:'Collègue', date:d0, start:870, duration:90, status:'pending', reminded:false, createdAt:'demo'},
-    {id:'demo-3', firstName:'Exemple', lastName:'Léa', phone:'0600000003', email:'exemple.lea@exemple.fr', serviceIds:['balayage'], staff:'Maëva', requestedStaff:'Sans préférence', date:d1, start:570, duration:120, status:'confirmed', reminded:false, createdAt:'demo'},
-    {id:'demo-4', firstName:'Exemple', lastName:'Camille', phone:'0600000001', email:'exemple.camille@exemple.fr', serviceIds:['brushing'], staff:'Maëva', requestedStaff:'Maëva', date:past, start:600, duration:30, status:'done', reminded:true, createdAt:'demo'}
+    mk({id:'demo-1', firstName:'Exemple', lastName:'Camille', phone:'0600000001', email:'exemple.camille@exemple.fr', serviceIds:['coupe-femme'], staff:'Maëva', requestedStaff:'Maëva', date:d0, start:600, duration:45, status:'confirmed', reminded:false, createdAt:'demo'}),
+    mk({id:'demo-2', firstName:'Exemple', lastName:'Nora', phone:'0600000002', email:'exemple.nora@exemple.fr', serviceIds:['coloration'], staff:'Collègue', requestedStaff:'Collègue', date:d0, start:870, duration:90, status:'pending', reminded:false, createdAt:'demo'}),
+    mk({id:'demo-3', firstName:'Exemple', lastName:'Léa', phone:'0600000003', email:'exemple.lea@exemple.fr', serviceIds:['balayage'], staff:'Maëva', requestedStaff:'Sans préférence', date:d1, start:570, duration:120, status:'confirmed', reminded:false, createdAt:'demo'}),
+    mk({id:'demo-4', firstName:'Exemple', lastName:'Camille', phone:'0600000001', email:'exemple.camille@exemple.fr', serviceIds:['brushing'], staff:'Maëva', requestedStaff:'Maëva', date:past, start:600, duration:30, status:'done', reminded:true, createdAt:'demo'})
   ];
 }
 
@@ -406,28 +440,30 @@ function renderAll(){
 
 /* ---------- Vue Aujourd'hui : planning en grille ---------- */
 const TL_START = 540, TL_END = 1080, TL_PX = 0.72; // 9 h → 18 h
+const TL_PAD = 14; // marge verticale : les libellés d'heures sont centrés sur leur trait (translateY(-50%)),
+// sans cette marge le 09:00 en haut et le 18:00 en bas sortaient de la grille et étaient tronqués.
 function renderToday(){
   const iso = $('#todayDate').value || todayISO();
   $('#todayDate').value = iso;
   $('#todayTitle').textContent = iso===todayISO() ? 'Aujourd’hui — '+fmtDate(iso) : fmtDate(iso);
   $('#statusLegend').innerHTML = STATUSES.map(s=>'<span class="badge '+s.k+'">'+s.l+'</span>').join('');
-  const height = (TL_END-TL_START)*TL_PX;
+  const height = (TL_END-TL_START)*TL_PX + TL_PAD*2;
   let html = '<div class="tl-head" style="grid-row:1"></div>' + STAFF.map(s=>'<div class="tl-head" style="grid-row:1">'+s+'</div>').join('');
   // colonne heures
   let hours = '';
   for(let m=TL_START;m<=TL_END;m+=60){
-    const top = (m-TL_START)*TL_PX;
+    const top = TL_PAD + (m-TL_START)*TL_PX;
     hours += '<div class="tl-hour" style="top:'+top+'px">'+minToStr(m)+'</div>';
   }
   html += '<div class="tl-hours" style="height:'+height+'px;grid-row:2">'+hours+'</div>';
   const dayAppts = DB.appointments().filter(a=>a.date===iso);
   STAFF.forEach(staff=>{
     let col = '';
-    for(let m=TL_START;m<TL_END;m+=60) col += '<div class="tl-line" style="top:'+((m-TL_START)*TL_PX)+'px"></div>';
+    for(let m=TL_START;m<TL_END;m+=60) col += '<div class="tl-line" style="top:'+(TL_PAD+(m-TL_START)*TL_PX)+'px"></div>';
     // zone pause 12 h - 14 h
-    col += '<div class="tl-pause" style="top:'+((720-TL_START)*TL_PX)+'px;height:'+((840-720)*TL_PX)+'px">Pause</div>';
+    col += '<div class="tl-pause" style="top:'+(TL_PAD+(720-TL_START)*TL_PX)+'px;height:'+((840-720)*TL_PX)+'px">Pause</div>';
     dayAppts.filter(a=>a.staff===staff).sort((a,b)=>a.start-b.start).forEach(a=>{
-      const top = (a.start-TL_START)*TL_PX, h = Math.max(30, a.duration*TL_PX);
+      const top = TL_PAD + (a.start-TL_START)*TL_PX, h = Math.max(30, a.duration*TL_PX);
       col += '<div class="blk '+a.status+'" data-blk="'+a.id+'" style="top:'+top+'px;height:'+h+'px"><b>'+minToStr(a.start)+' · '+esc(a.firstName)+' '+esc(a.lastName)+'</b>'+esc(DB.serviceNames(a))+' ('+a.duration+' min)</div>';
     });
     html += '<div class="tl-body" style="height:'+height+'px;grid-row:2">'+col+'</div>';
@@ -625,13 +661,9 @@ $('#resetDemo').addEventListener('click',()=>{
 });
 
 /* ---------- Statistiques ---------- */
-function animateCount(el, target, dec){
-  const t0 = performance.now(), dur = 1100;
-  (function tick(t){ const k=Math.min(1,(t-t0)/dur), v=target*(1-Math.pow(1-k,3));
-    el.textContent = v.toFixed(dec||0).replace('.',',') + (dec===undefined && target % 1 !== 0 ? '' : '');
-    if(k<1) requestAnimationFrame(tick); else el.textContent = (dec!==undefined? target.toFixed(dec).replace('.',',') : String(target));
-  })(t0);
-}
+// Les statistiques sont affichées directement à leur valeur exacte calculée
+// (pas d'animation de compteur : une capture pendant l'animation montrerait
+// un nombre intermédiaire différent du nombre réel de rendez-vous).
 function renderStats(){
   const appts = DB.appointments();
   const t = todayISO();
@@ -658,9 +690,9 @@ function renderStats(){
     {n: done.length, l:'Prestations terminées', dec:0},
     {n: clientsAgg().length, l:'Clientes connues', dec:0}
   ];
-  $('#statCards').innerHTML = cards.map((c,i)=>'<div class="stat"><div class="n" id="stat-'+i+'">0</div><div class="l">'+c.l+'</div></div>').join('');
-  cards.forEach((c,i)=>{ animateCount(document.getElementById('stat-'+i), c.n, 0);
-    if(c.suffix) setTimeout(()=>{ const el=document.getElementById('stat-'+i); el.textContent = c.n + c.suffix; }, 1200); });
+  // Semaine comptée = semaine (lundi → dimanche) de la date du jour, la même que
+  // celle de la vue Rendez-vous en mode « Cette semaine » : weekList en est le compte exact.
+  $('#statCards').innerHTML = cards.map((c,i)=>'<div class="stat"><div class="n" id="stat-'+i+'">'+c.n+(c.suffix||'')+'</div><div class="l">'+c.l+'</div></div>').join('');
   // Barres par prestation (terminées)
   const counts = {};
   done.forEach(a=>a.serviceIds.forEach(id=>{ const s=DB.serviceById(id); const nm=s?s.name:'Prestation'; counts[nm]=(counts[nm]||0)+1; }));

@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Les ciseaux de Maëva — Coiffure à Ginestas</title>
 <meta name="description" content="Les ciseaux de Maëva, salon de coiffure à Ginestas. Réservation en ligne sans compte.">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icone-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/icone-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -69,6 +72,8 @@ nav.mainnav a:hover{background:var(--noir3);color:var(--orclair)}
 .hero h1{font-size:clamp(42px,9vw,74px);line-height:1.04;margin:14px 0 10px;font-weight:900}
 .hero h1 em{font-style:italic;background:linear-gradient(92deg,#F3D98B,#C9A24B 55%,#9A7A2E);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p.sub{color:var(--creme2);font-size:19px;margin:0 auto 26px;max-width:520px}
+.hero-logo{display:block;width:128px;height:128px;object-fit:cover;border-radius:50%;border:3px solid var(--or);box-shadow:0 14px 34px rgba(0,0,0,.5),0 0 0 6px rgba(201,162,75,.15);margin:0 auto 20px;animation:logoIn .9s cubic-bezier(.22,1,.36,1) both}
+@keyframes logoIn{from{opacity:0;transform:scale(.88) translateY(10px)}to{opacity:1;transform:none}}
 .hero .note{display:inline-flex;align-items:center;gap:8px;background:rgba(247,239,221,.07);border:1px solid rgba(201,162,75,.35);padding:8px 16px;border-radius:99px;font-weight:600}
 .hero .note .star{color:var(--orclair)}
 .hero .cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
@@ -168,10 +173,9 @@ section.bloc{max-width:1080px;margin:0 auto;padding:56px 16px 8px}
 .seg{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
 .seg button{flex:1;min-width:100px;background:var(--noir);border:1.5px solid rgba(201,162,75,.3);color:var(--creme);border-radius:14px;padding:13px 8px;font-weight:600;font-size:16px;transition:.15s}
 .seg button.sel{background:var(--grad);color:#171106;border-color:transparent}
-.dates{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:none}
-.dates::-webkit-scrollbar{display:none}
-.dbtn{flex:none;width:74px;background:var(--noir);border:1.5px solid rgba(201,162,75,.3);color:var(--creme);border-radius:14px;padding:10px 4px;text-align:center;font-weight:600;transition:.15s}
-.dbtn small{display:block;font-weight:400;color:var(--muted);font-size:12px;text-transform:capitalize}
+.dates{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;padding:4px 2px 12px}
+.dbtn{width:100%;min-width:0;background:var(--noir);border:1.5px solid rgba(201,162,75,.3);color:var(--creme);border-radius:14px;padding:9px 1px;text-align:center;font-weight:600;font-size:15px;transition:.15s}
+.dbtn small{display:block;font-weight:400;color:var(--muted);font-size:11px;text-transform:capitalize;white-space:nowrap}
 .dbtn.sel{background:var(--grad);color:#171106;border-color:transparent}
 .dbtn.sel small{color:#3d2f08}
 .dbtn:disabled{opacity:.35}
@@ -221,6 +225,7 @@ section.bloc{max-width:1080px;margin:0 auto;padding:56px 16px 8px}
 
 footer{margin-top:64px;border-top:1px solid rgba(201,162,75,.25);padding:30px 16px calc(var(--sb) + 30px);text-align:center;color:var(--muted)}
 footer .flogo{font-family:'Playfair Display',serif;font-size:22px;color:var(--creme)}
+footer .flogo-img{display:block;width:200px;max-width:70vw;height:auto;margin:0 auto}
 .demo-tag{display:inline-block;margin-top:10px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;border:1px dashed rgba(201,162,75,.5);color:var(--orclair);padding:4px 12px;border-radius:99px}
 
 @media (max-width:640px){
@@ -260,10 +265,11 @@ footer .flogo{font-family:'Playfair Display',serif;font-size:22px;color:var(--cr
   <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
   <div id="particles"></div>
   <div class="inner">
+    <img class="hero-logo" src="assets/logo-maeva-officiel.jpg" alt="Les ciseaux de Maëva — enseigne du salon" width="1179" height="1179" loading="eager" decoding="async">
     <div class="kicker">Salon de coiffure · Ginestas</div>
     <h1>L’art de la coiffure,<br><em>en toute simplicité</em></h1>
     <p class="sub">Réservez votre rendez-vous en ligne, sans créer de compte : choisissez vos prestations, votre jour, votre coiffeuse.</p>
-    <div class="note"><span class="star">★</span> <span><span class="count" data-count="5" data-dec="1">0,0</span> sur Google · <span class="count" data-count="21">0</span> avis</span></div>
+    <div class="note"><span class="star">★</span> <span>5,0 sur Google · 21 avis</span></div>
     <div class="cta-row">
       <a class="btn gold" href="#reservation">Prendre rendez-vous</a>
       <a class="btn ghost" href="#prestations">Voir les prestations</a>
@@ -347,8 +353,8 @@ footer .flogo{font-family:'Playfair Display',serif;font-size:22px;color:var(--cr
   <div class="sec-head"><div class="kicker">Avis Google</div><h2>Elles nous font confiance</h2></div>
   <div class="avis-box">
     <div class="stars">★★★★★</div>
-    <div class="big"><span class="count" data-count="5" data-dec="1">0,0</span></div>
-    <div class="nb"><span class="count" data-count="21">0</span> avis Google</div>
+    <div class="big">5,0</div>
+    <div class="nb">21 avis Google</div>
     <p class="src">Note affichée sur la fiche Google du salon.</p>
   </div>
 </section>
@@ -391,7 +397,7 @@ footer .flogo{font-family:'Playfair Display',serif;font-size:22px;color:var(--cr
 </section>
 
 <footer>
-  <div class="flogo">Les ciseaux de Maëva</div>
+  <div class="flogo"><img class="flogo-img" src="assets/logo.svg" alt="Les ciseaux de Maëva" width="640" height="240" loading="lazy" decoding="async"></div>
   <p>4 rue de la Peyrade, 11120 Ginestas · <a href="tel:+33468463707">04 68 46 37 07</a></p>
   <span class="demo-tag">Version de démonstration — données fictives</span>
 </footer>
@@ -430,10 +436,10 @@ footer .flogo{font-family:'Playfair Display',serif;font-size:22px;color:var(--cr
    Clés localStorage PARTAGÉES avec le dashboard (gestion/index.html).
    ===================================================================== */
 const LS_KEYS = {
-  services: 'maevaWeb.services.v1',
-  appointments: 'maevaWeb.appointments.v1',
-  settings: 'maevaWeb.settings.v1',
-  myPhone: 'maevaWeb.myPhone.v1'
+  services: 'maevaWeb.services.v2',
+  appointments: 'maevaWeb.appointments.v2',
+  settings: 'maevaWeb.settings.v2',
+  myPhone: 'maevaWeb.myPhone.v2'
 };
 const STAFF = ['Maëva', 'Collègue'];
 const DAY_NAMES = ['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
@@ -477,18 +483,45 @@ function nextOpenISO(fromISO, maxSteps){
   }
   return iso;
 }
+function demoOpenISO(fromISO, st, dir){
+  // Premier jour OUVERT à partir de fromISO, dans le sens dir (+1 / -1) :
+  // un RDV de démonstration ne tombe donc jamais un dimanche ni un lundi.
+  let iso = fromISO;
+  for(let i=0;i<40;i++){
+    const d = parseISO(iso);
+    if((st.hours[String(d.getDay())]||[]).length && !st.closures.includes(iso)) return iso;
+    iso = addDays(iso, dir);
+  }
+  return iso;
+}
+function demoFitStart(iso, preferred, duration, placed, staff, st){
+  // Garantit que [start, start+duration] tient ENTIÈREMENT dans une seule plage
+  // d'ouverture du jour : jamais pendant la pause 12 h-14 h, jamais après la
+  // fermeture (samedi 14 h inclus), jamais en chevauchement avec un autre RDV
+  // de démonstration de la même coiffeuse le même jour.
+  const ranges = (st.hours[String(parseISO(iso).getDay())]||[]);
+  const candidates = [preferred];
+  ranges.forEach(r=>{ candidates.push(r[0], r[1]-duration); });
+  for(const c of candidates){
+    if(!ranges.some(r=> c>=r[0] && c+duration<=r[1])) continue;
+    const clash = placed.some(p=> p.staff===staff && p.date===iso && c < p.start+p.duration && p.start < c+duration);
+    if(!clash) return c;
+  }
+  return ranges.length ? ranges[0][0] : preferred;
+}
 function seedAppointments(){
   const t = todayISO();
-  const d0 = nextOpenISO(t);
-  const d1 = nextOpenISO(addDays(d0,1));
-  let past = addDays(t,-1), guard=0;
   const st = defaultSettings();
-  while(guard++<40){ const d=parseISO(past); if((st.hours[String(d.getDay())]||[]).length) break; past=addDays(past,-1); }
+  const d0 = demoOpenISO(t, st, 1);
+  const d1 = demoOpenISO(addDays(d0,1), st, 1);
+  const past = demoOpenISO(addDays(t,-1), st, -1);
+  const placed = [];
+  const mk = o => { o.start = demoFitStart(o.date, o.start, o.duration, placed, o.staff, st); placed.push(o); return o; };
   return [
-    {id:'demo-1', firstName:'Exemple', lastName:'Camille', phone:'0600000001', email:'exemple.camille@exemple.fr', serviceIds:['coupe-femme'], staff:'Maëva', requestedStaff:'Maëva', date:d0, start:600, duration:45, status:'confirmed', reminded:false, createdAt:'demo'},
-    {id:'demo-2', firstName:'Exemple', lastName:'Nora', phone:'0600000002', email:'exemple.nora@exemple.fr', serviceIds:['coloration'], staff:'Collègue', requestedStaff:'Collègue', date:d0, start:870, duration:90, status:'pending', reminded:false, createdAt:'demo'},
-    {id:'demo-3', firstName:'Exemple', lastName:'Léa', phone:'0600000003', email:'exemple.lea@exemple.fr', serviceIds:['balayage'], staff:'Maëva', requestedStaff:'Sans préférence', date:d1, start:570, duration:120, status:'confirmed', reminded:false, createdAt:'demo'},
-    {id:'demo-4', firstName:'Exemple', lastName:'Camille', phone:'0600000001', email:'exemple.camille@exemple.fr', serviceIds:['brushing'], staff:'Maëva', requestedStaff:'Maëva', date:past, start:600, duration:30, status:'done', reminded:true, createdAt:'demo'}
+    mk({id:'demo-1', firstName:'Exemple', lastName:'Camille', phone:'0600000001', email:'exemple.camille@exemple.fr', serviceIds:['coupe-femme'], staff:'Maëva', requestedStaff:'Maëva', date:d0, start:600, duration:45, status:'confirmed', reminded:false, createdAt:'demo'}),
+    mk({id:'demo-2', firstName:'Exemple', lastName:'Nora', phone:'0600000002', email:'exemple.nora@exemple.fr', serviceIds:['coloration'], staff:'Collègue', requestedStaff:'Collègue', date:d0, start:870, duration:90, status:'pending', reminded:false, createdAt:'demo'}),
+    mk({id:'demo-3', firstName:'Exemple', lastName:'Léa', phone:'0600000003', email:'exemple.lea@exemple.fr', serviceIds:['balayage'], staff:'Maëva', requestedStaff:'Sans préférence', date:d1, start:570, duration:120, status:'confirmed', reminded:false, createdAt:'demo'}),
+    mk({id:'demo-4', firstName:'Exemple', lastName:'Camille', phone:'0600000001', email:'exemple.camille@exemple.fr', serviceIds:['brushing'], staff:'Maëva', requestedStaff:'Maëva', date:past, start:600, duration:30, status:'done', reminded:true, createdAt:'demo'})
   ];
 }
 
@@ -808,15 +841,8 @@ $('#mySearch').addEventListener('click', renderMyAppointments);
   // Apparitions au scroll
   const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }),{threshold:.12});
   $$('.reveal').forEach(el=>io.observe(el));
-  // Compteurs animés (5,0 et 21 uniquement — chiffres réels de la fiche Google)
-  const cio = new IntersectionObserver(es=>es.forEach(e=>{
-    if(!e.isIntersecting) return; cio.unobserve(e.target);
-    const el=e.target, target=Number(el.dataset.count), dec=Number(el.dataset.dec||0), t0=performance.now(), dur=1400;
-    (function tick(t){ const k=Math.min(1,(t-t0)/dur), v=target*(1-Math.pow(1-k,3));
-      el.textContent = v.toFixed(dec).replace('.',',');
-      if(k<1) requestAnimationFrame(tick); })(t0);
-  }),{threshold:.5});
-  $$('.count').forEach(el=>cio.observe(el));
+  // Note Google affichée en valeurs FIXES (5,0 / 21 avis, chiffres réels de la fiche Google) :
+  // aucun compteur animé, pour qu'aucune valeur intermédiaire erronée ne puisse s'afficher.
   // Préchargeur
   window.addEventListener('load',()=>setTimeout(()=>$('#preloader').classList.add('hide'),650));
   setTimeout(()=>$('#preloader').classList.add('hide'),2600);
