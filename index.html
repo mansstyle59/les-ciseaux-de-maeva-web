@@ -47,6 +47,7 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overscroll-behavior-y:none}
 body{margin:0;background:var(--noir);color:var(--creme);font-family:'Jost',system-ui,sans-serif;font-size:17px;line-height:1.5;overflow-x:hidden}
+@media (min-width:1600px){ :root{--wrap:1480px} }
 body::before{content:"";position:fixed;inset:0 0 auto 0;height:var(--st);background:var(--noir);z-index:90;pointer-events:none}
 body.lock{overflow:hidden}
 h1,h2,h3,.serif{font-family:'Playfair Display',Georgia,serif;font-weight:600}
@@ -75,17 +76,29 @@ input,select,textarea{font-size:16px;font-family:inherit}
 .btn:disabled{opacity:.42;cursor:not-allowed;transform:none}
 :focus-visible{outline:2px solid var(--orclair);outline-offset:2px}
 
-/* ---------- En-tête ---------- */
+/* ---------- En-tête (refait) ----------
+   Une seule rangée, alignée sur toutes les largeurs : marque à gauche,
+   menu CENTRÉ dans l'espace restant (plus de grand vide entre le logo et
+   le menu), bouton Réserver à droite. Filet doré fin sous l'en-tête :
+   l'or en ligne fine, jamais en aplat (finition premium). */
 .top{position:sticky;top:0;z-index:60;background:var(--noir);padding-top:var(--st);border-bottom:1px solid var(--ligne)}
-.top .in{max-width:var(--wrap);margin:0 auto;display:flex;align-items:center;gap:22px;padding:10px 20px;min-height:72px}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--creme);min-width:0}
+.top::after{content:"";display:block;height:2px;background:linear-gradient(90deg,transparent,rgba(201,162,75,.75) 18%,rgba(201,162,75,.75) 82%,transparent)}
+.top .in{max-width:var(--wrap);margin:0 auto;display:flex;align-items:center;gap:26px;padding:8px 20px;min-height:68px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--creme);min-width:0;flex:none}
 .brand img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:1.5px solid var(--or);background:#FEFEFE;flex:none}
 .brand .bt{display:flex;flex-direction:column;line-height:1.05;min-width:0}
 .brand .bt b{font-family:'Playfair Display',serif;font-style:italic;font-weight:500;font-size:22px;white-space:nowrap}
 .brand .bt small{font-size:10.5px;letter-spacing:.32em;color:var(--or);font-weight:600;margin-top:4px;text-transform:uppercase}
-.nav{display:flex;gap:6px;margin-left:auto}
-.nav a{color:var(--creme2);text-decoration:none;font-weight:500;font-size:15.5px;padding:8px 12px;border-bottom:2px solid transparent}
+.top .cta{flex:none}
+.nav{display:flex;gap:2px;flex:1;justify-content:center;min-width:0}
+.nav a{color:var(--creme2);text-decoration:none;font-weight:500;font-size:15.5px;padding:8px 11px;border-bottom:2px solid transparent;white-space:nowrap}
 .nav a.on{color:var(--orclair);border-bottom-color:var(--or)}
+@media (min-width:1024px) and (max-width:1240px){
+  .top .in{gap:16px}
+  .brand .bt b{font-size:19px}
+  .nav a{padding:8px 8px;font-size:14.5px}
+  .top .cta{padding:11px 16px;font-size:15px}
+}
 .icon-btn{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--ligne);background:var(--noir2);align-items:center;justify-content:center;font-size:22px;color:var(--creme)}
 
 /* ---------- Titres de section ---------- */
@@ -181,7 +194,7 @@ input,select,textarea{font-size:16px;font-family:inherit}
 .svc .cat-l{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--or);font-weight:600}
 .svc h3{margin:0;font-size:20px}
 .svc .meta{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:14.5px;margin-top:auto}
-.svc .meta b{color:var(--orclair);font-weight:600}
+.svc .meta b{color:var(--encre);font-weight:700}
 .svc .go{margin-top:10px}
 /* Modèle 2 : rangées avec vignette */
 [data-model="2"] .svc-grid{grid-template-columns:repeat(2,1fr)}
@@ -230,10 +243,20 @@ input,select,textarea{font-size:16px;font-family:inherit}
 .dbtn.sel small{color:#3A2A0E}
 .dbtn:disabled{opacity:.3;cursor:not-allowed}
 .slot-g{font-size:12.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--or);font-weight:600;margin:16px 0 10px}
-.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
-.slot{background:var(--noir);border:1.5px solid var(--ligne);border-radius:12px;padding:12px 4px;font-weight:600;font-size:16px;min-height:48px}
+.wprog{text-align:center;color:var(--orclair);font-weight:600;font-size:13.5px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 12px}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:9px}
+.slot{background:#fff;border:1.5px solid var(--or);border-radius:14px;padding:12px 4px;font-weight:600;font-size:17.5px;min-height:56px;color:var(--encre)}
+.slot-ctx{margin:0 0 4px;color:var(--creme2);font-size:16px}
+.slot-ctx b{color:var(--encre)}
+.slot-legend{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:13.5px;margin:0 0 12px}
+.slot-legend .lg{width:15px;height:15px;border-radius:4px;display:inline-block;flex:none}
+.slot-legend .lg-f{background:#fff;border:1.5px solid var(--or)}
+.slot-legend .lg-o{background:#F1EAD8;border:1px solid var(--ligne);margin-left:14px}
+.trust{color:var(--muted);margin:-4px 0 14px;font-size:15px}
+.trust .stars-sm{color:var(--or);letter-spacing:2px}
+.trust b{color:var(--encre)}
 .slot.sel{background:var(--grad);color:#1A1307;border-color:transparent}
-.slot:disabled{opacity:.28;text-decoration:line-through;cursor:not-allowed}
+.slot:disabled{opacity:.55;background:#F1EAD8;border-color:var(--ligne);color:#9A8A66;text-decoration:line-through;cursor:not-allowed}
 .wnav{display:flex;gap:12px;align-items:center;margin-top:24px;flex-wrap:wrap}
 .wnav .sp{flex:1}
 .total{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--ligne);margin-top:18px;padding-top:14px;color:var(--muted)}
@@ -432,10 +455,19 @@ footer .legal a{color:var(--muted)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 /* ===== Navigation par page — ORDINATEUR UNIQUEMENT (≥1024px) =====
-   Ajout desktop : chaque entrée du menu affiche sa propre « page ».
-   Au-dessous de 1024px, aucune de ces règles ne s'applique :
+   Refaite proprement : chaque entrée du menu (aligné sur l'en-tête)
+   affiche sa propre « page », lien actif souligné d'or, apparition
+   en fondu léger de 450 ms à chaque changement de page (micro-
+   animation sobre des concepts premium type Gilded / Atelier
+   Blanche). Pied de page allégé pour que chaque page tienne dans
+   l'écran. Au-dessous de 1024px, aucune de ces règles ne s'applique :
    le mobile garde l'affichage d'origine (une page, défilement). */
 @media (min-width:1024px){
+  /* Corps en colonne flexible (bureau uniquement) : le pied de page
+     reste en bas de l'écran même sur les pages courtes des grands
+     écrans. Le mobile garde sa mise en page d'origine, inchangée. */
+  body{display:flex;flex-direction:column;min-height:100vh}
+  main{flex:1 0 auto}
   html main[data-page]>section.sec,
   html main[data-page]>section.only-m1,
   html main[data-page]>section.only-m2{display:none}
@@ -447,7 +479,46 @@ footer .legal a{color:var(--muted)}
   main[data-page="mes-rendez-vous"]>#mes-rendez-vous,
   main[data-page="avis"]>#avis,
   main[data-page="galerie"]>#galerie,
-  main[data-page="contact"]>#contact{display:block}
+  main[data-page="contact"]>#contact{display:block;animation:pageIn .45s ease both}
+  @keyframes pageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  /* Plus de trou entre l'en-tête et le haut du contenu. */
+  main[data-page]>section.sec{padding-top:30px}
+  /* Pied de page allégé en mode page. */
+  .pg footer{margin-top:26px;padding:18px 0 14px}
+  .pg footer .brand img{width:44px;height:44px}
+  .pg footer .demo{margin-top:4px}
+  /* Héros dimensionnés sur la hauteur de la fenêtre : ils tiennent
+     dans le premier écran, petit (720 px) comme grand (1080 px). */
+  .h1-grid{padding-top:20px}
+  .h1-top{min-height:clamp(300px,42vh,430px)}
+  .h2{min-height:0;height:clamp(400px,56vh,560px)}
+  /* Cartes prestations modèle 1 un peu plus basses : les 6 cartes
+     tiennent sur la page sans être tronquées. */
+  html[data-model="1"] .svc img{aspect-ratio:3/1}
+  /* Survol : les cartes se soulèvent de 3 px (finition premium). */
+  .svc,.phare,.cat{transition:transform .25s ease,box-shadow .25s ease}
+  .svc:hover,.phare:hover{transform:translateY(-3px)}
+}
+/* Écrans d'ordinateur bas (≤ 960 px de haut : 1280×720, 1366×768,
+   1440×900) : héros et colonne d'infos compactés pour que tout
+   l'accueil tienne dans le premier écran, rien n'est tronqué. */
+@media (min-width:1024px) and (max-height:960px){
+  .top .in{min-height:62px;padding-top:6px;padding-bottom:6px}
+  .brand img{width:46px;height:46px}
+  .h1-grid{padding-top:16px;gap:18px}
+  .h1-top{min-height:clamp(260px,38vh,340px)}
+  .h1-txt{padding:28px 34px}
+  .cats .cat{padding:10px 6px}
+  .aside{gap:12px}
+  .aside .card{padding:15px 17px}
+  .hrs{gap:3px 12px;font-size:14.5px}
+  .cline{padding:6px 0;font-size:15.5px}
+  .aside .btn{min-height:44px}
+  .creme{padding:18px 22px 20px;margin-top:16px}
+  .phare img{aspect-ratio:3/1}
+  .h2{height:clamp(360px,52vh,470px)}
+  .h2 .txt{padding:38px 48px 20px}
+  main[data-page]>section.sec{padding-top:24px}
 }
 </style>
 </head>
@@ -488,11 +559,11 @@ footer .legal a{color:var(--muted)}
     <nav class="nav" id="topNav" aria-label="Menu principal">
       <a href="#accueil" data-sec="accueil" class="on">Accueil</a>
       <a href="#prestations" data-sec="prestations">Prestations</a>
-      <a href="#equipe" data-sec="equipe" class="only-m1">L’équipe</a>
-      <a href="#contact" data-sec="contact" class="only-m2">À propos</a>
-      <a href="#avis" data-sec="avis"><span class="only-m1">Avis</span><span class="only-m2">Avis clients</span></a>
-      <a href="#contact" data-sec="contact" class="only-m1">Contact</a>
-      <a href="#contact" data-sec="contact" class="only-m2">Contact</a>
+      <a href="#reservation" data-sec="reservation">Réservation</a>
+      <a href="#equipe" data-sec="equipe">L’équipe</a>
+      <a href="#avis" data-sec="avis">Avis</a>
+      <a href="#galerie" data-sec="galerie">Galerie</a>
+      <a href="#contact" data-sec="contact">Contact</a>
     </nav>
     <a class="btn gold small cta" href="#reservation"><svg class="ico"><use href="#i-cal"/></svg>Réserver un rendez-vous</a>
   </div>
@@ -583,8 +654,9 @@ footer .legal a{color:var(--muted)}
 <!-- ======================= RÉSERVATION ======================= -->
 <section class="sec" id="reservation">
   <div class="wrap">
-    <div class="sec-h"><div><div class="kick">Réservation en ligne</div><h2 id="wizTitle">Réserver en 4 étapes</h2><p>Sans compte. Le salon confirme ensuite votre demande.</p></div></div>
+    <div class="sec-h"><div><div class="kick">Réservation en ligne</div><h2 id="wizTitle">Réserver en 4 étapes</h2><p>Sans compte. Le salon confirme ensuite votre demande. · <span style="color:var(--or)">★★★★★</span> <b>5,0</b> — 21 avis Google</p></div></div>
     <div class="card wiz" id="wizard">
+      <div class="wprog" id="wProg" aria-live="polite"></div>
       <div class="wsteps" id="wSteps"></div>
       <div class="edit-banner" id="editBanner"><span id="editTxt">Modification de votre rendez-vous</span><button class="btn dark small" id="editCancel" type="button">Abandonner la modification</button></div>
 
@@ -596,7 +668,7 @@ footer .legal a{color:var(--muted)}
       </div>
       <div class="wp" data-p="staff">
         <h3>Avec qui ?</h3>
-        <p class="hint">Choisissez votre coiffeuse, ou laissez le salon choisir la première disponible.</p>
+        <p class="hint">Choisissez votre coiffeuse — ou « Première personne disponible » : la première coiffeuse libre sur votre horaire est attribuée tout de suite.</p>
         <div class="staff-grid" id="staffGrid"></div>
       </div>
       <div class="wp" data-p="date">
@@ -737,6 +809,7 @@ footer .legal a{color:var(--muted)}
 <div class="overlay" id="summaryOverlay" role="dialog" aria-modal="true" aria-label="Récapitulatif">
   <div class="sheet">
     <h3>Votre rendez-vous</h3>
+    <p class="trust"><span class="stars-sm">★★★★★</span> <b>5,0</b> · 21 avis Google — vérifiez les détails, puis confirmez : le salon valide ensuite votre demande.</p>
     <div id="summaryLines"></div>
     <div class="msg" id="summaryMsg"></div>
     <div class="wnav"><button class="btn dark" id="summaryBack" type="button">Modifier</button><span class="sp"></span><button class="btn gold" id="confirmBooking" type="button">Confirmer la demande</button></div>
@@ -942,7 +1015,7 @@ function availableSlots(iso, duration, staffChoice, ignoreId){
     for(let s=rs; s+duration<=re; s+=30){
       if(isToday && s<=nowMin) continue;
       let assigned = null;
-      if(staffChoice && staffChoice!=='any'){
+      if(staffChoice && staffChoice!=='any' && staffChoice!=='first'){
         if(staffFree(iso,staffChoice,s,duration,ignoreId)) assigned = staffChoice;
       } else {
         const free = freeStaffFor(iso,s,duration,ignoreId);
@@ -1105,8 +1178,16 @@ function renderBookServices(){
   $('#totalDuration').textContent = DB.totalDuration(Array.from(W.services))+' min';
 }
 function renderStaff(){
-  if(W.staff!=='any' && !TEAM.actives().some(m=>m.name===W.staff)) W.staff='any';
-  const opts = [{v:'any',l:'Sans préférence',s:'La première disponible',a:'★'}].concat(TEAM.actives().map(m=>({v:m.name,l:m.name,s:'Coiffeuse',a:m.name.charAt(0).toUpperCase()})));
+  if(W.staff!=='any' && W.staff!=='first' && !TEAM.actives().some(m=>m.name===W.staff)) W.staff='any';
+  /* « Première personne disponible » (demandée par Denis) : le système
+     attribue la première coiffeuse libre sur le créneau choisi et
+     l'enregistre dans le rendez-vous (staff attribuée +
+     requestedStaff « Première disponible »). Les créneaux affichés
+     sont l'union des disponibilités des coiffeuses actives — même
+     calcul que « Sans préférence », qui reste proposé à part. */
+  const opts = [{v:'first',l:'Première personne disponible',s:'Attribuée dès la réservation',a:'⚡'}]
+    .concat(TEAM.actives().map(m=>({v:m.name,l:m.name,s:'Coiffeuse',a:m.name.charAt(0).toUpperCase()})))
+    .concat([{v:'any',l:'Sans préférence',s:'Le salon choisira pour vous',a:'★'}]);
   $('#staffGrid').innerHTML = opts.map(o=>'<button type="button" class="st-card'+(W.staff===o.v?' sel':'')+'" data-v="'+esc(o.v)+'"><span class="av">'+esc(o.a)+'</span>'+esc(o.l)+'<small>'+o.s+'</small></button>').join('');
   $$('#staffGrid .st-card').forEach(b=>b.addEventListener('click',()=>{ W.staff=b.dataset.v; W.slot=null; renderStaff(); updateNav(); }));
 }
@@ -1131,7 +1212,14 @@ function renderSlots(){
   if(W.slot!==null && !slots.some(x=>x.start===W.slot && x.available)) W.slot=null;
   if(!slots.length){ zone.innerHTML='<p class="muted">Le salon est fermé ce jour-là.</p>'; return; }
   const grp=(l,a)=>a.length?'<div class="slot-g">'+l+'</div><div class="slots">'+a.map(s=>'<button type="button" class="slot'+(W.slot===s.start?' sel':'')+'" data-start="'+s.start+'" data-assigned="'+esc(s.assigned||'')+'" '+(s.available?'':'disabled')+'>'+minToStr(s.start)+'</button>').join('')+'</div>':'';
-  zone.innerHTML = (MODEL===2 ? '<p class="muted" style="margin:0 0 4px">'+fmtDate(W.date)+' · '+dur+' min</p>' : '') +
+  /* Contexte + légende : la cliente sait ce qu'elle réserve, avec qui,
+     et distingue d'un coup d'œil les horaires libres des pris
+     (groupes Matin / Après-midi, comme chez Sua Hair). */
+  const names = Array.from(W.services).map(id=>DB.serviceById(id)).filter(Boolean).map(s=>s.name).join(' + ');
+  const staffLbl = W.staff==='any' ? 'sans préférence' : W.staff==='first' ? 'première personne disponible' : 'avec '+W.staff;
+  const head = '<p class="slot-ctx"><b>'+esc(names)+'</b> · '+dur+' min · '+esc(staffLbl)+'<br>Choisissez un horaire libre :</p>' +
+    '<div class="slot-legend"><span class="lg lg-f"></span>Libre<span class="lg lg-o"></span>Déjà pris ou fermé</div>';
+  zone.innerHTML = (MODEL===2 ? '<p class="muted" style="margin:0 0 4px">'+fmtDate(W.date)+'</p>' : '') + head +
     (slots.some(s=>s.available)?'':'<p class="muted">Plus aucun horaire libre ce jour-là pour cette durée : essayez un autre jour.</p>') +
     grp('Matin',slots.filter(s=>s.start<720))+grp('Après-midi',slots.filter(s=>s.start>=720));
   $$('#slotZone .slot').forEach(b=>b.addEventListener('click',()=>{ W.slot=Number(b.dataset.start); W.assigned=b.dataset.assigned||null; renderSlots(); updateNav(); }));
@@ -1154,6 +1242,7 @@ function goStep(n){
   const steps=stepsDef();
   W.step=Math.max(0,Math.min(n,steps.length-1));
   const cur=steps[W.step].p;
+  const wp=$('#wProg'); if(wp) wp.textContent='Étape '+(W.step+1)+' sur '+steps.length+' — '+steps[W.step].l;
   $$('.wp').forEach(p=>p.classList.toggle('on', p.dataset.p===cur));
   $$('#wSteps .ws').forEach(s=>{ const i=Number(s.dataset.i); s.classList.toggle('on',i===W.step); s.classList.toggle('done',i<W.step); });
   if(cur==='staff') renderStaff();
@@ -1188,7 +1277,8 @@ function openSummary(){
   const dur=DB.totalDuration(Array.from(W.services));
   const svcs=Array.from(W.services).map(id=>DB.serviceById(id)).filter(Boolean);
   const prices=svcs.filter(x=>x.price).map(x=>esc(x.name)+' : '+esc(fmtPrice(x.price)));
-  const staffTxt = W.staff==='any' ? 'Sans préférence'+(W.assigned?' ('+W.assigned+' disponible)':'') : W.staff;
+  const staffTxt = W.staff==='any' ? 'Sans préférence'+(W.assigned?' ('+W.assigned+' disponible)':'')
+    : W.staff==='first' ? 'Première personne disponible'+(W.assigned?' → '+W.assigned+' attribuée':'') : W.staff;
   $('#summaryLines').innerHTML =
     '<div class="sline"><span>Prestations</span><b>'+svcs.map(x=>esc(x.name)).join(' + ')+'</b></div>'+
     '<div class="sline"><span>Date</span><b>'+fmtDate(W.date)+'</b></div>'+
@@ -1209,7 +1299,7 @@ $('#confirmBooking').addEventListener('click',()=>{
   if(!still){ showMsg($('#summaryMsg'),'Ce créneau vient d’être pris. Fermez ce panneau et choisissez un autre horaire.'); return; }
   const appts=DB.appointments();
   const data={ firstName:$('#fFirst').value.trim(), lastName:$('#fLast').value.trim(), phone:$('#fPhone').value.trim(), email:$('#fEmail').value.trim(),
-    serviceIds:Array.from(W.services), staff:still.assigned, requestedStaff:(W.staff==='any'?'Sans préférence':W.staff),
+    serviceIds:Array.from(W.services), staff:still.assigned, requestedStaff:(W.staff==='any'?'Sans préférence':W.staff==='first'?'Première disponible':W.staff),
     date:W.date, start:W.slot, duration:dur, reminded:false };
   let saved;
   if(W.editingId){ const i=appts.findIndex(a=>a.id===W.editingId); saved=Object.assign({},appts[i],data,{status:'pending'}); appts[i]=saved; }
@@ -1255,7 +1345,7 @@ function renderMyAppointments(){
   }));
   $$('#myList [data-mod]').forEach(b=>b.addEventListener('click',()=>{
     const a=DB.appointments().find(x=>x.id===b.dataset.mod); if(!a||!canChange(a)) return;
-    W.editingId=a.id; W.services=new Set(a.serviceIds); W.staff=a.requestedStaff==='Sans préférence'?'any':a.requestedStaff;
+    W.editingId=a.id; W.services=new Set(a.serviceIds); W.staff=a.requestedStaff==='Sans préférence'?'any':a.requestedStaff==='Première disponible'?'first':a.requestedStaff;
     W.date=a.date; W.slot=null; W.wantStart=a.start;
     $('#editTxt').textContent='Modification du rendez-vous du '+fmtDate(a.date)+' à '+minToStr(a.start)+'.';
     $('#fFirst').value=a.firstName; $('#fLast').value=a.lastName; $('#fPhone').value=a.phone; $('#fEmail').value=a.email;
@@ -1363,19 +1453,18 @@ renderProfile();
     showPage(pageOf(id), id);
     try{ history.replaceState(null,'','#'+id); }catch(err){}
   }
-  function onScroll(){ if(active) markNav(); }
   function enable(){
     if(active) return; active = true;
+    document.documentElement.classList.add('pg');
     document.addEventListener('click', onClick);
-    window.addEventListener('scroll', onScroll, {passive:true});
     window.go = function(id){ showPage(pageOf(id), id); };
     var h = (location.hash || '').slice(1);
     showPage(h && document.getElementById(h) ? pageOf(h) : 'accueil', h || null);
   }
   function disable(){
     if(!active) return; active = false;
+    document.documentElement.classList.remove('pg');
     document.removeEventListener('click', onClick);
-    window.removeEventListener('scroll', onScroll);
     window.go = origGo;
     main.removeAttribute('data-page');
   }

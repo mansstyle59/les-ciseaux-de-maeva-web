@@ -4,7 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mon espace — Les ciseaux de Maëva</title>
-<script>(function(){var m=1;try{var s=JSON.parse(localStorage.getItem('maevaWeb.settings.v2')||'{}');if(s&&Number(s.model)===2)m=2;}catch(e){}document.documentElement.setAttribute('data-model',String(m));})();</script>
+<script>/* DÉCOUPLAGE (retour de Denis) : le modèle 1/2 ne concerne QUE le site
+   clientes. Mon espace garde TOUJOURS son tableau de bord : son modèle
+   d'affichage est donc figé à 1, quel que soit le réglage clientes. */
+document.documentElement.setAttribute('data-model','1');</script>
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="../assets/icone-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../assets/icone-180.png">
@@ -87,9 +90,16 @@ main{max-width:1180px;margin:0 auto;padding:22px 16px calc(var(--sb) + 40px)}
 .toolbar input[type="search"]{flex:1;min-width:180px}
 .card{background:var(--noir2);border:1px solid var(--ligne);border-radius:var(--radius);padding:18px;margin-bottom:14px}
 .badge{display:inline-block;padding:3px 12px;border-radius:99px;font-size:13px;font-weight:700;background:#F7EFDD;color:var(--orclair);white-space:nowrap}
+/* ===== Palette UNIQUE par statut (pastels à texte foncé) =====
+   Les mêmes couples fond/texte servent partout : badges (.badge),
+   blocs du planning du jour (.blk, en dégradé doux) et blocs de la
+   semaine (.wk-blk). Une couleur = un statut, sur toutes les vues.
+   En attente = jaune pâle · Confirmé = vert · Arrivée = bleu ·
+   En cours = orange · Terminé = gris · Annulé = rouge · Absente = rose. */
+.badge.pending{background:#F7ECD2;color:#8A6414}
 .badge.confirmed{background:#DCEDDE;color:var(--ok)}
 .badge.arrived{background:#DCEEF7;color:#1D4E63}
-.badge.inprogress{background:#F7ECD2;color:var(--warn)}
+.badge.inprogress{background:#FBE7CB;color:#8A4B12}
 .badge.done{background:#E9E6DE;color:#4A463E}
 .badge.cancelled{background:#F9DEDC;color:var(--err)}
 .badge.noshow{background:#F6DFF2;color:#6E2A63}
@@ -98,25 +108,34 @@ main{max-width:1180px;margin:0 auto;padding:22px 16px calc(var(--sb) + 40px)}
 /* ---------- Planning du jour (grille façon Sua Hair) ---------- */
 .timeline-wrap{overflow-x:auto;overflow-y:hidden;border:1px solid var(--ligne);border-radius:var(--radius);background:var(--noir2)}
 .timeline{min-width:560px;display:grid;grid-template-columns:56px 1fr 1fr;position:relative}
-.tl-head{padding:12px;text-align:center;font-family:'Playfair Display',serif;font-size:18px;border-bottom:1px solid var(--ligne);background:#F7EFDD;position:sticky;top:0;z-index:3}
+.tl-head{padding:12px;text-align:center;font-family:'Playfair Display',serif;font-size:18px;border-bottom:1px solid var(--ligne);background:#F7EFDD;position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:center;gap:9px}
+.tl-av{width:27px;height:27px;border-radius:50%;background:var(--grad);color:#171106;display:inline-flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:15px;font-weight:700;flex:none}
+/* Sélecteur de vue de l'agenda : Toutes / par coiffeuse */
+.seg{display:inline-flex;gap:2px;background:var(--noir2);border:1px solid var(--ligne);border-radius:12px;padding:3px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;padding:8px 14px;border-radius:9px;font-weight:600;font-size:14.5px;color:var(--creme2);cursor:pointer;font-family:inherit}
+.seg button.on{background:var(--grad);color:#171106}
 .tl-body{position:relative;border-left:1px solid rgba(201,162,75,.14)}
 .tl-hours{position:relative}
 .tl-hour{position:absolute;right:8px;transform:translateY(-50%);font-size:12px;line-height:1.2;color:var(--muted);font-weight:600;white-space:nowrap}
 .tl-line{position:absolute;left:0;right:0;border-top:1px dashed rgba(201,162,75,.13)}
 .tl-pause{position:absolute;left:0;right:0;background:repeating-linear-gradient(45deg,rgba(201,162,75,.13) 0 8px,transparent 8px 16px);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12px;letter-spacing:.2em;text-transform:uppercase}
-.blk{position:absolute;left:6px;right:6px;border-radius:12px;padding:6px 9px;font-size:12.5px;line-height:1.25;overflow:hidden;cursor:pointer;border:1px solid rgba(0,0,0,.35);transition:transform .12s,box-shadow .12s;color:#171106}
-/* Correctif : un RDV court (45 min = 32 px) ne contenait pas ses 2 lignes de texte
-   (nom + prestation) qui étaient rognées par overflow:hidden. La hauteur minimale
-   est désormais calculée dans renderToday (min-height via hauteur plancher 52 px)
-   et le bloc passe au-dessus de la grille (z-index) sans décaler les voisins. */
+.blk{position:absolute;left:6px;right:6px;border-radius:12px;padding:6px 9px;font-size:12.5px;line-height:1.25;overflow:hidden;cursor:pointer;border:1px solid rgba(0,0,0,.18);transition:transform .12s,box-shadow .12s;color:#171106;background:#EFE7D2;box-sizing:border-box}
+/* Agenda refait façon concurrents (Planity/Fresha) : chaque bloc fait TOUJOURS
+   au moins 52-56 px de haut (calculé dans renderToday) pour que l'heure, le nom
+   et la prestation tiennent EN ENTIER — plus aucun texte rogné. Quand la hauteur
+   minimale d'un RDV court empiète sur le créneau suivant, les blocs se partagent
+   la largeur de la colonne (couloirs calculés dans renderToday) au lieu de se
+   recouvrir : la classe .narrow réduit alors la typographie. */
 .blk b{display:block;font-size:13.5px;line-height:1.2}
-.blk.pending{background:linear-gradient(160deg,#F3D98B,#D9B558)}
-.blk.confirmed{background:linear-gradient(160deg,#BFE3C6,#8FCB9C)}
-.blk.arrived{background:linear-gradient(160deg,#BFE0F0,#8FC3DE)}
-.blk.inprogress{background:linear-gradient(160deg,#F0C98A,#DFA84E)}
-.blk.done{background:#E9E6DE;color:#4A463E}
-.blk.cancelled{background:#F3D2D2;color:#7A1F1F;text-decoration:line-through}
-.blk.noshow{background:#F0D9EA;color:#6E2A63}
+.blk.narrow{padding:5px 6px;font-size:11.5px}
+.blk.narrow b{font-size:12px}
+.blk.pending{background:linear-gradient(160deg,#F9EBC0,#F0D488);color:#6B4E0E}
+.blk.confirmed{background:linear-gradient(160deg,#D2EDD6,#A9DCB2);color:#17451F}
+.blk.arrived{background:linear-gradient(160deg,#D2EBF8,#A5D3EE);color:#173F52}
+.blk.inprogress{background:linear-gradient(160deg,#FBD9A8,#F2B96E);color:#6E3A0C}
+.blk.done{background:linear-gradient(160deg,#EDEAE3,#DDD8CC);color:#4A463E}
+.blk.cancelled{background:linear-gradient(160deg,#F8D7D4,#EFB3AE);color:#7A1F1F;text-decoration:line-through}
+.blk.noshow{background:linear-gradient(160deg,#F2D9EC,#E3B4D8);color:#6E2A63}
 .legend{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 18px}
 
 /* ---------- Liste RDV / clientes ---------- */
@@ -229,6 +248,25 @@ footer{max-width:1180px;margin:0 auto;padding:0 16px calc(var(--sb) + 26px);colo
   .set-grid{grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
   .card{padding:22px}
   .login-box{max-width:420px;padding:44px 34px}
+  /* AGENDA DU JOUR EN PAGE COMPLÈTE (demande de Denis) : la vue occupe
+     toute la hauteur utile de la fenêtre, le planning remplit l'espace
+     restant et l'échelle des heures (calculée dans renderToday) fait
+     tenir la journée entière sans défiler dans tous les sens. */
+  #view-today.on{display:flex;flex-direction:column;min-height:calc(100vh - 82px)}
+  #view-today .timeline-wrap{flex:1 1 auto}
+  #view-today .day-sum,#view-today .legend{flex:none}
+}
+/* Très grands écrans : le contenu respire, marges élargies. */
+@media (min-width:1600px){
+  main{padding:40px 56px 56px}
+}
+/* Écrans d'ordinateur bas (≤ 800 px de haut) : on compacte l'en-tête
+   de l'agenda pour que le planning entier reste visible d'un coup. */
+@media (min-width:1024px) and (max-height:800px){
+  main{padding-top:22px}
+  #view-today .sub{font-size:14.5px;margin-bottom:8px}
+  #view-today.on{min-height:calc(100vh - 70px)}
+  .view h2{font-size:30px}
 }
 
 /* =====================================================================
@@ -330,8 +368,19 @@ footer{max-width:1180px;margin:0 auto;padding:0 16px calc(var(--sb) + 26px);colo
 .wk-hours{position:relative}
 .wk-hours div{position:absolute;right:8px;font-size:12px;color:var(--muted);transform:translateY(-50%)}
 .wk-line{position:absolute;left:0;right:0;border-top:1px dashed rgba(201,162,75,.14)}
-.wk-blk{position:absolute;border-radius:8px;padding:4px 8px;font-size:12px;line-height:1.2;overflow:hidden;border:0;text-align:left;color:#fff}
-.wk-blk b{display:block;font-size:12px}
+.wk-blk{position:absolute;border-radius:8px;padding:4px 7px;font-size:12px;line-height:1.25;overflow:hidden;border:1px solid rgba(0,0,0,.12);text-align:left;color:#1A1710;background:#EFE7D2;box-sizing:border-box;cursor:pointer}
+.wk-blk .wt{display:block;font-weight:700;font-size:12px}
+.wk-blk b{display:block;font-size:12px;font-weight:600}
+.wk-blk .ws{display:block;font-size:11px;opacity:.85}
+/* Mêmes couleurs de statut que le planning du jour et les badges */
+.wk-blk.pending{background:#F7ECD2;color:#8A6414}
+.wk-blk.confirmed{background:#DCEDDE;color:#1E5A2E}
+.wk-blk.arrived{background:#DCEEF7;color:#1D4E63}
+.wk-blk.inprogress{background:#FBE7CB;color:#8A4B12}
+.wk-blk.done{background:#E9E6DE;color:#4A463E}
+.wk-blk.cancelled{background:#F9DEDC;color:#7A1F1F;text-decoration:line-through}
+.wk-blk.noshow{background:#F6DFF2;color:#6E2A63}
+.wk-col{cursor:pointer}
 .wk-off{position:absolute;left:0;right:0;background:repeating-linear-gradient(45deg,rgba(201,162,75,.05) 0 6px,transparent 6px 12px)}
 .up{display:flex;align-items:center;gap:12px;width:100%;padding:11px 0;border:0;border-top:1px solid var(--ligne);background:none;text-align:left;color:var(--creme)}
 .up:first-child{border-top:0}
@@ -511,7 +560,7 @@ footer{max-width:1180px;margin:0 auto;padding:0 16px calc(var(--sb) + 26px);colo
       <!-- Ordinateur -->
       <div class="dash-grid d-dash">
         <div class="card week-card">
-          <div class="ch"><h3><span class="only-m1">Agenda de la semaine</span><span class="only-m2">Planning de la semaine</span></h3><div class="weeknav"><span id="weekLbl"></span><button type="button" id="weekPrev" aria-label="Semaine précédente">‹</button><button type="button" id="weekNext" aria-label="Semaine suivante">›</button></div></div>
+          <div class="ch"><h3><span class="only-m1">Agenda de la semaine</span><span class="only-m2">Planning de la semaine</span></h3><div class="weeknav"><span id="weekLbl"></span><button type="button" id="weekPrev" aria-label="Semaine précédente">‹</button><button type="button" id="weekNext" aria-label="Semaine suivante">›</button></div><button class="btn gold small" type="button" data-newrdv="rdv"><svg class="ico"><use href="#i-plus"/></svg>Ajouter un rendez-vous</button></div>
           <div class="week" id="week"></div>
           <div id="weekLegend" style="margin-top:12px"></div>
         </div>
@@ -546,10 +595,14 @@ footer{max-width:1180px;margin:0 auto;padding:0 16px calc(var(--sb) + 26px);colo
 
     <section class="view" id="view-today">
       <h2 id="todayTitle">Aujourd’hui</h2>
-      <p class="sub">Planning du jour par coiffeuse. Touchez un rendez-vous pour changer son statut.</p>
+      <p class="sub">Planning du jour par coiffeuse. Touchez un rendez-vous pour le gérer, ou un créneau libre pour en créer un.</p>
       <div class="toolbar">
         <input type="date" id="todayDate">
         <button class="btn small" id="todayBtn" type="button">Revenir à aujourd’hui</button>
+        <div class="seg" id="todayFilter" role="group" aria-label="Planning à afficher"></div>
+        <span style="flex:1"></span>
+        <button class="btn" type="button" data-newrdv="client"><svg class="ico"><use href="#i-userplus"/></svg>Ajouter une cliente</button>
+        <button class="btn gold" type="button" data-newrdv="rdv"><svg class="ico"><use href="#i-plus"/></svg>Ajouter un rendez-vous</button>
       </div>
       <div class="day-sum" id="daySum"></div>
       <div class="legend" id="statusLegend"></div>
@@ -560,12 +613,14 @@ footer{max-width:1180px;margin:0 auto;padding:0 16px calc(var(--sb) + 26px);colo
     <!-- Rendez-vous -->
     <section class="view" id="view-rdv">
       <h2>Rendez-vous</h2>
-      <p class="sub">Recherchez, filtrez par jour ou par semaine, et faites avancer les statuts.</p>
+      <p class="sub">Recherchez, filtrez par jour, par semaine ou par statut, et faites avancer les statuts en un clic.</p>
       <div class="toolbar">
         <input type="date" id="rdvDate">
         <select id="rdvMode"><option value="day">Ce jour</option><option value="week">Cette semaine</option><option value="all">Tous</option></select>
         <select id="rdvStaff"><option value="">Toutes les coiffeuses</option><option>Maëva</option><option>Collègue</option></select>
+        <select id="rdvStatus"><option value="">Tous les statuts</option><option value="pending">En attente</option><option value="confirmed">Confirmé</option><option value="arrived">Arrivée</option><option value="inprogress">En cours</option><option value="done">Terminé</option><option value="cancelled">Annulé</option><option value="noshow">Absente</option></select>
         <input type="search" id="rdvSearch" placeholder="Rechercher une cliente, un téléphone…">
+        <button class="btn gold" type="button" data-newrdv="rdv"><svg class="ico"><use href="#i-plus"/></svg>Ajouter un rendez-vous</button>
       </div>
       <div id="rdvList"></div>
     </section>
@@ -574,7 +629,7 @@ footer{max-width:1180px;margin:0 auto;padding:0 16px calc(var(--sb) + 26px);colo
     <section class="view" id="view-clients">
       <h2>Clientes</h2>
       <p class="sub">Fiches clientes, historique et carte fidélité : 10 prestations terminées = 1 offerte.</p>
-      <div class="toolbar"><input type="search" id="clientSearch" placeholder="Rechercher une cliente…"></div>
+      <div class="toolbar"><input type="search" id="clientSearch" placeholder="Rechercher une cliente…"><span style="flex:1"></span><button class="btn gold" type="button" data-newrdv="client"><svg class="ico"><use href="#i-userplus"/></svg>Ajouter une cliente</button></div>
       <div id="clientList"></div>
     </section>
 
@@ -619,7 +674,7 @@ footer{max-width:1180px;margin:0 auto;padding:0 16px calc(var(--sb) + 26px);colo
       <p class="sub">Modèle d’affichage, horaires, fermetures exceptionnelles et rendez-vous à rappeler.</p>
       <div class="card">
         <h3 style="margin:0 0 6px">Modèle d’affichage</h3>
-        <p style="color:var(--muted);margin:0 0 12px">S’applique au site clientes et à Mon espace, sur mobile et sur ordinateur. Les données ne changent pas.</p>
+        <p style="color:var(--muted);margin:0 0 12px">S’applique uniquement au site clientes, sur mobile et sur ordinateur. Mon espace garde toujours son tableau de bord, quel que soit le modèle choisi. Les données ne changent pas.</p>
         <div class="model-pick" id="modelPick">
           <button type="button" data-m="1"><div class="mini" style="background-image:url(../assets/hero-modele1.jpg)"></div><b>Modèle 1</b><small>Photo et horaires côte à côte, bandeau crème « prestations phares », réservation en 4 étapes, agenda coloré.</small></button>
           <button type="button" data-m="2"><div class="mini" style="background-image:url(../assets/hero-modele2.jpg)"></div><b>Modèle 2</b><small>Grande photo pleine largeur, cartes infos, liste des prestations, réservation en 5 étapes.</small></button>
@@ -745,11 +800,20 @@ const LS_KEYS = {
    Équipe), recalculée à chaque rendu par refreshStaff(). */
 let STAFF = [];
 const DAY_NAMES = ['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
+/* Cycle de statuts UNIQUE, aligné sur les agendas pro (Planity, Fresha…) :
+   En attente → Confirmé → Arrivée → En cours → Terminé, avec Annulé et
+   Absente (no-show) en sorties possibles. Les CLÉS ne changent pas (les
+   rendez-vous déjà enregistrés restent valides) ; seul le libellé « Fini »
+   devient « Terminé ». Chaque statut a SA couleur pastel à texte foncé,
+   définie une seule fois dans le CSS (.badge / .blk / .wk-blk). */
 const STATUSES = [
   {k:'pending', l:'En attente'}, {k:'confirmed', l:'Confirmé'}, {k:'arrived', l:'Arrivée'},
-  {k:'inprogress', l:'En cours'}, {k:'done', l:'Fini'}, {k:'cancelled', l:'Annulé'}, {k:'noshow', l:'Absente'}
+  {k:'inprogress', l:'En cours'}, {k:'done', l:'Terminé'}, {k:'cancelled', l:'Annulé'}, {k:'noshow', l:'Absente'}
 ];
 const STATUS_LABEL = Object.fromEntries(STATUSES.map(s=>[s.k,s.l]));
+/* Affichage tolérant : un statut ancien ou inconnu présent dans des données
+   existantes s'affiche quand même (libellé brut), sans jamais d'erreur. */
+function statusLabel(k){ return STATUS_LABEL[k] || k || ''; }
 
 function pad(n){ return String(n).padStart(2,'0'); }
 function toISO(d){ return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
@@ -965,8 +1029,16 @@ function renderAll(){
 
 /* ---------- Vue Aujourd'hui : planning en grille ---------- */
 const TL_PAD = 14; // marge verticale : les libellés d'heures (centrés sur leur trait) ne sont pas coupés en haut et en bas
+/* Sélecteur de vue de l'agenda : 'all' = toutes les coiffeuses côte à
+   côte (l'écran du matin), ou le nom d'une coiffeuse pour ne voir que
+   sa colonne, en pleine largeur. */
+let TODAY_FILTER = 'all';
 function renderToday(){
   refreshStaff(); // colonnes du planning = membres ACTIFS du store équipe
+  if(TODAY_FILTER!=='all' && STAFF.indexOf(TODAY_FILTER)===-1) TODAY_FILTER='all';
+  $('#todayFilter').innerHTML = ['all'].concat(STAFF).map(s=>'<button type="button" data-tf="'+esc(s)+'" class="'+(TODAY_FILTER===s?'on':'')+'" aria-pressed="'+(TODAY_FILTER===s)+'">'+(s==='all'?'Toutes':esc(s))+'</button>').join('');
+  $$('#todayFilter [data-tf]').forEach(b=>b.addEventListener('click',()=>{ TODAY_FILTER=b.dataset.tf; renderToday(); }));
+  const cols = TODAY_FILTER==='all' ? STAFF : STAFF.filter(s=>s===TODAY_FILTER);
   const iso = $('#todayDate').value || todayISO();
   $('#todayDate').value = iso;
   $('#todayTitle').textContent = iso===todayISO() ? 'Aujourd’hui — '+fmtDate(iso) : fmtDate(iso);
@@ -980,7 +1052,10 @@ function renderToday(){
   ranges.forEach(r=>{ T0=Math.min(T0,r[0]); T1=Math.max(T1,r[1]); });
   dayAppts.forEach(a=>{ T0=Math.min(T0,a.start); T1=Math.max(T1,a.start+a.duration); });
   T0 = Math.floor(T0/60)*60; T1 = Math.ceil(T1/60)*60;
-  const PX = innerWidth>=1024 ? 1.4 : 1.15; // 1 h = 69 px sur mobile : un RDV de 45 min reste lisible
+  /* Échelle des heures : sur ordinateur, elle s'adapte à la hauteur de
+     la fenêtre pour que la journée ENTIÈRE tienne dans l'écran (agenda
+     en page complète) ; sur mobile, échelle fixe lisible (1 h = 69 px). */
+  const PX = innerWidth>=1024 ? Math.max(0.72, Math.min(1.4, (innerHeight-430)/(T1-T0))) : 1.15;
   const Y = m => TL_PAD + (m-T0)*PX;
   const height = (T1-T0)*PX + TL_PAD*2;
   // Zones fermées = tout ce qui n'est pas dans une plage d'ouverture
@@ -988,22 +1063,45 @@ function renderToday(){
   ranges.forEach(r=>{ if(r[0]>cur) closed.push([cur,r[0]]); cur=Math.max(cur,r[1]); });
   if(cur<T1) closed.push([cur,T1]);
   const closedLabel = (c)=> !ranges.length ? 'Salon fermé' : (c[0]>ranges[0][0] && c[1]<ranges[ranges.length-1][1] ? 'Pause' : 'Fermé');
-  let html = '<div class="tl-head" style="grid-row:1"></div>' + STAFF.map(s=>'<div class="tl-head" style="grid-row:1">'+esc(s)+'</div>').join('');
+  let html = '<div class="tl-head" style="grid-row:1"></div>' + cols.map(s=>'<div class="tl-head" style="grid-row:1"><span class="tl-av">'+esc(s.charAt(0).toUpperCase())+'</span>'+esc(s)+'</div>').join('');
   let hours = '';
   for(let m=T0;m<=T1;m+=60) hours += '<div class="tl-hour" style="top:'+Y(m)+'px">'+minToStr(m)+'</div>';
   html += '<div class="tl-hours" style="height:'+height+'px;grid-row:2">'+hours+'</div>';
   const now = new Date(), nowMin = now.getHours()*60+now.getMinutes();
-  STAFF.forEach(staff=>{
+  /* Hauteur minimale d'un bloc : l'heure, le nom ET la prestation tiennent
+     toujours en entier (jusqu'à 3 lignes si le nom passe à la ligne).
+     BLK_MIN vaut 60 px sur ordinateur, 56 px sur mobile. */
+  const BLK_MIN = innerWidth>=1024 ? 60 : 56;
+  /* « Fin effective » d'un RDV : sa vraie fin, mais jamais avant que le bloc
+     ait atteint BLK_MIN. Si le RDV suivant commence avant cette fin effective,
+     les blocs se partagent la largeur de la colonne en couloirs côte à côte
+     (comme chez Planity/Fresha/Google Agenda) au lieu de se recouvrir :
+     aucun bloc n'est coupé, aucun texte n'est rogné. */
+  const effEnd = a => Math.max(a.start + a.duration, a.start + Math.ceil(BLK_MIN/PX));
+  cols.forEach(staff=>{
     let col = '';
     for(let m=T0;m<T1;m+=60) col += '<div class="tl-line" style="top:'+Y(m)+'px"></div>';
     closed.forEach(c=>{ if(c[1]-c[0]>=30) col += '<div class="tl-closed" style="top:'+Y(c[0])+'px;height:'+((c[1]-c[0])*PX)+'px">'+closedLabel(c)+'</div>'; });
     if(iso===todayISO() && nowMin>=T0 && nowMin<=T1) col += '<div class="tl-now" style="top:'+Y(nowMin)+'px"></div>';
-    dayAppts.filter(a=>a.staff===staff).sort((a,b)=>a.start-b.start).forEach(a=>{
-      const h = Math.max(36, a.duration*PX - 3);
-      const short = h < 44;
-      col += '<div class="blk '+a.status+'" data-blk="'+a.id+'" role="button" tabindex="0" style="top:'+(Y(a.start)+1)+'px;height:'+h+'px;z-index:2" title="'+esc(a.firstName+' '+a.lastName+' — '+DB.serviceNames(a))+'"><b>'+minToStr(a.start)+' · '+esc(a.firstName)+' '+esc(a.lastName)+'</b>'+(short?'':'<span class="bsub">'+esc(DB.serviceNames(a))+' · '+a.duration+' min</span>')+'</div>';
+    const list = dayAppts.filter(a=>a.staff===staff).sort((a,b)=>a.start-b.start || (a.start+a.duration)-(b.start+b.duration));
+    // Attribution des couloirs (temps effectif) par coiffeuse
+    const laneEnds = [];
+    list.forEach(a=>{
+      let lane = laneEnds.findIndex(end=>end<=a.start);
+      if(lane<0){ lane = laneEnds.length; laneEnds.push(0); }
+      laneEnds[lane] = effEnd(a); a._lane = lane;
     });
-    html += '<div class="tl-body" style="height:'+height+'px;grid-row:2">'+col+'</div>';
+    list.forEach(a=>{
+      const n = 1 + list.filter(o=>o!==a && o.start<effEnd(a) && a.start<effEnd(o)).length;
+      a._lanes = Math.max(1, Math.min(n, laneEnds.length));
+    });
+    list.forEach(a=>{
+      const h = Math.max(BLK_MIN, a.duration*PX - 3);
+      const n = a._lanes, i = Math.min(a._lane, n-1);
+      const pos = 'left:calc('+(i*100/n)+'% + 4px);width:calc('+(100/n)+'% - 8px);right:auto;';
+      col += '<div class="blk '+a.status+(n>1?' narrow':'')+'" data-blk="'+a.id+'" role="button" tabindex="0" style="top:'+(Y(a.start)+1)+'px;height:'+h+'px;z-index:3;'+pos+'" title="'+esc(a.firstName+' '+a.lastName+' — '+DB.serviceNames(a))+'"><b>'+minToStr(a.start)+' · '+esc(a.firstName)+' '+esc(a.lastName)+'</b><span class="bsub">'+esc(DB.serviceNames(a))+' · '+a.duration+' min</span></div>';
+    });
+    html += '<div class="tl-body" data-staff="'+esc(staff)+'" title="Cliquez sur un créneau libre pour créer un rendez-vous" style="height:'+height+'px;grid-row:2">'+col+'</div>';
   });
   $('#timeline').innerHTML = html;
   // Nombre de colonnes variable selon l'équipe : la grille CSS prévoit 2
@@ -1012,9 +1110,9 @@ function renderToday(){
   // et on autorise le défilement horizontal au-delà de 2 coiffeuses.
   const tlEl = $('#timeline');
   const tlHw = window.matchMedia('(min-width:1024px)').matches ? 72 : 42;
-  tlEl.style.gridTemplateColumns = tlHw+'px' + STAFF.map(()=>' 1fr').join('');
-  tlEl.style.minWidth = STAFF.length>2 ? (tlHw + STAFF.length*150)+'px' : '';
-  tlEl.parentElement.style.overflowX = STAFF.length>2 ? 'auto' : '';
+  tlEl.style.gridTemplateColumns = tlHw+'px' + cols.map(()=>' 1fr').join('');
+  tlEl.style.minWidth = cols.length>2 ? (tlHw + cols.length*150)+'px' : '';
+  tlEl.parentElement.style.overflowX = cols.length>2 ? 'auto' : '';
   const active = dayAppts.filter(a=>a.status!=='cancelled');
   $('#daySum').innerHTML = '<span class="badge">'+active.length+' rendez-vous</span>' +
     STAFF.map(s=>'<span class="badge">'+esc(s)+' : '+active.filter(a=>a.staff===s).length+'</span>').join('') +
@@ -1023,6 +1121,23 @@ function renderToday(){
     const open = ()=>{ const a = DB.appointments().find(x=>x.id===b.dataset.blk); if(a){ renderDayDetail(a); $('#dayDetail').scrollIntoView({behavior:'smooth', block:'nearest'}); } };
     b.addEventListener('click', open);
     b.addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); open(); } });
+  });
+  // Clic sur un CRÉNEAU LIBRE d'une colonne → formulaire de création pré-rempli
+  // (coiffeuse de la colonne, jour affiché, heure cliquée arrondie au quart
+  // d'heure). Clic sur un RDV → son détail (ci-dessus) ; clic sur une zone
+  // fermée (pause, fermeture) ou sur un horaire déjà pris → rien.
+  $$('#timeline .tl-body').forEach(body=>{
+    body.addEventListener('click', e=>{
+      if(e.target.closest('[data-blk]') || e.target.closest('.tl-closed')) return;
+      const staff = body.dataset.staff;
+      const rect = body.getBoundingClientRect();
+      const minute = T0 + (e.clientY - rect.top - TL_PAD)/PX;
+      const t = Math.floor(minute/15)*15;
+      if(t<T0 || t>=T1) return;
+      if(!ranges.some(r=> t>=r[0] && t<r[1])) return; // pause ou fermé
+      if(dayAppts.some(a=>a.staff===staff && a.status!=='cancelled' && t < a.start+a.duration && a.start < t+15)) return; // déjà pris
+      openNewRdv('rdv', {staff, date: iso, time: t});
+    });
   });
   // Détail ouvert sur un RDV d'un AUTRE jour : on le referme proprement.
   if(openDetailId && !dayAppts.some(x=>x.id===openDetailId)){
@@ -1062,7 +1177,7 @@ function renderDayDetail(a){
     '<div class="card"><div class="client-head"><div class="avatar">'+esc((a.firstName[0]||'')+(a.lastName[0]||''))+'</div>'+
     '<div><b style="font-family:\'Playfair Display\',serif;font-size:20px">'+esc(a.firstName)+' '+esc(a.lastName)+'</b><br>'+
     '<a href="tel:'+normPhone(a.phone)+'">'+esc(a.phone)+'</a> · '+esc(a.email)+'</div>'+
-    '<span style="flex:1"></span><span class="badge '+a.status+'">'+STATUS_LABEL[a.status]+'</span></div>'+
+    '<span style="flex:1"></span><span class="badge '+a.status+'">'+statusLabel(a.status)+'</span></div>'+
     '<p style="color:var(--creme2)">'+fmtDate(a.date)+' · '+minToStr(a.start)+' – '+minToStr(a.start+a.duration)+' · '+esc(DB.serviceNames(a))+' · avec '+esc(a.staff)+(a.requestedStaff && a.requestedStaff!==a.staff ? ' (choix : '+esc(a.requestedStaff)+')' : '')+'</p>'+
     statusButtons(a)+'</div>';
   bindStatusButtons('#dayDetail');
@@ -1085,23 +1200,24 @@ function renderRdv(){
   syncRdvStaffOptions();
   const base = $('#rdvDate').value || todayISO();
   $('#rdvDate').value = base;
-  const mode = $('#rdvMode').value, staff = $('#rdvStaff').value, q = ($('#rdvSearch').value||'').toLowerCase();
+  const mode = $('#rdvMode').value, staff = $('#rdvStaff').value, stF = $('#rdvStatus').value, q = ($('#rdvSearch').value||'').toLowerCase();
   let from = base, to = base;
   if(mode==='week'){ const d = parseISO(base); const shift = (d.getDay()+6)%7; from = addDays(base,-shift); to = addDays(from,6); }
   const list = DB.appointments()
     .filter(a=> mode==='all' ? true : (a.date>=from && a.date<=to))
     .filter(a=> !staff || a.staff===staff)
+    .filter(a=> !stF || a.status===stF)
     .filter(a=> !q || (a.firstName+' '+a.lastName+' '+a.phone+' '+DB.serviceNames(a)).toLowerCase().includes(q))
     .sort((a,b)=> (a.date.localeCompare(b.date)) || (a.start-b.start));
   $('#rdvList').innerHTML = list.length ? list.map(a=>
-    '<div class="rdv"><div class="top"><span class="who">'+esc(a.firstName)+' '+esc(a.lastName)+'</span><span class="badge '+a.status+'">'+STATUS_LABEL[a.status]+'</span></div>'+
+    '<div class="rdv"><div class="top"><span class="who">'+esc(a.firstName)+' '+esc(a.lastName)+'</span><span class="badge '+a.status+'">'+statusLabel(a.status)+'</span></div>'+
     '<p>'+fmtDate(a.date)+' · '+minToStr(a.start)+' – '+minToStr(a.start+a.duration)+' · '+esc(DB.serviceNames(a))+'</p>'+
     '<p>Avec '+esc(a.staff)+' · <a href="tel:'+normPhone(a.phone)+'">'+esc(a.phone)+'</a> · '+esc(a.email)+'</p>'+
     statusButtons(a)+'</div>'
   ).join('') : '<div class="empty">Aucun rendez-vous pour cette sélection.</div>';
   bindStatusButtons('#rdvList');
 }
-['rdvDate','rdvMode','rdvStaff','rdvSearch'].forEach(id=>$('#'+id).addEventListener('input', renderRdv));
+['rdvDate','rdvMode','rdvStaff','rdvStatus','rdvSearch'].forEach(id=>$('#'+id).addEventListener('input', renderRdv));
 
 /* ---------- Clientes : fiches + fidélité ---------- */
 function clientsAgg(){
@@ -1131,7 +1247,7 @@ function renderClients(){
     '<p style="color:var(--muted);margin-top:10px">Carte fidélité — '+loyalty+' / 10 prestations terminées'+(loyalty===0 && c.done>0 ? ' · 🎉 une prestation offerte gagnée !' : '')+'</p>'+
     '<div class="gauge"><i style="width:'+pct+'%"></i></div>'+
     '<button class="btn small" data-hist="'+i+'" type="button" style="margin-top:12px">Voir l’historique</button>'+
-    '<div class="hist" id="hist-'+i+'">'+c.appts.map(a=>'<p>'+fmtDate(a.date)+' · '+minToStr(a.start)+' — '+esc(DB.serviceNames(a))+' ('+esc(a.staff)+') · '+STATUS_LABEL[a.status]+'</p>').join('')+'</div></div>';
+    '<div class="hist" id="hist-'+i+'">'+c.appts.map(a=>'<p>'+fmtDate(a.date)+' · '+minToStr(a.start)+' — '+esc(DB.serviceNames(a))+' ('+esc(a.staff)+') · '+statusLabel(a.status)+'</p>').join('')+'</div></div>';
   }).join('') : '<div class="empty">Aucune cliente pour cette recherche.</div>';
   $$('#clientList [data-hist]').forEach(b=>b.addEventListener('click',()=>{
     document.getElementById('hist-'+b.dataset.hist).classList.toggle('open');
@@ -1435,9 +1551,9 @@ function renderStats(){
   const cards = [
     {n: dayList.length, l:'Rendez-vous aujourd’hui', dec:0},
     {n: weekList.length, l:'Rendez-vous cette semaine', dec:0},
-    {n: fill, l:'% de remplissage (semaine)', dec:0, suffix:' %'},
+    {n: fill, l:'Taux de remplissage (cette semaine)', dec:0, suffix:' %'},
     {n: done.length, l:'Prestations terminées', dec:0},
-    {n: clientsAgg().length, l:'Clientes connues', dec:0}
+    {n: clientsAgg().length, l:'Clientes enregistrées', dec:0}
   ];
   // Semaine comptée = semaine (lundi → dimanche) de la date du jour, la même que
   // celle de la vue Rendez-vous en mode « Cette semaine » : weekList en est le compte exact.
@@ -1455,9 +1571,14 @@ function renderStats(){
 
 
 /* =====================================================================
-   MODÈLE D'AFFICHAGE + TABLEAU DE BORD (2 modèles)
+   MODÈLE D'AFFICHAGE — DÉCOUPLÉ (retour de Denis)
+   Le choix modèle 1 / modèle 2 ne concerne QUE le site clientes
+   (clientesModel). La gestion, elle, garde TOUJOURS son tableau de
+   bord comme accueil : curModel() vaut donc toujours 1 ici, et
+   changer le modèle clientes ne change plus rien à Mon espace.
    ===================================================================== */
-function curModel(){ return Number(DB.settings().model)===2 ? 2 : 1; }
+function curModel(){ return 1; }
+function clientesModel(){ return Number(DB.settings().model)===2 ? 2 : 1; }
 function applyModel(){
   const m = curModel();
   document.documentElement.dataset.model = String(m);
@@ -1546,31 +1667,49 @@ function renderWeek(){
   days.forEach(d=>(st.hours[String(parseISO(d).getDay())]||[]).forEach(r=>{ T0=Math.min(T0,r[0]); T1=Math.max(T1,r[1]); }));
   appts.forEach(a=>{ T0=Math.min(T0,a.start); T1=Math.max(T1,a.start+a.duration); });
   T0=Math.floor(T0/60)*60; T1=Math.ceil(T1/60)*60;
-  const PX = 0.95, H=(T1-T0)*PX, Y=m=>(m-T0)*PX;
+  /* Vue semaine refaite : échelle plus lisible (1 h = 69 px) et hauteur
+     minimale de bloc de 38 px — l'heure et le nom de la cliente tiennent
+     TOUJOURS en entier sur 2 lignes, jamais tronqués. La « fin effective »
+     (hauteur minimale incluse) sert au calcul des couloirs, comme dans
+     l'agenda du jour : pas de recouvrement, pas de coupure. Les blocs
+     portent la couleur de leur STATUT (même palette que partout ailleurs) ;
+     la coiffeuse reste dans l'infobulle et dans le détail du rendez-vous. */
+  const PX = 1.15, WK_MIN = 38, H=(T1-T0)*PX, Y=m=>(m-T0)*PX;
+  const effEndW = a => Math.max(a.start + a.duration, a.start + Math.ceil(WK_MIN/PX));
   $('#weekLbl').textContent = 'Du '+parseISO(days[0]).getDate()+' au '+parseISO(days[days.length-1]).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});
-  const staff = TEAM.actives().map(m=>m.name);
   let head = '<div></div>' + days.map(d=>{ const dt=parseISO(d); return '<div class="wk-h'+(d===todayISO()?' today':'')+'">'+DAY_NAMES[dt.getDay()].slice(0,3)+'<b>'+dt.getDate()+'</b></div>'; }).join('');
   let hours = ''; for(let m=T0;m<=T1;m+=60) hours += '<div style="top:'+Y(m)+'px">'+minToStr(m)+'</div>';
   let cols = days.map(d=>{
     const ranges = st.closures.includes(d) ? [] : (st.hours[String(parseISO(d).getDay())]||[]).slice().sort((x,y)=>x[0]-y[0]);
     let c=''; for(let m=T0;m<T1;m+=60) c+='<div class="wk-line" style="top:'+Y(m)+'px"></div>';
     let cur=T0; ranges.forEach(r=>{ if(r[0]>cur) c+='<div class="wk-off" style="top:'+Y(cur)+'px;height:'+(r[0]-cur)*PX+'px"></div>'; cur=Math.max(cur,r[1]); }); if(cur<T1) c+='<div class="wk-off" style="top:'+Y(cur)+'px;height:'+(T1-cur)*PX+'px"></div>';
-    // Couloirs : pleine largeur, partagée seulement entre rendez-vous qui se chevauchent
+    // Couloirs : pleine largeur, partagée seulement entre rendez-vous qui se chevauchent (temps effectif inclus)
     const dl = appts.filter(a=>a.date===d).sort((x,y)=>x.start-y.start);
-    const lanes=[]; dl.forEach(a=>{ let k=lanes.findIndex(end=>end<=a.start); if(k<0){ k=lanes.length; lanes.push(0);} lanes[k]=a.start+a.duration; a._lane=k; });
-    dl.forEach(a=>{ a._n = 1 + dl.filter(o=>o!==a && o.start<a.start+a.duration && a.start<o.start+o.duration).length; a._n=Math.min(a._n,lanes.length); });
+    const lanes=[]; dl.forEach(a=>{ let k=lanes.findIndex(end=>end<=a.start); if(k<0){ k=lanes.length; lanes.push(0);} lanes[k]=effEndW(a); a._lane=k; });
+    dl.forEach(a=>{ a._n = 1 + dl.filter(o=>o!==a && o.start<effEndW(a) && a.start<effEndW(o)).length; a._n=Math.min(a._n,lanes.length); });
     dl.forEach(a=>{
       const n=Math.max(1,a._n), i=Math.min(a._lane,n-1);
-      const h=Math.max(22,a.duration*PX-2);
-      c+='<button type="button" class="wk-blk" data-id="'+a.id+'" style="top:'+(Y(a.start)+1)+'px;height:'+h+'px;left:calc('+(i/n*100)+'% + 3px);width:calc('+(100/n)+'% - 6px);background:'+staffColor(a.staff)+'" title="'+esc(a.firstName+' '+a.lastName+' — '+DB.serviceNames(a)+' — '+a.staff)+'"><span>'+minToStr(a.start)+'</span><b>'+esc(shortName(a))+'</b>'+(h>44?esc(DB.serviceNames(a)):'')+'</button>';
+      const h=Math.max(WK_MIN,a.duration*PX-2);
+      c+='<button type="button" class="wk-blk '+a.status+'" data-id="'+a.id+'" style="top:'+(Y(a.start)+1)+'px;height:'+h+'px;left:calc('+(i/n*100)+'% + 3px);width:calc('+(100/n)+'% - 6px)" title="'+esc(a.firstName+' '+a.lastName+' — '+DB.serviceNames(a)+' — '+a.staff+' — '+statusLabel(a.status))+'"><span class="wt">'+minToStr(a.start)+'</span><b>'+esc(shortName(a))+'</b>'+(h>=56?'<span class="ws">'+esc(DB.serviceNames(a))+'</span>':'')+'</button>';
     });
-    return '<div class="wk-col" style="height:'+H+'px">'+c+'</div>';
+    return '<div class="wk-col" data-date="'+d+'" style="height:'+H+'px">'+c+'</div>';
   }).join('');
   const w=$('#week');
   w.style.gridTemplateColumns='52px repeat('+days.length+',minmax(0,1fr))';
   w.innerHTML = head + '<div class="wk-hours" style="height:'+H+'px">'+hours+'</div>' + cols;
-  $('#weekLegend').innerHTML = staff.map(s=>'<span style="display:inline-flex;align-items:center;gap:6px;margin-right:14px;font-size:13px;color:var(--creme2)"><i style="width:10px;height:10px;border-radius:3px;background:'+staffColor(s)+'"></i>'+esc(s)+'</span>').join('');
+  // Légende = les statuts (mêmes badges que l'agenda du jour) : une couleur = un statut partout
+  $('#weekLegend').innerHTML = '<span style="display:inline-flex;gap:6px;flex-wrap:wrap;vertical-align:middle">'+STATUSES.map(s=>'<span class="badge '+s.k+'">'+s.l+'</span>').join('')+'</span>';
   $$('#week .wk-blk').forEach(b=>b.addEventListener('click',()=>openAppt(b.dataset.id)));
+  // Clic sur un espace libre d'un jour → création pré-remplie (jour + heure cliquée)
+  $$('#week .wk-col').forEach(colEl=>{
+    colEl.addEventListener('click', e=>{
+      if(e.target.closest('.wk-blk') || e.target.closest('.wk-off')) return;
+      const rect = colEl.getBoundingClientRect();
+      const t = Math.floor((T0 + (e.clientY - rect.top)/PX)/15)*15;
+      if(t<T0 || t>=T1) return;
+      openNewRdv('rdv', {date: colEl.dataset.date, time: t});
+    });
+  });
 }
 function upcomingList(n){
   const now=new Date(), nowMin=now.getHours()*60+now.getMinutes(), t=todayISO();
@@ -1593,7 +1732,7 @@ function renderClientCard(){
 }
 function renderMobileAgenda(day){
   const l = day.slice().sort((a,b)=>a.start-b.start);
-  $('#mAgenda').innerHTML = l.length ? l.map(a=>'<button type="button" class="agenda-l" data-id="'+a.id+'"><span class="h">'+minToStr(a.start)+'</span><span class="bar" style="background:'+staffColor(a.staff)+'"></span><span class="tx"><b>'+esc(shortName(a))+'</b><small>'+esc(DB.serviceNames(a))+' · '+esc(a.staff)+'</small></span><svg class="ico" style="color:var(--muted)"><use href="#i-chev"/></svg></button>').join('') : '<p class="empty" style="margin-top:8px">Aucun rendez-vous ce jour-là.</p>';
+  $('#mAgenda').innerHTML = l.length ? l.map(a=>'<button type="button" class="agenda-l" data-id="'+a.id+'"><span class="h">'+minToStr(a.start)+'</span><span class="bar" style="background:'+staffColor(a.staff)+'"></span><span class="tx"><b>'+esc(shortName(a))+'</b><small>'+esc(DB.serviceNames(a))+' · '+esc(a.staff)+' · '+statusLabel(a.status)+'</small></span><svg class="ico" style="color:var(--muted)"><use href="#i-chev"/></svg></button>').join('') : '<p class="empty" style="margin-top:8px">Aucun rendez-vous ce jour-là.</p>';
   $$('#mAgenda .agenda-l').forEach(b=>b.addEventListener('click',()=>openAppt(b.dataset.id)));
 }
 function openAppt(id){
@@ -1610,7 +1749,7 @@ $$('.bell').forEach(b=>b.addEventListener('click',()=>{ showView('rdv'); scrollT
 $$('[data-newrdv]').forEach(b=>b.addEventListener('click',()=>openNewRdv(b.dataset.newrdv)));
 
 /* ---------- Nouveau rendez-vous (pris par le salon) ---------- */
-const NR = { svcs:new Set() };
+const NR = { svcs:new Set(), preferTime:null };
 function svcDur(ids){ return ids.reduce((t,id)=>{ const x=DB.serviceById(id); return t+(x?x.duration:0); },0); }
 function nrSlots(){
   const iso=$('#nrDate').value, staff=$('#nrStaff').value, dur=svcDur(Array.from(NR.svcs));
@@ -1620,9 +1759,18 @@ function nrSlots(){
   const busy = DB.appointments().filter(a=>a.date===iso && a.staff===staff && a.status!=='cancelled');
   const opts=[]; ranges.forEach(([rs,re])=>{ for(let s=rs;s+dur<=re;s+=15){ if(!busy.some(a=>s<a.start+a.duration && a.start<s+dur)) opts.push(s); } });
   sel.innerHTML = opts.length ? opts.map(s=>'<option value="'+s+'">'+minToStr(s)+'</option>').join('') : '<option value="">'+(ranges.length?'Aucun horaire libre':'Salon fermé ce jour-là')+'</option>';
+  // Heure demandée par le clic sur un créneau de l'agenda : on la présélectionne
+  // dès que les prestations choisies la rendent libre (sinon, l'horaire libre
+  // le plus proche à partir de cette heure).
+  if(opts.length && NR.preferTime!=null){
+    let pick = opts.indexOf(NR.preferTime)!==-1 ? NR.preferTime : opts.find(s=>s>=NR.preferTime);
+    if(pick==null) pick = opts[opts.length-1];
+    sel.value = String(pick);
+  }
 }
-function openNewRdv(kind){
+function openNewRdv(kind, preset){
   NR.svcs.clear();
+  NR.preferTime = preset && preset.time!=null ? preset.time : null;
   $('#nrTitle').textContent = kind==='client' ? 'Nouvelle cliente' : 'Nouveau rendez-vous';
   $('#nrNote').style.display = kind==='client' ? 'block' : 'none';
   ['#nrFirst','#nrLast','#nrPhone','#nrEmail'].forEach(s=>$(s).value='');
@@ -1630,7 +1778,8 @@ function openNewRdv(kind){
   $('#nrSvcs').innerHTML = DB.services().filter(s=>s.active).map(s=>'<button type="button" data-id="'+esc(s.id)+'">'+esc(s.name)+' · '+s.duration+' min</button>').join('');
   $$('#nrSvcs button').forEach(b=>b.addEventListener('click',()=>{ const id=b.dataset.id; NR.svcs.has(id)?NR.svcs.delete(id):NR.svcs.add(id); b.classList.toggle('on'); nrSlots(); }));
   $('#nrStaff').innerHTML = TEAM.actives().map(m=>'<option>'+esc(m.name)+'</option>').join('');
-  $('#nrDate').value = DASH_DATE && DASH_DATE>=todayISO() ? DASH_DATE : todayISO();
+  if(preset && preset.staff) $('#nrStaff').value = preset.staff;
+  $('#nrDate').value = preset && preset.date ? preset.date : (DASH_DATE && DASH_DATE>=todayISO() ? DASH_DATE : todayISO());
   nrSlots(); openOv('#newRdvOv');
 }
 ['#nrDate','#nrStaff'].forEach(s=>$(s).addEventListener('change',nrSlots));
@@ -1649,13 +1798,15 @@ $('#nrSave').addEventListener('click',()=>{
 
 /* ---------- Choix du modèle (Paramètres) ---------- */
 function renderModelPick(){
-  const m=curModel();
+  const m=clientesModel();
   $$('#modelPick button').forEach(b=>b.classList.toggle('on', Number(b.dataset.m)===m));
 }
 $$('#modelPick button').forEach(b=>b.addEventListener('click',()=>{
   const st=DB.settings(); st.model=Number(b.dataset.m); DB.saveSettings(st);
-  applyModel(); renderAll();
-  showMsg($('#modelMsg'),'Modèle '+st.model+' appliqué au site clientes et à Mon espace.',true);
+  /* Découplage : on ne touche PAS à l'affichage de Mon espace —
+     seul le site clientes change de modèle. */
+  renderModelPick();
+  showMsg($('#modelMsg'),'Modèle '+st.model+' appliqué au site clientes uniquement. Mon espace garde toujours son tableau de bord.',true);
 }));
 
 /* ---------- Démarrage (TOUT À LA FIN du script) ----------
