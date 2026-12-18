@@ -74,7 +74,15 @@ nav.mainnav a:hover{background:var(--noir3);color:var(--orclair)}
 .hero h1{font-size:clamp(42px,9vw,74px);line-height:1.04;margin:14px 0 10px;font-weight:900}
 .hero h1 em{font-style:italic;background:linear-gradient(92deg,#F3D98B,#C9A24B 55%,#9A7A2E);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p.sub{color:var(--creme2);font-size:19px;margin:0 auto 26px;max-width:520px}
-.hero-logo{display:block;width:128px;height:128px;object-fit:cover;border-radius:50%;border:3px solid var(--or);box-shadow:0 14px 34px rgba(0,0,0,.5),0 0 0 6px rgba(201,162,75,.15);margin:0 auto 20px;animation:logoIn .9s cubic-bezier(.22,1,.36,1) both}
+/* Harmonisation mobile/ordinateur : le logo du héros mobile est le MÊME
+   composant que le grand logo desktop (.hero-logo-big) — cadre carré aux
+   coins arrondis, image ENTIÈRE en object-fit:contain sur fond #FEFEFE
+   (la couleur du fond de l'image), bordure dorée. Avant, le mobile avait
+   un petit médaillon ROND différent, en cover (image recadrée). Seule la
+   taille change (~196 px, centrée au-dessus du titre). Sur desktop, ce
+   logo reste masqué (.hero-txt .hero-logo{display:none}) au profit de
+   .hero-logo-big dans la colonne de droite : même visuel, même cadre. */
+.hero-logo{display:block;width:min(196px,72vw);aspect-ratio:1;object-fit:contain;background:#FEFEFE;border-radius:24px;border:3px solid var(--or);box-shadow:0 18px 44px rgba(0,0,0,.5),0 0 0 7px rgba(201,162,75,.14);margin:0 auto 22px;animation:logoIn .9s cubic-bezier(.22,1,.36,1) both}
 .hero-vis{display:none}
 .hero-logo-big{display:block;width:100%;max-width:500px;aspect-ratio:1;object-fit:contain;background:#FEFEFE;border-radius:44px;border:4px solid var(--or);box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 0 10px rgba(201,162,75,.14);animation:logoIn 1s cubic-bezier(.22,1,.36,1) both}
 /* Correctif logo héros rogné : l'image officielle est CARRÉE (1179×1179) et
@@ -359,19 +367,23 @@ footer .flogo-img{display:block;width:200px;max-width:70vw;height:auto;margin:0 
      (le texte complet reste dans le lien pour les lecteurs d'écran),
      toujours sur UNE ligne ; le nom du salon reste à 20 px, bien lisible. */
   nav.mainnav a.keep{display:inline-flex;white-space:nowrap}
-  header .btn.keep{font-size:0;padding:11px 18px}
+  /* (padding 10px 16px = exactement celui de .btn.small, le bouton desktop :
+     même dégradé .btn.gold, même rayon, même ombre des deux côtés.) */
+  header .btn.keep{font-size:0;padding:10px 16px}
   header .btn.keep::after{content:"Réserver";font-size:15px;font-weight:600;line-height:1.1}
   /* 2. Carte dorée d'appel : titre réduit sur mobile + tiret insécable dans
      le HTML = le titre tient entier sur une ligne, jamais coupé en plein mot. */
   .cta-card{padding:20px 18px}
   .cta-card b{font-size:23px}
-  /* 3. Horaires : le white-space:nowrap (pensé pour le desktop) faisait
-     déborder les lignes hors de la carte sur mobile. Ici le jour passe sur
-     sa propre ligne et les horaires dessous, à gauche, retour à la ligne
-     autorisé : tout est lisible en entier, sans débordement horizontal.
-     Le desktop garde « jour à gauche / horaires à droite » sur une ligne. */
-  .hrow{flex-direction:column;align-items:flex-start;gap:1px;padding:8px 0}
-  .hrow b{white-space:normal;text-align:left;font-size:15px}
+  /* 3. Horaires — harmonisé avec le desktop : MÊME structure « jour à
+     gauche / horaires à droite » qu'en version ordinateur (la règle de
+     base .hrow, en flex space-between, s'applique telle quelle). Le
+     white-space:nowrap du desktop faisait déborder la ligne hors de la
+     carte sur mobile : ici les horaires gardent leur bloc à droite mais
+     se replient en 2 lignes DEDANS (white-space:normal, alignés à droite,
+     largeur max 62 %, police 14 px) — aucun texte tronqué, aucun
+     débordement, et le rendu est le même que sur desktop, en plus compact. */
+  .hrow b{white-space:normal;text-align:right;font-size:14px;max-width:62%}
   /* 4. Effet « fantôme » au défilement : l'apparition combinait opacité +
      remontée de 28 px ; pendant la transition, la section semi-transparente
      et décalée se superposait aux blocs voisins (doubles textes observés).
