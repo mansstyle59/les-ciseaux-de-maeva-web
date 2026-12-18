@@ -434,12 +434,6 @@ footer .flogo-img{display:block;width:200px;max-width:70vw;height:auto;margin:0 
 
 <div class="marquee" aria-hidden="true"><div class="track" id="marqueeTrack"></div></div>
 
-<section class="bloc reveal">
-  <button class="cta-card" id="ctaCard" type="button">
-    <span class="txt"><b>Prendre rendez‑vous</b><small>Réservez votre prestation en quelques clics</small></span>
-    <span class="ic">📅</span>
-  </button>
-</section>
 
 <section class="bloc reveal">
   <div class="sec-head"><div class="kicker">Catégories</div><h2>Que souhaitez-vous ?</h2></div>
@@ -572,7 +566,7 @@ footer .flogo-img{display:block;width:200px;max-width:70vw;height:auto;margin:0 
     <div class="fcol">
       <h4>Le salon</h4>
       <p><a href="#prestations">Nos prestations</a></p>
-      <p><a href="#reservation">Prendre rendez-vous</a></p>
+      <p><a href="#prestations">Voir les prestations</a></p>
       <p><a href="#mes-rendez-vous">Mes rendez-vous</a></p>
       <p><a href="#avis">Avis Google — 5,0 · 21 avis</a></p>
     </div>
@@ -890,7 +884,7 @@ function goStep(n, dir){
 $('#toStep2').addEventListener('click',()=>goStep(2,1));
 $('#toStep3').addEventListener('click',()=>goStep(3,1));
 $$('[data-back]').forEach(b=>b.addEventListener('click',()=>goStep(Number(b.dataset.back),-1)));
-$('#ctaCard').addEventListener('click',()=>document.getElementById('reservation').scrollIntoView({behavior:'smooth'}));
+
 
 function showMsg(el, txt, ok){
   el.textContent = txt;
