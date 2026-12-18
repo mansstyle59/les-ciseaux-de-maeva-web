@@ -1,9 +1,10 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" data-model="1">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Gestion — Les ciseaux de Maëva</title>
+<title>Mon espace — Les ciseaux de Maëva</title>
+<script>(function(){var m=1;try{var s=JSON.parse(localStorage.getItem('maevaWeb.settings.v2')||'{}');if(s&&Number(s.model)===2)m=2;}catch(e){}document.documentElement.setAttribute('data-model',String(m));})();</script>
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="../assets/icone-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../assets/icone-180.png">
@@ -279,9 +280,156 @@ footer{max-width:1180px;margin:0 auto;padding:0 16px calc(var(--sb) + 26px);colo
   .topbar .row .btn.small{padding:7px 10px;font-size:13px}
   .topbar .ttl{font-size:19px}
 }
+
+/* =====================================================================
+   TABLEAU DE BORD — 2 modèles (html[data-model="1"|"2"])
+   ===================================================================== */
+.ico{width:1em;height:1em;flex:none;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.only-m1,.only-m2{display:none}
+[data-model="1"] .only-m1{display:revert}
+[data-model="2"] .only-m2{display:revert}
+[data-model="1"] .side-status{display:flex}
+[data-model="2"] .btn.only-m2{display:flex}
+.side-tabs .tab{display:flex;align-items:center;gap:12px}
+.side-tabs .tab .ico{font-size:20px}
+.side-status{display:none;gap:10px;align-items:center;border:1px solid var(--ligne);border-radius:14px;padding:12px 14px;font-size:13.5px;line-height:1.3;color:var(--creme2)}
+.side-status i{display:block;width:10px;height:10px;border-radius:50%;background:#4CC46A;box-shadow:0 0 0 4px rgba(76,196,106,.18);flex:none}
+.side-status small{display:block;color:var(--muted)}
+.dash-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+.dash-head h2{margin:0;font-size:32px;color:var(--orclair)}
+.dash-head p{margin:2px 0 0;color:var(--muted)}
+.dash-head .sp{flex:1}
+.datenav{display:flex;align-items:center;gap:4px;background:var(--noir2);border:1px solid var(--ligne);border-radius:12px;padding:4px}
+.datenav button{background:none;border:0;color:var(--creme);width:38px;height:38px;border-radius:10px;font-size:18px;display:flex;align-items:center;justify-content:center}
+.datenav span{padding:0 10px;font-weight:600;min-width:200px;text-align:center}
+.bell{position:relative;width:44px;height:44px;border-radius:12px;background:var(--noir2);border:1px solid var(--ligne);display:flex;align-items:center;justify-content:center;font-size:21px;color:var(--orclair)}
+.bell b{position:absolute;top:-5px;right:-5px;min-width:20px;height:20px;border-radius:99px;background:#E86A5A;color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center;padding:0 5px}
+.avatar-m{width:44px;height:44px;border-radius:50%;background:var(--grad);color:#171106;font-family:'Playfair Display',serif;font-weight:700;font-size:19px;display:flex;align-items:center;justify-content:center}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-bottom:18px}
+[data-model="2"] .kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+.kpi{background:var(--noir2);border:1px solid var(--ligne);border-radius:16px;padding:16px 18px;min-width:0}
+.kpi .kh{display:flex;align-items:center;gap:10px;color:var(--creme2);font-size:14px;font-weight:500;line-height:1.2}
+.kpi .kh .ico{font-size:22px;color:var(--or)}
+.kpi .kv{font-family:'Jost',sans-serif;font-size:32px;font-weight:600;margin:8px 0 2px;color:var(--creme);white-space:nowrap}
+.kpi .kv small{font-size:16px;color:var(--muted);font-weight:500}
+.kpi .kd{font-size:13px;color:#8FD3A0}
+.kpi .kd.neutral{color:var(--muted)}
+.dash-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px}
+.dash-grid .card{margin:0}
+.ch{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.ch h3{margin:0;font-family:'Jost',sans-serif;font-size:18px;font-weight:600}
+.ch a,.ch button.lnk{color:var(--orclair);font-size:14px;text-decoration:none;background:none;border:0;font-weight:500}
+.weeknav{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:14px}
+.weeknav button{background:var(--noir3);border:1px solid var(--ligne);color:var(--creme);width:32px;height:32px;border-radius:9px}
+.week{display:grid;position:relative}
+.wk-h{text-align:center;font-size:13.5px;color:var(--creme2);padding:6px 2px 10px;line-height:1.2}
+.wk-h b{display:block;font-size:16px;color:var(--creme)}
+.wk-h.today{background:var(--grad);border-radius:10px;color:#171106}
+.wk-h.today b{color:#171106}
+.wk-col{position:relative;border-left:1px solid var(--ligne)}
+.wk-hours{position:relative}
+.wk-hours div{position:absolute;right:8px;font-size:12px;color:var(--muted);transform:translateY(-50%)}
+.wk-line{position:absolute;left:0;right:0;border-top:1px dashed rgba(201,162,75,.14)}
+.wk-blk{position:absolute;border-radius:8px;padding:4px 8px;font-size:12px;line-height:1.2;overflow:hidden;border:0;text-align:left;color:#fff}
+.wk-blk b{display:block;font-size:12px}
+.wk-off{position:absolute;left:0;right:0;background:repeating-linear-gradient(45deg,rgba(201,162,75,.05) 0 6px,transparent 6px 12px)}
+.up{display:flex;align-items:center;gap:12px;width:100%;padding:11px 0;border:0;border-top:1px solid var(--ligne);background:none;text-align:left;color:var(--creme)}
+.up:first-child{border-top:0}
+.up .av{width:40px;height:40px;border-radius:50%;background:var(--noir3);border:1.5px solid var(--or);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;color:var(--orclair);flex:none}
+.up .tx{flex:1;min-width:0}
+.up .tx b{display:block;font-size:15.5px}
+.up .tx small{color:var(--muted);font-size:13.5px}
+.up .ico{color:var(--muted);font-size:18px}
+.cl-sum{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}
+.cl-sum .n{font-size:40px;font-weight:600;line-height:1}
+.cl-sum ul{list-style:none;margin:0;padding:0;font-size:14px}
+.cl-sum li{display:flex;justify-content:space-between;gap:10px;padding:4px 0;color:var(--creme2)}
+.cl-sum li b{color:var(--creme)}
+.agenda-l{display:flex;align-items:center;gap:12px;width:100%;background:var(--noir);border:1px solid var(--ligne);border-radius:12px;padding:10px 12px;margin-top:8px;text-align:left;color:var(--creme)}
+.agenda-l .h{font-weight:600;font-size:15px;width:46px}
+.agenda-l .bar{width:4px;align-self:stretch;border-radius:4px}
+.agenda-l .tx{flex:1;min-width:0}
+.agenda-l .tx b{display:block;font-size:15px}
+.agenda-l .tx small{color:var(--muted);font-size:13px}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.quick button{background:var(--noir2);border:1px solid var(--ligne);border-radius:14px;padding:14px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--creme);font-weight:600;font-size:14px}
+.quick .ico{font-size:24px;color:var(--or)}
+.m-dash{display:none}
+/* Modale nouveau rendez-vous / menu Plus */
+.ov{position:fixed;inset:0;z-index:120;background:rgba(8,6,4,.72);display:none;align-items:flex-end;justify-content:center}
+.ov.open{display:flex}
+.ov .sheet{width:100%;max-width:560px;max-height:90vh;max-height:90dvh;overflow:auto;overscroll-behavior:contain;background:var(--noir2);border:1px solid var(--ligne);border-radius:24px 24px 0 0;padding:22px 20px calc(22px + var(--sb))}
+.ov .sheet h3{margin:0 0 14px;font-size:23px}
+@media (min-width:1024px){ .ov{align-items:center} .ov .sheet{border-radius:22px} }
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fgrid label,.fl{display:block;font-size:13.5px;color:var(--creme2);margin:0 0 5px;font-weight:500}
+.fgrid input,.fgrid select,.sheet select,.sheet input[type="date"]{width:100%;background:var(--noir);border:1.5px solid rgba(201,162,75,.35);border-radius:12px;padding:12px;color:var(--creme);min-height:48px}
+.svc-checks{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}
+.svc-checks button{background:var(--noir);border:1.5px solid var(--ligne);border-radius:99px;padding:8px 14px;color:var(--creme2);font-size:14.5px}
+.svc-checks button.on{background:var(--grad);color:#171106;border-color:transparent}
+.more-links button,.more-links a{display:flex;align-items:center;gap:14px;width:100%;padding:14px 6px;border:0;border-bottom:1px solid var(--ligne);background:none;color:var(--creme);font-size:17px;text-decoration:none;text-align:left}
+.more-links .ico{color:var(--or);font-size:22px}
+.model-pick{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.model-pick button{background:var(--noir);border:1.5px solid var(--ligne);border-radius:16px;padding:16px;text-align:left;color:var(--creme)}
+.model-pick button b{display:block;font-size:17px;margin-bottom:4px}
+.model-pick button small{color:var(--muted);font-size:13.5px;line-height:1.35;display:block}
+.model-pick button.on{border-color:var(--or);box-shadow:0 0 0 2px var(--or)}
+.model-pick .mini{height:60px;border-radius:10px;margin-bottom:10px;background-size:cover;background-position:center}
+.bnav-g{display:none}
+
+@media (min-width:1024px){
+  .dash-grid .week-card{grid-row:span 2}
+}
+@media (max-width:1023px){
+  /* Mobile : en-tête compact, onglets remplacés par la barre basse */
+  .tabs{display:none!important}
+  .topbar .row .btn.small{display:none}
+  .topbar .row{flex-wrap:nowrap}
+  .topbar .bell,.topbar .avatar-m{width:40px;height:40px}
+  main{padding-bottom:calc(96px + var(--sb))}
+  footer{padding-bottom:calc(96px + var(--sb))}
+  .d-dash{display:none!important}
+  .m-dash{display:block}
+  .dash-head h2{font-size:25px}
+  .kpis,[data-model="2"] .kpis{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .kpi{padding:12px 8px;text-align:center}
+  .kpi .kh{justify-content:center;font-size:0}
+  .kpi .kh .ico{font-size:22px}
+  .kpi .kv{font-size:22px;margin:6px 0 0}
+  .kpi .kv small{font-size:13px}
+  .kpi .kd{display:none}
+  .kpi .kl{font-size:12px;color:var(--muted);line-height:1.2}
+  .kpi.mhide{display:none}
+  .fgrid{grid-template-columns:1fr}
+  .model-pick{grid-template-columns:1fr}
+  .bnav-g{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:70;background:#17130F;border-top:1px solid rgba(201,162,75,.45);padding:6px 2px calc(6px + var(--sb))}
+  .bnav-g button{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--muted);font-size:11px;font-weight:600;padding:4px 0}
+  .bnav-g button .ico{font-size:22px}
+  .bnav-g button.on{color:var(--orclair)}
+}
+@media (min-width:1024px){ .kpi .kl{display:none} }
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v8.5a1 1 0 0 1-1 1h-4.5V15h-5v5.5H5a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="9" r="3.3"/><path d="M3 19.5a6 6 0 0 1 12 0"/><circle cx="16.5" cy="8" r="2.6"/><path d="M15.5 13.2a5 5 0 0 1 6 5"/></symbol>
+  <symbol id="i-team" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="3"/><circle cx="5.5" cy="10" r="2.3"/><circle cx="18.5" cy="10" r="2.3"/><path d="M7 19.5a5 5 0 0 1 10 0M1.8 18.5a3.8 3.8 0 0 1 5.4-3.4M22.2 18.5a3.8 3.8 0 0 0-5.4-3.4"/></symbol>
+  <symbol id="i-sc" viewBox="0 0 24 24"><circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.2 15.8 19 3M15.8 15.8 5 3"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M5 20v-6M10 20V9M15 20v-8M20 20V5"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-euro" viewBox="0 0 24 24"><path d="M17.5 6.5a7 7 0 1 0 0 11M4 10.5h9M4 13.5h9"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="i-dots" viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-userplus" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M19 8v6M16 11h6"/></symbol>
+  <symbol id="i-site" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="14" rx="2"/><path d="M3 9h18"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l4-4-4-4M14 12H4"/></symbol>
+</svg>
 
 <!-- ======== Connexion (code de démonstration) ======== -->
 <div id="login">
@@ -310,15 +458,17 @@ footer{max-width:1180px;margin:0 auto;padding:0 16px calc(var(--sb) + 26px);colo
       <div class="ttl">Les ciseaux de Maëva<span>Gestion du salon</span></div>
     </div>
     <nav class="side-tabs">
-      <button class="tab on" data-view="today" type="button">Aujourd’hui</button>
-      <button class="tab" data-view="rdv" type="button">Rendez-vous</button>
-      <button class="tab" data-view="clients" type="button">Clientes</button>
-      <button class="tab" data-view="equipe" type="button">Équipe</button>
-      <button class="tab" data-view="prestations" type="button">Prestations</button>
-      <button class="tab" data-view="stats" type="button">Statistiques</button>
-      <button class="tab" data-view="reglages" type="button">Réglages</button>
+      <button class="tab on" data-view="dash" type="button"><svg class="ico"><use href="#i-home"/></svg><span id="navDashLbl">Tableau de bord</span></button>
+      <button class="tab" data-view="today" type="button"><svg class="ico"><use href="#i-cal"/></svg>Agenda du jour</button>
+      <button class="tab" data-view="rdv" type="button"><svg class="ico"><use href="#i-list"/></svg>Rendez-vous</button>
+      <button class="tab" data-view="clients" type="button"><svg class="ico"><use href="#i-users"/></svg>Clientes</button>
+      <button class="tab" data-view="equipe" type="button"><svg class="ico"><use href="#i-team"/></svg>Équipe</button>
+      <button class="tab" data-view="prestations" type="button"><svg class="ico"><use href="#i-sc"/></svg>Prestations</button>
+      <button class="tab" data-view="stats" type="button"><svg class="ico"><use href="#i-chart"/></svg>Statistiques</button>
+      <button class="tab" data-view="reglages" type="button"><svg class="ico"><use href="#i-gear"/></svg>Paramètres</button>
     </nav>
     <div class="side-foot">
+      <div class="side-status only-m1"><i></i><span>Salon en ligne<small>Réservations actives</small></span></div>
       <a class="btn small" href="../index.html">Voir le site clientes</a>
       <button class="btn small" id="logoutBtnSide" type="button">Se déconnecter</button>
       <span class="demo-tag">Démonstration</span>
@@ -329,11 +479,14 @@ footer{max-width:1180px;margin:0 auto;padding:0 16px calc(var(--sb) + 26px);colo
       <img class="brand-logo" src="../assets/logo-maeva-officiel.jpg" alt="" width="1179" height="1179" loading="lazy" decoding="async">
       <div class="ttl">Les ciseaux de Maëva<span>Gestion du salon</span></div>
       <span style="flex:1"></span>
+      <button class="bell" type="button" aria-label="Rendez-vous à confirmer"><svg class="ico"><use href="#i-bell"/></svg><b></b></button>
+      <span class="avatar-m" id="mAvatar">M</span>
       <a class="btn small" href="../index.html">Voir le site clientes</a>
       <button class="btn small" id="logoutBtn" type="button">Se déconnecter</button>
     </div>
     <div class="tabs" id="tabs">
-      <button class="tab on" data-view="today" type="button">Aujourd’hui</button>
+      <button class="tab on" data-view="dash" type="button">Accueil</button>
+      <button class="tab" data-view="today" type="button">Aujourd’hui</button>
       <button class="tab" data-view="rdv" type="button">Rendez-vous</button>
       <button class="tab" data-view="clients" type="button">Clientes</button>
       <button class="tab" data-view="equipe" type="button">Équipe</button>
@@ -345,7 +498,53 @@ footer{max-width:1180px;margin:0 auto;padding:0 16px calc(var(--sb) + 26px);colo
 
   <main>
     <!-- Aujourd'hui -->
-    <section class="view on" id="view-today">
+    <section class="view on" id="view-dash">
+      <div class="dash-head">
+        <div><h2 id="dashHello">Bonjour Maëva 👋</h2><p>Voici la synthèse de votre salon.</p></div>
+        <span class="sp"></span>
+        <div class="datenav"><button type="button" id="dashPrev" aria-label="Jour précédent">‹</button><span id="dashDate"></span><button type="button" id="dashNext" aria-label="Jour suivant">›</button></div>
+        <button class="bell d-dash" type="button" aria-label="Rendez-vous à confirmer"><svg class="ico"><use href="#i-bell"/></svg><b></b></button>
+        <span class="avatar-m d-dash" id="dashAvatar">M</span>
+      </div>
+      <div class="kpis" id="kpis"></div>
+
+      <!-- Ordinateur -->
+      <div class="dash-grid d-dash">
+        <div class="card week-card">
+          <div class="ch"><h3><span class="only-m1">Agenda de la semaine</span><span class="only-m2">Planning de la semaine</span></h3><div class="weeknav"><span id="weekLbl"></span><button type="button" id="weekPrev" aria-label="Semaine précédente">‹</button><button type="button" id="weekNext" aria-label="Semaine suivante">›</button></div></div>
+          <div class="week" id="week"></div>
+          <div id="weekLegend" style="margin-top:12px"></div>
+        </div>
+        <div class="card">
+          <div class="ch"><h3>Prochains rendez-vous</h3><button class="lnk" type="button" data-go="rdv">Voir l’agenda →</button></div>
+          <div id="upList"></div>
+        </div>
+        <div class="card">
+          <div class="ch"><h3>Clientes</h3><button class="lnk" type="button" data-go="clients">Voir tout →</button></div>
+          <div id="clCard"></div>
+        </div>
+      </div>
+
+      <!-- Mobile -->
+      <div class="m-dash">
+        <button class="btn gold only-m2" type="button" data-newrdv="rdv" style="width:100%;margin-bottom:16px"><svg class="ico"><use href="#i-plus"/></svg>Ajouter un rendez-vous</button>
+        <div class="card">
+          <div class="ch"><h3><span class="only-m1">Mon agenda du jour</span><span class="only-m2">Aujourd’hui – Mon planning</span></h3><button class="lnk" type="button" data-go="today">Voir tout</button></div>
+          <div id="mAgenda"></div>
+        </div>
+        <div class="only-m1">
+          <h3 style="font-family:'Jost',sans-serif;font-size:17px;margin:18px 0 10px">Accès rapides</h3>
+          <div class="quick">
+            <button type="button" data-newrdv="rdv"><svg class="ico"><use href="#i-cal"/></svg>Nouveau RDV</button>
+            <button type="button" data-newrdv="client"><svg class="ico"><use href="#i-userplus"/></svg>Ajouter une cliente</button>
+            <button type="button" data-go="prestations"><svg class="ico"><use href="#i-sc"/></svg>Prestations</button>
+            <button type="button" data-go="stats"><svg class="ico"><use href="#i-chart"/></svg>Statistiques</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-today">
       <h2 id="todayTitle">Aujourd’hui</h2>
       <p class="sub">Planning du jour par coiffeuse. Touchez un rendez-vous pour changer son statut.</p>
       <div class="toolbar">
@@ -416,8 +615,18 @@ footer{max-width:1180px;margin:0 auto;padding:0 16px calc(var(--sb) + 26px);colo
 
     <!-- Réglages -->
     <section class="view" id="view-reglages">
-      <h2>Réglages du salon</h2>
-      <p class="sub">Horaires, fermetures exceptionnelles et rendez-vous à rappeler.</p>
+      <h2>Paramètres du salon</h2>
+      <p class="sub">Modèle d’affichage, horaires, fermetures exceptionnelles et rendez-vous à rappeler.</p>
+      <div class="card">
+        <h3 style="margin:0 0 6px">Modèle d’affichage</h3>
+        <p style="color:var(--muted);margin:0 0 12px">S’applique au site clientes et à Mon espace, sur mobile et sur ordinateur. Les données ne changent pas.</p>
+        <div class="model-pick" id="modelPick">
+          <button type="button" data-m="1"><div class="mini" style="background-image:url(../assets/hero-modele1.jpg)"></div><b>Modèle 1</b><small>Photo et horaires côte à côte, bandeau crème « prestations phares », réservation en 4 étapes, agenda coloré.</small></button>
+          <button type="button" data-m="2"><div class="mini" style="background-image:url(../assets/hero-modele2.jpg)"></div><b>Modèle 2</b><small>Grande photo pleine largeur, cartes infos, liste des prestations, réservation en 5 étapes.</small></button>
+        </div>
+        <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn small" href="../index.html?modele=1" target="_blank" rel="noopener">Aperçu modèle 1</a><a class="btn small" href="../index.html?modele=2" target="_blank" rel="noopener">Aperçu modèle 2</a></div>
+        <div class="msg" id="modelMsg"></div>
+      </div>
       <div class="card">
         <h3 style="margin:0 0 6px">📞 À rappeler — rendez-vous de demain</h3>
         <p style="color:var(--muted);margin:0 0 12px">Les clientes à appeler pour confirmer leur rendez-vous du lendemain.</p>
@@ -474,6 +683,45 @@ footer{max-width:1180px;margin:0 auto;padding:0 16px calc(var(--sb) + 26px);colo
     </section>
   </main>
   <footer><span class="demo-tag">Version de démonstration — données fictives</span></footer>
+  <nav class="bnav-g" id="bnavG" aria-label="Navigation"></nav>
+</div>
+
+<div class="ov" id="moreOv" role="dialog" aria-modal="true" aria-label="Plus">
+  <div class="sheet">
+    <h3>Plus</h3>
+    <div class="more-links">
+      <button type="button" data-v="today"><svg class="ico"><use href="#i-cal"/></svg>Agenda du jour</button>
+      <button type="button" data-v="rdv"><svg class="ico"><use href="#i-list"/></svg>Rendez-vous</button>
+      <button type="button" data-v="equipe"><svg class="ico"><use href="#i-team"/></svg>Équipe</button>
+      <button type="button" data-v="prestations"><svg class="ico"><use href="#i-sc"/></svg>Prestations</button>
+      <button type="button" data-v="stats"><svg class="ico"><use href="#i-chart"/></svg>Statistiques</button>
+      <button type="button" data-v="reglages"><svg class="ico"><use href="#i-gear"/></svg>Paramètres</button>
+      <a href="../index.html"><svg class="ico"><use href="#i-site"/></svg>Voir le site clientes</a>
+      <button type="button" id="moreLogout"><svg class="ico"><use href="#i-out"/></svg>Se déconnecter</button>
+    </div>
+  </div>
+</div>
+
+<div class="ov" id="newRdvOv" role="dialog" aria-modal="true" aria-label="Nouveau rendez-vous">
+  <div class="sheet">
+    <h3 id="nrTitle">Nouveau rendez-vous</h3>
+    <p id="nrNote" style="color:var(--muted);margin:-6px 0 12px">Une cliente est enregistrée avec son premier rendez-vous.</p>
+    <div class="fgrid">
+      <div><label for="nrFirst">Prénom *</label><input id="nrFirst" autocomplete="off"></div>
+      <div><label for="nrLast">Nom</label><input id="nrLast" autocomplete="off"></div>
+      <div><label for="nrPhone">Téléphone *</label><input id="nrPhone" type="tel" inputmode="tel" autocomplete="off"></div>
+      <div><label for="nrEmail">E-mail</label><input id="nrEmail" type="email" inputmode="email" autocapitalize="none" autocomplete="off"></div>
+    </div>
+    <span class="fl" style="margin-top:12px">Prestations *</span>
+    <div class="svc-checks" id="nrSvcs"></div>
+    <div class="fgrid">
+      <div><label for="nrStaff">Coiffeuse</label><select id="nrStaff"></select></div>
+      <div><label for="nrDate">Date</label><input id="nrDate" type="date"></div>
+      <div><label for="nrTime">Heure</label><select id="nrTime"></select></div>
+    </div>
+    <div class="msg" id="nrMsg"></div>
+    <div style="display:flex;gap:10px;margin-top:16px"><button class="btn" id="nrCancel" type="button" style="flex:1">Annuler</button><button class="btn gold" id="nrSave" type="button" style="flex:1">Enregistrer (confirmé)</button></div>
+  </div>
 </div>
 
 <script>
@@ -662,6 +910,7 @@ $('#logoutBtn').addEventListener('click', doLogout);
 $('#logoutBtnSide').addEventListener('click', doLogout);
 function showApp(){
   $('#login').style.display='none'; $('#app').style.display='block';
+  applyModel();
   renderAll();
 }
 // Restauration de session — CORRECTIF perte de données au rechargement (F5) :
@@ -710,6 +959,7 @@ $$('#tabs .tab').forEach(t=>t.addEventListener('click',()=>showView(t.dataset.vi
 $$('#sideNav .tab').forEach(t=>t.addEventListener('click',()=>showView(t.dataset.view)));
 function renderAll(){
   refreshStaff();
+  renderDash(); renderModelPick(); syncBnav();
   renderToday(); renderRdv(); renderClients(); renderTeamForm(); renderServicesForm(); renderSettings(); renderStats();
 }
 
@@ -1202,6 +1452,211 @@ function renderStats(){
   ).join('') : '<p style="color:var(--muted)">Aucune prestation terminée pour le moment.</p>';
   requestAnimationFrame(()=>setTimeout(()=>$$('#statBars .bt i').forEach(i=>i.style.width=i.dataset.w+'%'),60));
 }
+
+
+/* =====================================================================
+   MODÈLE D'AFFICHAGE + TABLEAU DE BORD (2 modèles)
+   ===================================================================== */
+function curModel(){ return Number(DB.settings().model)===2 ? 2 : 1; }
+function applyModel(){
+  const m = curModel();
+  document.documentElement.dataset.model = String(m);
+  $('#navDashLbl').textContent = m===1 ? 'Tableau de bord' : 'Accueil';
+  // Barre basse mobile : M1 Accueil/Agenda/Clientes/Équipe/Plus · M2 Accueil/RDV/Clientes/Stats/Plus
+  const items = m===1
+    ? [['dash','i-home','Accueil'],['today','i-cal','Agenda'],['clients','i-users','Clientes'],['equipe','i-team','Équipe'],['more','i-dots','Plus']]
+    : [['dash','i-home','Accueil'],['rdv','i-cal','RDV'],['clients','i-users','Clientes'],['stats','i-chart','Stats'],['more','i-dots','Plus']];
+  $('#bnavG').innerHTML = items.map(([v,ic,l])=>'<button type="button" data-v="'+v+'"><svg class="ico"><use href="#'+ic+'"/></svg>'+l+'</button>').join('');
+  $$('#bnavG button').forEach(b=>b.addEventListener('click',()=>{ if(b.dataset.v==='more') return openOv('#moreOv'); showView(b.dataset.v); scrollTo({top:0,behavior:'smooth'}); }));
+  syncBnav();
+}
+function syncBnav(){
+  const cur = ($$('.view.on')[0]||{}).id||'';
+  $$('#bnavG button').forEach(b=>b.classList.toggle('on', 'view-'+b.dataset.v===cur));
+}
+function openOv(sel){ $(sel).classList.add('open'); document.body.style.overflow='hidden'; }
+function closeOv(sel){ $(sel).classList.remove('open'); if(!$$('.ov.open').length) document.body.style.overflow=''; }
+$$('.ov').forEach(o=>o.addEventListener('click',e=>{ if(e.target===o) closeOv('#'+o.id); }));
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') $$('.ov.open').forEach(o=>closeOv('#'+o.id)); });
+$$('#moreOv [data-v]').forEach(b=>b.addEventListener('click',()=>{ closeOv('#moreOv'); showView(b.dataset.v); scrollTo({top:0}); }));
+$('#moreLogout').addEventListener('click',()=>{ closeOv('#moreOv'); doLogout(); });
+
+/* ---------- Calculs ---------- */
+let DASH_DATE = null, WEEK_OFF = 0;
+const STAFF_COLORS = {1:['#7B4B94','#2F7A55','#B0842E','#3D6E9C'], 2:['#8A5A2E','#3E6273','#7A3E3A','#5D6B3A']};
+function staffColor(name){ const i=Math.max(0,TEAM.all().findIndex(m=>m.name===name)); const c=STAFF_COLORS[curModel()]; return c[i%c.length]; }
+function priceNum(id){ const s=DB.serviceById(id); if(!s||!s.price) return null; const m=String(s.price).replace(',','.').match(/\d+(\.\d+)?/); return m?Number(m[0]):null; }
+function caOf(list){ let sum=0, priced=0; list.forEach(a=>a.serviceIds.forEach(id=>{ const p=priceNum(id); if(p!==null){ sum+=p; priced++; } })); return {sum, priced}; }
+const live = a=>a.status!=='cancelled' && a.status!=='noshow';
+function openMinutes(iso){ const st=DB.settings(); if(st.closures.includes(iso)) return 0; return (st.hours[String(parseISO(iso).getDay())]||[]).reduce((s,r)=>s+r[1]-r[0],0); }
+function weekStart(iso){ const d=parseISO(iso); return addDays(iso,-((d.getDay()+6)%7)); }
+function euro(n){ return n.toLocaleString('fr-FR',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})+' €'; }
+function shortName(a){ return a.firstName+' '+(a.lastName?a.lastName.charAt(0)+'.':''); }
+function firstApptDate(phone){ const p=normPhone(phone); const l=DB.appointments().filter(a=>normPhone(a.phone)===p && a.status!=='cancelled').map(a=>a.date).sort(); return l[0]; }
+function ownerName(){ return TEAM.nameById('maeva') || (TEAM.actives()[0]||{}).name || 'Maëva'; }
+
+function kpi(icon,label,value,delta,cls){
+  return '<div class="kpi '+(cls||'')+'"><div class="kh"><svg class="ico"><use href="#'+icon+'"/></svg>'+label+'</div><div class="kv">'+value+'</div><div class="kl">'+label+'</div>'+(delta?'<div class="kd'+(delta.n?' neutral':'')+'">'+delta.t+'</div>':'')+'</div>';
+}
+function renderDash(){
+  if(!DASH_DATE) DASH_DATE = todayISO();
+  const m = curModel(), iso = DASH_DATE, appts = DB.appointments();
+  const day = appts.filter(a=>a.date===iso && live(a));
+  const prev = appts.filter(a=>a.date===addDays(iso,-1) && live(a));
+  const ws = weekStart(iso), we = addDays(ws,6);
+  const week = appts.filter(a=>a.date>=ws && a.date<=we && live(a));
+  $('#dashHello').textContent = 'Bonjour '+ownerName()+' 👋';
+  $('#dashDate').textContent = fmtDate(iso);
+  $('#dashAvatar').textContent = ownerName().charAt(0).toUpperCase();
+  $('#mAvatar').textContent = ownerName().charAt(0).toUpperCase();
+  const pending = appts.filter(a=>a.status==='pending' && a.date>=todayISO()).length;
+  $$('.bell b').forEach(b=>{ b.textContent=pending; b.style.display=pending?'flex':'none'; });
+  // KPI
+  const diff = day.length-prev.length;
+  const dayClients = new Set(day.map(a=>normPhone(a.phone)));
+  const newDay = Array.from(dayClients).filter(p=>firstApptDate(p)===iso).length;
+  const caD = caOf(day), caW = caOf(week);
+  const openD = openMinutes(iso)*Math.max(1,TEAM.actives().length);
+  const fill = openD ? Math.round(day.reduce((s,a)=>s+a.duration,0)/openD*100) : 0;
+  const caTxt = c=> c.priced ? euro(c.sum) : '—';
+  const caDelta = c=> c.priced ? null : {t:'Prix à renseigner dans Prestations',n:1};
+  let html;
+  if(m===1){
+    html = kpi('i-cal','Rendez-vous du jour',day.length,{t:(diff>0?'↗ +':diff<0?'↘ ':'= ')+(diff||'')+(diff?' vs veille':'comme la veille'),n:diff<=0}) +
+      kpi('i-users','Clientes du jour',dayClients.size,{t:'+'+newDay+' nouvelle'+(newDay>1?'s':''),n:!newDay},'mhide') +
+      kpi('i-euro','Chiffre d’affaires (jour)',caTxt(caD),caDelta(caD)) +
+      kpi('i-chart','Taux de remplissage',fill+' %',{t:openD?'Sur les heures d’ouverture':'Salon fermé',n:1}) +
+      kpi('i-star','Avis clients','5,0 <small>/ 5</small>',{t:'21 avis Google',n:1},'mhide');
+  } else {
+    const wClients = new Set(week.map(a=>normPhone(a.phone)));
+    html = kpi('i-cal','Rendez-vous aujourd’hui',day.length,{t:week.length+' cette semaine',n:1}) +
+      kpi('i-users','Clientes cette semaine',wClients.size,null,'mhide') +
+      kpi('i-euro','Chiffre d’affaires (sem.)',caTxt(caW),caDelta(caW)) +
+      kpi('i-star','Note moyenne','5,0 <small>/ 5</small>',{t:'21 avis Google',n:1});
+  }
+  $('#kpis').innerHTML = html;
+  renderWeek(); renderUpcoming(); renderClientCard(); renderMobileAgenda(day);
+}
+function renderWeek(){
+  const st = DB.settings();
+  const base = addDays(weekStart(DASH_DATE), WEEK_OFF*7);
+  let days = []; for(let i=0;i<7;i++){ const d=addDays(base,i); if(i<6 || openMinutes(d)) days.push(d); }
+  const appts = DB.appointments().filter(a=>days.includes(a.date) && live(a));
+  let T0=540,T1=1080;
+  days.forEach(d=>(st.hours[String(parseISO(d).getDay())]||[]).forEach(r=>{ T0=Math.min(T0,r[0]); T1=Math.max(T1,r[1]); }));
+  appts.forEach(a=>{ T0=Math.min(T0,a.start); T1=Math.max(T1,a.start+a.duration); });
+  T0=Math.floor(T0/60)*60; T1=Math.ceil(T1/60)*60;
+  const PX = 0.95, H=(T1-T0)*PX, Y=m=>(m-T0)*PX;
+  $('#weekLbl').textContent = 'Du '+parseISO(days[0]).getDate()+' au '+parseISO(days[days.length-1]).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});
+  const staff = TEAM.actives().map(m=>m.name);
+  let head = '<div></div>' + days.map(d=>{ const dt=parseISO(d); return '<div class="wk-h'+(d===todayISO()?' today':'')+'">'+DAY_NAMES[dt.getDay()].slice(0,3)+'<b>'+dt.getDate()+'</b></div>'; }).join('');
+  let hours = ''; for(let m=T0;m<=T1;m+=60) hours += '<div style="top:'+Y(m)+'px">'+minToStr(m)+'</div>';
+  let cols = days.map(d=>{
+    const ranges = st.closures.includes(d) ? [] : (st.hours[String(parseISO(d).getDay())]||[]).slice().sort((x,y)=>x[0]-y[0]);
+    let c=''; for(let m=T0;m<T1;m+=60) c+='<div class="wk-line" style="top:'+Y(m)+'px"></div>';
+    let cur=T0; ranges.forEach(r=>{ if(r[0]>cur) c+='<div class="wk-off" style="top:'+Y(cur)+'px;height:'+(r[0]-cur)*PX+'px"></div>'; cur=Math.max(cur,r[1]); }); if(cur<T1) c+='<div class="wk-off" style="top:'+Y(cur)+'px;height:'+(T1-cur)*PX+'px"></div>';
+    // Couloirs : pleine largeur, partagée seulement entre rendez-vous qui se chevauchent
+    const dl = appts.filter(a=>a.date===d).sort((x,y)=>x.start-y.start);
+    const lanes=[]; dl.forEach(a=>{ let k=lanes.findIndex(end=>end<=a.start); if(k<0){ k=lanes.length; lanes.push(0);} lanes[k]=a.start+a.duration; a._lane=k; });
+    dl.forEach(a=>{ a._n = 1 + dl.filter(o=>o!==a && o.start<a.start+a.duration && a.start<o.start+o.duration).length; a._n=Math.min(a._n,lanes.length); });
+    dl.forEach(a=>{
+      const n=Math.max(1,a._n), i=Math.min(a._lane,n-1);
+      const h=Math.max(22,a.duration*PX-2);
+      c+='<button type="button" class="wk-blk" data-id="'+a.id+'" style="top:'+(Y(a.start)+1)+'px;height:'+h+'px;left:calc('+(i/n*100)+'% + 3px);width:calc('+(100/n)+'% - 6px);background:'+staffColor(a.staff)+'" title="'+esc(a.firstName+' '+a.lastName+' — '+DB.serviceNames(a)+' — '+a.staff)+'"><span>'+minToStr(a.start)+'</span><b>'+esc(shortName(a))+'</b>'+(h>44?esc(DB.serviceNames(a)):'')+'</button>';
+    });
+    return '<div class="wk-col" style="height:'+H+'px">'+c+'</div>';
+  }).join('');
+  const w=$('#week');
+  w.style.gridTemplateColumns='52px repeat('+days.length+',minmax(0,1fr))';
+  w.innerHTML = head + '<div class="wk-hours" style="height:'+H+'px">'+hours+'</div>' + cols;
+  $('#weekLegend').innerHTML = staff.map(s=>'<span style="display:inline-flex;align-items:center;gap:6px;margin-right:14px;font-size:13px;color:var(--creme2)"><i style="width:10px;height:10px;border-radius:3px;background:'+staffColor(s)+'"></i>'+esc(s)+'</span>').join('');
+  $$('#week .wk-blk').forEach(b=>b.addEventListener('click',()=>openAppt(b.dataset.id)));
+}
+function upcomingList(n){
+  const now=new Date(), nowMin=now.getHours()*60+now.getMinutes(), t=todayISO();
+  return DB.appointments().filter(a=>live(a) && a.status!=='done' && (a.date>t || (a.date===t && a.start+a.duration>=nowMin)))
+    .sort((a,b)=>a.date.localeCompare(b.date)||a.start-b.start).slice(0,n);
+}
+function whenTxt(a){ const t=todayISO(); return a.date===t ? 'Aujourd’hui à '+minToStr(a.start) : a.date===addDays(t,1) ? 'Demain à '+minToStr(a.start) : fmtDate(a.date)+' à '+minToStr(a.start); }
+function renderUpcoming(){
+  const l = upcomingList(4);
+  $('#upList').innerHTML = l.length ? l.map(a=>'<button type="button" class="up" data-id="'+a.id+'"><span class="av">'+esc((a.firstName[0]||'')+(a.lastName[0]||''))+'</span><span class="tx"><b>'+esc(shortName(a))+'</b><small>'+(curModel()===1? minToStr(a.start)+' • '+esc(DB.serviceNames(a))+' · '+fmtDate(a.date).split(' ').slice(0,2).join(' ') : whenTxt(a)+' – '+esc(DB.serviceNames(a)))+'</small></span><svg class="ico"><use href="#i-chev"/></svg></button>').join('') : '<p class="empty" style="margin:0">Aucun rendez-vous à venir.</p>';
+  $$('#upList .up').forEach(b=>b.addEventListener('click',()=>openAppt(b.dataset.id)));
+}
+function renderClientCard(){
+  const cl = clientsAgg(), t=todayISO(), from=addDays(t,-30);
+  const loyal = cl.filter(c=>c.appts.filter(a=>a.status!=='cancelled').length>=2).length;
+  const fresh = cl.filter(c=>{ const f=c.appts.filter(a=>a.status!=='cancelled').map(a=>a.date).sort()[0]; return f && f>=from; }).length;
+  const past = DB.appointments().filter(a=>a.status!=='cancelled' && a.date<=t).sort((a,b)=>b.date.localeCompare(a.date))[0];
+  $('#clCard').innerHTML = '<div class="cl-sum"><div><div style="font-size:13px;color:var(--muted)">Clientes (total)</div><div class="n">'+cl.length+'</div><div style="font-size:13px;color:#8FD3A0">+'+fresh+' sur 30 jours</div></div>'+
+    '<ul><li>Clientes fidèles <b>'+loyal+'</b></li><li>Nouvelles (30 jours) <b>'+fresh+'</b></li><li>Dernier rendez-vous <b>'+(past? (past.date===t?'Aujourd’hui':fmtDate(past.date).split(' ').slice(0,3).join(' ')) : '—')+'</b></li></ul></div>';
+}
+function renderMobileAgenda(day){
+  const l = day.slice().sort((a,b)=>a.start-b.start);
+  $('#mAgenda').innerHTML = l.length ? l.map(a=>'<button type="button" class="agenda-l" data-id="'+a.id+'"><span class="h">'+minToStr(a.start)+'</span><span class="bar" style="background:'+staffColor(a.staff)+'"></span><span class="tx"><b>'+esc(shortName(a))+'</b><small>'+esc(DB.serviceNames(a))+' · '+esc(a.staff)+'</small></span><svg class="ico" style="color:var(--muted)"><use href="#i-chev"/></svg></button>').join('') : '<p class="empty" style="margin-top:8px">Aucun rendez-vous ce jour-là.</p>';
+  $$('#mAgenda .agenda-l').forEach(b=>b.addEventListener('click',()=>openAppt(b.dataset.id)));
+}
+function openAppt(id){
+  const a = DB.appointments().find(x=>x.id===id); if(!a) return;
+  $('#todayDate').value = a.date; showView('today'); renderDayDetail(a);
+  setTimeout(()=>$('#dayDetail').scrollIntoView({behavior:'smooth',block:'center'}),80);
+}
+$('#dashPrev').addEventListener('click',()=>{ DASH_DATE=addDays(DASH_DATE,-1); WEEK_OFF=0; renderDash(); });
+$('#dashNext').addEventListener('click',()=>{ DASH_DATE=addDays(DASH_DATE,1); WEEK_OFF=0; renderDash(); });
+$('#weekPrev').addEventListener('click',()=>{ WEEK_OFF--; renderWeek(); });
+$('#weekNext').addEventListener('click',()=>{ WEEK_OFF++; renderWeek(); });
+$$('[data-go]').forEach(b=>b.addEventListener('click',()=>{ showView(b.dataset.go); scrollTo({top:0}); }));
+$$('.bell').forEach(b=>b.addEventListener('click',()=>{ showView('rdv'); scrollTo({top:0}); }));
+$$('[data-newrdv]').forEach(b=>b.addEventListener('click',()=>openNewRdv(b.dataset.newrdv)));
+
+/* ---------- Nouveau rendez-vous (pris par le salon) ---------- */
+const NR = { svcs:new Set() };
+function svcDur(ids){ return ids.reduce((t,id)=>{ const x=DB.serviceById(id); return t+(x?x.duration:0); },0); }
+function nrSlots(){
+  const iso=$('#nrDate').value, staff=$('#nrStaff').value, dur=svcDur(Array.from(NR.svcs));
+  const sel=$('#nrTime');
+  if(!iso || !dur){ sel.innerHTML='<option value="">Choisissez prestation et date</option>'; return; }
+  const st=DB.settings(); const ranges = st.closures.includes(iso)?[]:(st.hours[String(parseISO(iso).getDay())]||[]);
+  const busy = DB.appointments().filter(a=>a.date===iso && a.staff===staff && a.status!=='cancelled');
+  const opts=[]; ranges.forEach(([rs,re])=>{ for(let s=rs;s+dur<=re;s+=15){ if(!busy.some(a=>s<a.start+a.duration && a.start<s+dur)) opts.push(s); } });
+  sel.innerHTML = opts.length ? opts.map(s=>'<option value="'+s+'">'+minToStr(s)+'</option>').join('') : '<option value="">'+(ranges.length?'Aucun horaire libre':'Salon fermé ce jour-là')+'</option>';
+}
+function openNewRdv(kind){
+  NR.svcs.clear();
+  $('#nrTitle').textContent = kind==='client' ? 'Nouvelle cliente' : 'Nouveau rendez-vous';
+  $('#nrNote').style.display = kind==='client' ? 'block' : 'none';
+  ['#nrFirst','#nrLast','#nrPhone','#nrEmail'].forEach(s=>$(s).value='');
+  $('#nrMsg').className='msg';
+  $('#nrSvcs').innerHTML = DB.services().filter(s=>s.active).map(s=>'<button type="button" data-id="'+esc(s.id)+'">'+esc(s.name)+' · '+s.duration+' min</button>').join('');
+  $$('#nrSvcs button').forEach(b=>b.addEventListener('click',()=>{ const id=b.dataset.id; NR.svcs.has(id)?NR.svcs.delete(id):NR.svcs.add(id); b.classList.toggle('on'); nrSlots(); }));
+  $('#nrStaff').innerHTML = TEAM.actives().map(m=>'<option>'+esc(m.name)+'</option>').join('');
+  $('#nrDate').value = DASH_DATE && DASH_DATE>=todayISO() ? DASH_DATE : todayISO();
+  nrSlots(); openOv('#newRdvOv');
+}
+['#nrDate','#nrStaff'].forEach(s=>$(s).addEventListener('change',nrSlots));
+$('#nrCancel').addEventListener('click',()=>closeOv('#newRdvOv'));
+$('#nrSave').addEventListener('click',()=>{
+  const f=$('#nrFirst').value.trim(), l=$('#nrLast').value.trim(), p=$('#nrPhone').value.trim(), t=$('#nrTime').value;
+  if(!f || !p){ showMsg($('#nrMsg'),'Indiquez au moins le prénom et le téléphone de la cliente.'); return; }
+  if(normPhone(p).length<10){ showMsg($('#nrMsg'),'Le numéro de téléphone semble incomplet.'); return; }
+  if(!NR.svcs.size){ showMsg($('#nrMsg'),'Choisissez au moins une prestation.'); return; }
+  if(t===''){ showMsg($('#nrMsg'),'Choisissez un horaire libre.'); return; }
+  const appts=DB.appointments();
+  appts.push({id:'rdv-'+Date.now(), firstName:f, lastName:l, phone:p, email:$('#nrEmail').value.trim(), serviceIds:Array.from(NR.svcs), staff:$('#nrStaff').value, requestedStaff:$('#nrStaff').value, date:$('#nrDate').value, start:Number(t), duration:svcDur(Array.from(NR.svcs)), status:'confirmed', reminded:false, createdAt:new Date().toISOString(), source:'salon'});
+  DB.saveAppointments(appts);
+  closeOv('#newRdvOv'); renderAll();
+});
+
+/* ---------- Choix du modèle (Paramètres) ---------- */
+function renderModelPick(){
+  const m=curModel();
+  $$('#modelPick button').forEach(b=>b.classList.toggle('on', Number(b.dataset.m)===m));
+}
+$$('#modelPick button').forEach(b=>b.addEventListener('click',()=>{
+  const st=DB.settings(); st.model=Number(b.dataset.m); DB.saveSettings(st);
+  applyModel(); renderAll();
+  showMsg($('#modelMsg'),'Modèle '+st.model+' appliqué au site clientes et à Mon espace.',true);
+}));
 
 /* ---------- Démarrage (TOUT À LA FIN du script) ----------
    Placé ici, après la déclaration de toutes les constantes (planning
