@@ -38,12 +38,16 @@ a{color:var(--orclair)}
 @keyframes pop{from{opacity:0;transform:scale(.9) translateY(20px)}to{opacity:1;transform:none}}
 .login-box .sc{font-size:40px}
 .login-logo{display:block;width:104px;height:104px;object-fit:cover;border-radius:50%;border:3px solid var(--or);box-shadow:0 12px 28px rgba(0,0,0,.5),0 0 0 5px rgba(201,162,75,.14);margin:0 auto 8px;animation:logoIn .8s cubic-bezier(.22,1,.36,1) both}
+/* Note logo : les petits logos ronds (connexion, marques) restent en cover :
+   le contrôle visuel les a confirmés entiers et lisibles (vignette décorative),
+   contrairement au grand logo du héros clientes, seul corrigé en contain. */
 @keyframes logoIn{from{opacity:0;transform:scale(.88) translateY(8px)}to{opacity:1;transform:none}}
 .brand-logo{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid var(--or);flex:none;display:block}
 .login-box h1{font-size:27px;margin:8px 0 2px}
 .login-box p{color:var(--muted);margin:0 0 20px}
 .login-box input{width:100%;text-align:center;font-size:26px;letter-spacing:.5em;background:var(--noir);border:1.5px solid rgba(201,162,75,.4);border-radius:14px;padding:14px;color:var(--creme);margin-bottom:14px}
 .login-box input:focus{outline:2px solid var(--or)}
+#loginForm{margin:0}
 .demo-note{margin-top:16px;font-size:13px;color:var(--orclair);border:1px dashed rgba(201,162,75,.5);border-radius:12px;padding:8px 12px}
 .msg{display:none;border-radius:12px;padding:10px 14px;margin-top:12px;font-weight:500}
 .msg.err{display:block;background:#3D1616;border:1px solid #8a3434;color:#F3C1C1}
@@ -201,8 +205,13 @@ footer{max-width:1180px;margin:0 auto;padding:0 16px calc(var(--sb) + 26px);colo
     <img class="login-logo" src="../assets/logo-maeva-officiel.jpg" alt="Les ciseaux de Maëva — enseigne du salon" width="1179" height="1179" loading="eager" decoding="async">
     <h1>Mon espace</h1>
     <p>Les ciseaux de Maëva — gestion du salon</p>
-    <input id="codeInput" type="password" inputmode="numeric" autocomplete="off" placeholder="••••" maxlength="12" aria-label="Code d’accès">
+    <!-- Anti-autofill : nom/id non standards, autocomplete désactivé partout,
+         champ vidé par le script à chaque affichage de l'écran de connexion —
+         le navigateur ne peut plus y réinjecter une ancienne valeur fausse. -->
+    <form id="loginForm" autocomplete="off" onsubmit="return false">
+    <input id="accesCodeSalon" name="acces-salon-7f3" type="password" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore placeholder="••••" maxlength="12" aria-label="Code d’accès">
     <button class="btn gold" id="loginBtn" type="button" style="width:100%">Entrer</button>
+    </form>
     <div class="msg" id="loginMsg"></div>
     <div class="demo-note">Démonstration : le code est <b>1111</b> (modifiable dans Réglages).</div>
   </div>
@@ -478,7 +487,7 @@ function showMsg(el, txt, ok){ el.textContent=txt; el.className='msg '+(ok?'ok':
 
 /* ---------- Connexion (code simple de démonstration) ---------- */
 function tryLogin(){
-  const code = $('#codeInput').value.trim();
+  const code = $('#accesCodeSalon').value.trim();
   if(code === (DB.settings().demoCode || '1111')){
     sessionStorage.setItem('maevaWeb.gestionAuth','1');
     showApp();
@@ -487,10 +496,15 @@ function tryLogin(){
   }
 }
 $('#loginBtn').addEventListener('click', tryLogin);
-$('#codeInput').addEventListener('keydown', e=>{ if(e.key==='Enter') tryLogin(); });
+$('#accesCodeSalon').addEventListener('keydown', e=>{ if(e.key==='Enter') tryLogin(); });
 function doLogout(){
   sessionStorage.removeItem('maevaWeb.gestionAuth');
+  openDetailId = null;
   $('#app').style.display='none'; $('#login').style.display='flex';
+  // Champ code toujours vide au retour sur l'écran de connexion
+  // (voir aussi le correctif anti-autofill sur #accesCodeSalon).
+  const ci = $('#accesCodeSalon'); if(ci) ci.value = '';
+  const lm = $('#loginMsg'); if(lm){ lm.textContent=''; lm.className='msg'; }
 }
 $('#logoutBtn').addEventListener('click', doLogout);
 $('#logoutBtnSide').addEventListener('click', doLogout);
@@ -498,7 +512,30 @@ function showApp(){
   $('#login').style.display='none'; $('#app').style.display='block';
   renderAll();
 }
-if(sessionStorage.getItem('maevaWeb.gestionAuth')==='1') showApp();
+// Restauration de session — CORRECTIF perte de données au rechargement (F5) :
+// cet appel était placé AVANT la déclaration des constantes du planning
+// (const TL_START / TL_END / TL_PX, plus bas dans ce script). Avec une session
+// active, showApp() → renderAll() → renderToday() lisait TL_END en zone morte
+// temporelle : ReferenceError, le script entier s'arrêtait — planning vide,
+// statistiques absentes, onglets jamais câblés (leurs addEventListener sont
+// plus bas), et se reconnecter ne restaurait rien puisque le même plantage se
+// reproduisait à chaque chargement avec session. Le démarrage est donc
+// repoussé TOUT À LA FIN du script (voir « Démarrage » en bas de fichier),
+// quand toutes les constantes, fonctions et écouteurs existent.
+// Robustesse données : si les données de démonstration sont absentes ou
+// illisibles au démarrage, on régénère le jeu d'exemple propre.
+function ensureDemoData(){
+  const checks = [
+    [LS_KEYS.appointments, seedAppointments, v=>Array.isArray(v)],
+    [LS_KEYS.services, defaultServices, v=>Array.isArray(v) && v.length>0],
+    [LS_KEYS.settings, defaultSettings, v=>!!(v && v.hours && typeof v.hours==='object')]
+  ];
+  checks.forEach(([key, gen, isValid])=>{
+    let ok = false;
+    try{ const raw = localStorage.getItem(key); ok = !!raw && isValid(JSON.parse(raw)); }catch(e){ ok = false; }
+    if(!ok){ try{ localStorage.setItem(key, JSON.stringify(gen())); }catch(e){ /* stockage indisponible : DB.read régénérera en mémoire */ } }
+  });
+}
 
 /* ---------- Navigation ---------- */
 // Correctif cohérence des statuts : il n'existe qu'UNE source de vérité, la liste
@@ -507,7 +544,12 @@ if(sessionStorage.getItem('maevaWeb.gestionAuth')==='1') showApp();
 // la liste Rendez-vous, le planning et les statistiques montrent donc toujours le
 // même statut pour un même rendez-vous, dès la première ouverture de l'onglet.
 function showView(name){
-  $$('#tabs .tab').forEach(x=>x.classList.toggle('on', x.dataset.view===name));
+  // Surlignage cohérent : la classe « on » est recalculée sur TOUS les boutons
+  // d'onglets des DEUX navigations (barre mobile #tabs ET barre latérale
+  // desktop #sideNav) — avant, seule la barre mobile était mise à jour, donc
+  // le fond doré restait figé sur « Aujourd'hui » dans la barre latérale
+  // alors qu'une autre vue était affichée.
+  $$('#tabs .tab, #sideNav .tab').forEach(x=>x.classList.toggle('on', x.dataset.view===name));
   $$('.view').forEach(v=>v.classList.toggle('on', v.id==='view-'+name));
   renderAll();
 }
@@ -555,22 +597,41 @@ function renderToday(){
     const a = DB.appointments().find(x=>x.id===b.dataset.blk);
     if(a) renderDayDetail(a);
   }));
+  // Détail ouvert sur un RDV d'un AUTRE jour : on le referme proprement pour
+  // ne pas laisser un panneau figé qui ne correspond plus au planning affiché.
+  // (S'il concerne un RDV de ce jour, il a déjà été re-rendu par renderAll
+  // via bindStatusButtons, ou le sera au prochain clic.)
+  if(openDetailId && !dayAppts.some(x=>x.id===openDetailId)){
+    openDetailId = null;
+    $('#dayDetail').innerHTML = '<div class="empty">Touchez un rendez-vous du planning pour le gérer.</div>';
+  }
   if(!dayAppts.length){
+    openDetailId = null;
     $('#dayDetail').innerHTML = '<div class="empty">Aucun rendez-vous ce jour-là.</div>';
   }
 }
 function statusButtons(a){
   return '<div class="status-btns">'+STATUSES.map(s=>'<button type="button" data-status="'+s.k+'" data-id="'+a.id+'" class="'+(a.status===s.k?'on':'')+'">'+s.l+'</button>').join('')+'</div>';
 }
+// Panneau de détail actuellement ouvert dans la vue Aujourd'hui (ou null) :
+// permet de le re-rendre après un changement de statut venu d'ailleurs
+// (liste Rendez-vous notamment), au lieu de le laisser afficher l'ancien statut.
+let openDetailId = null;
 function bindStatusButtons(scope){
   $$(scope+' [data-status]').forEach(b=>b.addEventListener('click',()=>{
     DB.setStatus(b.dataset.id, b.dataset.status);
     renderAll();
-    const a = DB.appointments().find(x=>x.id===b.dataset.id);
-    if(a && $('#view-today').classList.contains('on')) renderDayDetail(a);
+    // Si le panneau de détail est ouvert (sur ce RDV ou un autre), on le
+    // re-rend depuis l'état frais : son badge et ses boutons de statut
+    // reflètent immédiatement le changement, même fait depuis la liste.
+    if(openDetailId){
+      const cur = DB.appointments().find(x=>x.id===openDetailId);
+      if(cur) renderDayDetail(cur);
+    }
   }));
 }
 function renderDayDetail(a){
+  openDetailId = a.id;
   $('#dayDetail').innerHTML =
     '<div class="card"><div class="client-head"><div class="avatar">'+esc((a.firstName[0]||'')+(a.lastName[0]||''))+'</div>'+
     '<div><b style="font-family:\'Playfair Display\',serif;font-size:20px">'+esc(a.firstName)+' '+esc(a.lastName)+'</b><br>'+
@@ -784,6 +845,20 @@ function renderStats(){
     '<div class="bar-row"><span class="bl">'+esc(nm)+'</span><span class="bt"><i data-w="'+Math.round(v/max*100)+'"></i></span><span class="bv">'+v+'</span></div>'
   ).join('') : '<p style="color:var(--muted)">Aucune prestation terminée pour le moment.</p>';
   requestAnimationFrame(()=>setTimeout(()=>$$('#statBars .bt i').forEach(i=>i.style.width=i.dataset.w+'%'),60));
+}
+
+/* ---------- Démarrage (TOUT À LA FIN du script) ----------
+   Placé ici, après la déclaration de toutes les constantes (planning
+   inclus), de toutes les fonctions de rendu et le câblage de tous les
+   écouteurs : la restauration d'une session active ne peut plus planter
+   le chargement (voir le correctif dans la section Connexion).
+   Si la session persiste, le dashboard s'ouvre directement, fonctionnel ;
+   sinon, on repart d'un champ code vide. */
+ensureDemoData();
+if(sessionStorage.getItem('maevaWeb.gestionAuth')==='1'){
+  showApp();
+} else {
+  const ci = $('#accesCodeSalon'); if(ci) ci.value = '';
 }
 </script>
 </body>
