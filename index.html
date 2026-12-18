@@ -98,6 +98,7 @@ nav.mainnav a:hover{background:var(--noir3);color:var(--orclair)}
 
 /* ---------- Sections ---------- */
 section.bloc{max-width:1080px;margin:0 auto;padding:56px 16px 8px}
+section.bloc[id],.hero[id]{scroll-margin-top:88px}
 .sec-head{text-align:center;margin-bottom:28px}
 .sec-head .kicker{letter-spacing:.3em;text-transform:uppercase;font-size:12px;color:var(--or);font-weight:600}
 .sec-head h2{font-size:clamp(30px,6vw,44px);margin:8px 0 6px}
@@ -345,6 +346,46 @@ footer .flogo-img{display:block;width:200px;max-width:70vw;height:auto;margin:0 
   .svc-grid{grid-template-columns:repeat(4,1fr)}
   .gal{grid-template-columns:repeat(3,1fr)}
 }
+
+/* =====================================================================
+   CORRECTIFS MOBILE — vidéo d'écran de Denis (déc. 2026), ~390 px.
+   Tout ce bloc vit dans un media max-width:640px : le desktop (min-width)
+   et les correctifs précédents (logo héros, largeur 1560 px) sont intacts.
+   ===================================================================== */
+@media (max-width:640px){
+  /* 1. Bouton doré de l'en-tête : « Prendre rendez-vous » en entier ne tient
+     pas à côté du nom du salon (~370 px nécessaires pour ~358 px utiles) et
+     le texte se coupait en plein mot. Sur mobile, libellé court « Réserver »
+     (le texte complet reste dans le lien pour les lecteurs d'écran),
+     toujours sur UNE ligne ; le nom du salon reste à 20 px, bien lisible. */
+  nav.mainnav a.keep{display:inline-flex;white-space:nowrap}
+  header .btn.keep{font-size:0;padding:11px 18px}
+  header .btn.keep::after{content:"Réserver";font-size:15px;font-weight:600;line-height:1.1}
+  /* 2. Carte dorée d'appel : titre réduit sur mobile + tiret insécable dans
+     le HTML = le titre tient entier sur une ligne, jamais coupé en plein mot. */
+  .cta-card{padding:20px 18px}
+  .cta-card b{font-size:23px}
+  /* 3. Horaires : le white-space:nowrap (pensé pour le desktop) faisait
+     déborder les lignes hors de la carte sur mobile. Ici le jour passe sur
+     sa propre ligne et les horaires dessous, à gauche, retour à la ligne
+     autorisé : tout est lisible en entier, sans débordement horizontal.
+     Le desktop garde « jour à gauche / horaires à droite » sur une ligne. */
+  .hrow{flex-direction:column;align-items:flex-start;gap:1px;padding:8px 0}
+  .hrow b{white-space:normal;text-align:left;font-size:15px}
+  /* 4. Effet « fantôme » au défilement : l'apparition combinait opacité +
+     remontée de 28 px ; pendant la transition, la section semi-transparente
+     et décalée se superposait aux blocs voisins (doubles textes observés).
+     Sur mobile : fondu seul (opacité), AUCUN déplacement = aucun chevauchement. */
+  .reveal{transform:none;transition:opacity .45s ease}
+  /* 5. Pastilles « Prochains créneaux » : date et heure bien séparées
+     (date sur une ligne, heure dessous, espacements et hauteurs de ligne nets). */
+  .chip{line-height:1.25}
+  .chip small{margin-top:2px;font-size:13px;line-height:1.2}
+  /* 6. Tuiles galerie : plus d'air sous le libellé (descendantes des lettres
+     comme le « p » de « coupe ») et hauteur de ligne resserrée : le libellé
+     reste entièrement dans la tuile. */
+  .tile{padding:14px 14px 20px;line-height:1.35}
+}
 </style>
 </head>
 <body>
@@ -395,7 +436,7 @@ footer .flogo-img{display:block;width:200px;max-width:70vw;height:auto;margin:0 
 
 <section class="bloc reveal">
   <button class="cta-card" id="ctaCard" type="button">
-    <span class="txt"><b>Prendre rendez-vous</b><small>Réservez votre prestation en quelques clics</small></span>
+    <span class="txt"><b>Prendre rendez‑vous</b><small>Réservez votre prestation en quelques clics</small></span>
     <span class="ic">📅</span>
   </button>
 </section>
