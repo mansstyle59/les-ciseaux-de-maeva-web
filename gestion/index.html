@@ -458,6 +458,66 @@ footer{max-width:1180px;margin:0 auto;padding:0 16px calc(var(--sb) + 26px);colo
 }
 @media (min-width:1024px){ .kpi .kl{display:none} }
 </style>
+<style id="v3-polish">
+/* =====================================================================
+   V3 « WAOUH » — couche de finition visuelle de la gestion (aucune
+   fonction modifiée) : même langage que le site clientes (ombre chaude,
+   l'or en accent, profondeur douce). Sources : voir RAPPORT-V3.md.
+   ===================================================================== */
+
+/* --- Détails pro : sélection dorée, scrollbar discrète --- */
+::selection{background:#E3C26E;color:#1A1307}
+html{scrollbar-color:#C9A24B #F7EFDD}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#F7EFDD}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#D9B45F,#B8893A);border-radius:8px;border:2px solid #FAF5EA}
+
+/* --- Connexion : fond travaillé, carte profonde, logo en médaillon lumineux --- */
+#login{background:radial-gradient(90% 60% at 50% -5%,#F6ECD2 0%,rgba(246,236,210,0) 62%),radial-gradient(55% 38% at 88% 104%,rgba(201,162,75,.16),rgba(201,162,75,0) 70%),radial-gradient(45% 32% at 6% 100%,rgba(201,162,75,.10),rgba(201,162,75,0) 70%),var(--noir)}
+.login-box{border-color:rgba(201,162,75,.6);box-shadow:0 2px 6px rgba(96,74,28,.06),0 34px 64px -18px rgba(96,74,28,.38)}
+.login-logo{box-shadow:0 14px 30px rgba(96,74,28,.32),0 0 0 6px rgba(201,162,75,.16),0 0 46px rgba(201,162,75,.35)}
+.login-box h1{letter-spacing:-.01em}
+
+/* --- Profondeur générale des cartes --- */
+.card{box-shadow:0 1px 2px rgba(96,74,28,.05),0 14px 30px -14px rgba(96,74,28,.17)}
+.btn.gold{box-shadow:0 10px 22px -8px rgba(201,162,75,.55),inset 0 1px 0 rgba(255,255,255,.5)}
+
+/* --- KPI : filet doré supérieur, icône en pastille, valeur plus grande --- */
+.kpi{position:relative;overflow:hidden;box-shadow:0 1px 2px rgba(96,74,28,.05),0 14px 28px -14px rgba(96,74,28,.20)}
+.kpi::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad)}
+.kpi .kh .ico{background:var(--noir3);border:1px solid var(--ligne);border-radius:10px;padding:5px;width:1em;height:1em;box-sizing:content-box}
+.kpi .kv{font-size:34px;letter-spacing:-.01em}
+
+/* --- Agenda : en-têtes de colonnes soignés, blocs avec barre de statut --- */
+.tl-head{background:linear-gradient(180deg,#FBF3DC,#F7EFDD);box-shadow:0 1px 0 rgba(201,162,75,.28);letter-spacing:.01em}
+.tl-av{box-shadow:0 4px 10px -2px rgba(201,162,75,.55),inset 0 1px 0 rgba(255,255,255,.5)}
+.blk{box-shadow:inset 5px 0 0 rgba(0,0,0,.20),0 6px 14px -6px rgba(30,20,5,.28)}
+.blk.pending{box-shadow:inset 5px 0 0 #B8893A,0 6px 14px -6px rgba(30,20,5,.28)}
+.blk.confirmed{box-shadow:inset 5px 0 0 #2E7D3B,0 6px 14px -6px rgba(30,20,5,.28)}
+.blk.arrived{box-shadow:inset 5px 0 0 #2E6E8E,0 6px 14px -6px rgba(30,20,5,.28)}
+.blk.inprogress{box-shadow:inset 5px 0 0 #C77414,0 6px 14px -6px rgba(30,20,5,.28)}
+.blk.done{box-shadow:inset 5px 0 0 #8A8378,0 6px 14px -6px rgba(30,20,5,.28)}
+.blk.cancelled{box-shadow:inset 5px 0 0 #B3261E,0 6px 14px -6px rgba(30,20,5,.28)}
+.blk.noshow{box-shadow:inset 5px 0 0 #A34A93,0 6px 14px -6px rgba(30,20,5,.28)}
+.wk-blk{box-shadow:inset 4px 0 0 rgba(0,0,0,.18),0 4px 10px -4px rgba(30,20,5,.22)}
+@media (hover:hover) and (pointer:fine){
+  .blk:hover{box-shadow:inset 5px 0 0 rgba(0,0,0,.20),0 10px 20px -6px rgba(30,20,5,.35)}
+  .btn.gold:hover{filter:brightness(1.06)}
+}
+</style>
+<style id="retouches-v3">
+/* =====================================================================
+   RETOUCHES V3 (validées par Denis après audit sur captures) :
+   3) tableau de bord : les cartes latérales ne s'étirent plus en grand
+      vide (alignement en haut de la grille) ; la hauteur de la semaine
+      est calculée dans renderWeek() selon la hauteur de la fenêtre pour
+      tenir dans l'écran (1440×900 inclus), blocs ≥ 38 px conservés.
+   ===================================================================== */
+@media (min-width:1024px){
+  .dash-grid{align-items:start}
+  .dash-grid .card{height:auto}
+}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -564,7 +624,7 @@ footer{max-width:1180px;margin:0 auto;padding:0 16px calc(var(--sb) + 26px);colo
           <div class="week" id="week"></div>
           <div id="weekLegend" style="margin-top:12px"></div>
         </div>
-        <div class="card">
+        <div class="card upcoming-card">
           <div class="ch"><h3>Prochains rendez-vous</h3><button class="lnk" type="button" data-go="rdv">Voir l’agenda →</button></div>
           <div id="upList"></div>
         </div>
@@ -1639,20 +1699,24 @@ function renderDash(){
   const caD = caOf(day), caW = caOf(week);
   const openD = openMinutes(iso)*Math.max(1,TEAM.actives().length);
   const fill = openD ? Math.round(day.reduce((s,a)=>s+a.duration,0)/openD*100) : 0;
-  const caTxt = c=> c.priced ? euro(c.sum) : '—';
+  /* Retouche V3 : sans prix renseigné, la carte CA affiche le nombre de
+     prestations (jour ou semaine selon le modèle) au lieu d'un tiret vide ;
+     dès qu'un prix existe, le CA en euros s'affiche comme avant. */
+  const nPresta = l=> l.reduce((s,a)=>s+a.serviceIds.length,0);
+  const caTxt = (c,n)=> c.priced ? euro(c.sum) : n+'<small> prestation'+(n>1?'s':'')+'</small>';
   const caDelta = c=> c.priced ? null : {t:'Prix à renseigner dans Prestations',n:1};
   let html;
   if(m===1){
     html = kpi('i-cal','Rendez-vous du jour',day.length,{t:(diff>0?'↗ +':diff<0?'↘ ':'= ')+(diff||'')+(diff?' vs veille':'comme la veille'),n:diff<=0}) +
       kpi('i-users','Clientes du jour',dayClients.size,{t:'+'+newDay+' nouvelle'+(newDay>1?'s':''),n:!newDay},'mhide') +
-      kpi('i-euro','Chiffre d’affaires (jour)',caTxt(caD),caDelta(caD)) +
+      kpi('i-euro','Chiffre d’affaires (jour)',caTxt(caD,nPresta(day)),caDelta(caD)) +
       kpi('i-chart','Taux de remplissage',fill+' %',{t:openD?'Sur les heures d’ouverture':'Salon fermé',n:1}) +
       kpi('i-star','Avis clients','5,0 <small>/ 5</small>',{t:'21 avis Google',n:1},'mhide');
   } else {
     const wClients = new Set(week.map(a=>normPhone(a.phone)));
     html = kpi('i-cal','Rendez-vous aujourd’hui',day.length,{t:week.length+' cette semaine',n:1}) +
       kpi('i-users','Clientes cette semaine',wClients.size,null,'mhide') +
-      kpi('i-euro','Chiffre d’affaires (sem.)',caTxt(caW),caDelta(caW)) +
+      kpi('i-euro','Chiffre d’affaires (sem.)',caTxt(caW,nPresta(week)),caDelta(caW)) +
       kpi('i-star','Note moyenne','5,0 <small>/ 5</small>',{t:'21 avis Google',n:1});
   }
   $('#kpis').innerHTML = html;
@@ -1674,7 +1738,11 @@ function renderWeek(){
      l'agenda du jour : pas de recouvrement, pas de coupure. Les blocs
      portent la couleur de leur STATUT (même palette que partout ailleurs) ;
      la coiffeuse reste dans l'infobulle et dans le détail du rendez-vous. */
-  const PX = 1.15, WK_MIN = 38, H=(T1-T0)*PX, Y=m=>(m-T0)*PX;
+  /* Échelle adaptée à la hauteur de la fenêtre (retouche V3) : la semaine
+     entière tient dans l'écran, à 1440×900 comme sur un grand écran.
+     Plafond 1,15 px/min (échelle d'origine), plancher 0,72 px/min ;
+     la hauteur minimale de bloc de 38 px est conservée dans tous les cas. */
+  const PX = Math.max(.72, Math.min(1.15, ((window.innerHeight||900)-470)/(T1-T0))), WK_MIN = 38, H=(T1-T0)*PX, Y=m=>(m-T0)*PX;
   const effEndW = a => Math.max(a.start + a.duration, a.start + Math.ceil(WK_MIN/PX));
   $('#weekLbl').textContent = 'Du '+parseISO(days[0]).getDate()+' au '+parseISO(days[days.length-1]).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});
   let head = '<div></div>' + days.map(d=>{ const dt=parseISO(d); return '<div class="wk-h'+(d===todayISO()?' today':'')+'">'+DAY_NAMES[dt.getDay()].slice(0,3)+'<b>'+dt.getDate()+'</b></div>'; }).join('');
