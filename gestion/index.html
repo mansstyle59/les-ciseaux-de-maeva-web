@@ -7,6 +7,12 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="../assets/icone-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../assets/icone-180.png">
+<meta name="theme-color" content="#14110E">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Mon espace">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -20,6 +26,11 @@
   --ok:#9ED6A8; --err:#F3A8A8; --warn:#F3D98B;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+button,a{touch-action:manipulation}
+button,.btn,.tab{-webkit-user-select:none;user-select:none}
+.btn:focus-visible,.tab:focus-visible,.blk:focus-visible,.status-btns button:focus-visible{outline:2px solid var(--orclair);outline-offset:2px}
+body::before{content:"";position:fixed;inset:0 0 auto 0;height:var(--st);background:var(--noir);z-index:80;pointer-events:none}
 body{margin:0;background:var(--noir);color:var(--creme);font-family:'Jost',system-ui,sans-serif;font-size:16px;line-height:1.5}
 h1,h2,h3{font-family:'Playfair Display',serif}
 button{font-family:inherit;cursor:pointer}
@@ -56,7 +67,7 @@ a{color:var(--orclair)}
 /* ---------- Coquille dashboard ---------- */
 #app{display:none}
 #sideNav{display:none}
-.topbar{position:sticky;top:0;z-index:50;background:rgba(20,17,14,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--ligne);padding:calc(var(--st) + 10px) 16px 10px}
+.topbar{position:sticky;top:0;z-index:50;background:var(--noir);border-bottom:1px solid var(--ligne);padding:calc(var(--st) + 10px) 16px 10px}
 .topbar .row{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .topbar .ttl{font-family:'Playfair Display',serif;font-size:20px;font-weight:900}
 .topbar .ttl span{display:block;font-family:'Jost',sans-serif;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--or);font-weight:600}
@@ -92,12 +103,11 @@ main{max-width:1180px;margin:0 auto;padding:22px 16px calc(var(--sb) + 40px)}
 .tl-hour{position:absolute;right:8px;transform:translateY(-50%);font-size:12px;line-height:1.2;color:var(--muted);font-weight:600;white-space:nowrap}
 .tl-line{position:absolute;left:0;right:0;border-top:1px dashed rgba(201,162,75,.13)}
 .tl-pause{position:absolute;left:0;right:0;background:repeating-linear-gradient(45deg,rgba(201,162,75,.05) 0 8px,transparent 8px 16px);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12px;letter-spacing:.2em;text-transform:uppercase}
-.blk{position:absolute;left:6px;right:6px;border-radius:12px;padding:6px 9px;font-size:12.5px;line-height:1.25;overflow:visible;cursor:pointer;border:1px solid rgba(0,0,0,.35);transition:transform .12s,box-shadow .12s;color:#171106}
+.blk{position:absolute;left:6px;right:6px;border-radius:12px;padding:6px 9px;font-size:12.5px;line-height:1.25;overflow:hidden;cursor:pointer;border:1px solid rgba(0,0,0,.35);transition:transform .12s,box-shadow .12s;color:#171106}
 /* Correctif : un RDV court (45 min = 32 px) ne contenait pas ses 2 lignes de texte
    (nom + prestation) qui étaient rognées par overflow:hidden. La hauteur minimale
    est désormais calculée dans renderToday (min-height via hauteur plancher 52 px)
    et le bloc passe au-dessus de la grille (z-index) sans décaler les voisins. */
-.blk:hover{transform:scale(1.02);box-shadow:0 8px 22px rgba(0,0,0,.4);z-index:6}
 .blk b{display:block;font-size:13.5px;line-height:1.2}
 .blk.pending{background:linear-gradient(160deg,#F3D98B,#D9B558)}
 .blk.confirmed{background:linear-gradient(160deg,#BFE3C6,#8FCB9C)}
@@ -160,6 +170,18 @@ main{max-width:1180px;margin:0 auto;padding:22px 16px calc(var(--sb) + 40px)}
 .bar-row .bv{flex:0 0 44px;text-align:right;font-weight:700;color:var(--orclair)}
 footer{max-width:1180px;margin:0 auto;padding:0 16px calc(var(--sb) + 26px);color:var(--muted);text-align:center}
 .demo-tag{display:inline-block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;border:1px dashed rgba(201,162,75,.5);color:var(--orclair);padding:4px 12px;border-radius:99px}
+@media (hover:hover) and (pointer:fine){
+  .blk:hover{box-shadow:0 0 0 2px var(--creme),0 8px 22px rgba(0,0,0,.4);z-index:6}
+  .side-tabs .tab:not(.on):hover{background:var(--noir3);color:var(--creme)}
+  .btn:not(.gold):not(.danger):hover{border-color:var(--or)}
+  .status-btns button:not(.on):hover{border-color:var(--or);color:var(--creme)}
+}
+.blk:active{box-shadow:0 0 0 2px var(--creme)}
+.tl-closed{position:absolute;left:0;right:0;background:repeating-linear-gradient(45deg,rgba(201,162,75,.06) 0 8px,transparent 8px 16px);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12px;letter-spacing:.2em;text-transform:uppercase;text-align:center}
+.tl-now{position:absolute;left:0;right:0;border-top:2px solid #E86A5A;z-index:4;pointer-events:none}
+.tl-now::before{content:"";position:absolute;left:-5px;top:-6px;width:10px;height:10px;border-radius:50%;background:#E86A5A}
+.blk .bsub{display:block;opacity:.85}
+.day-sum{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
@@ -180,7 +202,6 @@ footer{max-width:1180px;margin:0 auto;padding:0 16px calc(var(--sb) + 26px);colo
   .side-brand .ttl span{display:block;font-family:'Jost',sans-serif;font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--or);font-weight:600;margin-top:3px}
   .side-tabs{display:flex;flex-direction:column;gap:6px}
   .side-tabs .tab{text-align:left;background:transparent;border:1px solid transparent;color:var(--creme2);border-radius:14px;padding:13px 16px;font-weight:600;font-size:16px;transition:.15s}
-  .side-tabs .tab:hover{background:var(--noir3);color:var(--creme)}
   .side-tabs .tab.on{background:var(--grad);color:#171106}
   .side-foot{margin-top:auto;display:flex;flex-direction:column;gap:10px;align-items:stretch}
   .side-foot .demo-tag{text-align:center}
@@ -276,7 +297,7 @@ footer{max-width:1180px;margin:0 auto;padding:0 16px calc(var(--sb) + 26px);colo
     <button class="btn gold" id="loginBtn" type="button" style="width:100%">Entrer</button>
     </form>
     <div class="msg" id="loginMsg"></div>
-    <div class="demo-note">Démonstration : le code est <b>1111</b> (modifiable dans Réglages).</div>
+    <div class="demo-note">Démonstration : code par défaut <b>1111</b> (modifiable dans Réglages).</div>
   </div>
 </div>
 
@@ -326,11 +347,12 @@ footer{max-width:1180px;margin:0 auto;padding:0 16px calc(var(--sb) + 26px);colo
     <!-- Aujourd'hui -->
     <section class="view on" id="view-today">
       <h2 id="todayTitle">Aujourd’hui</h2>
-      <p class="sub">Planning du jour par coiffeuse. Touchez un rendez-vous pour le gérer.</p>
+      <p class="sub">Planning du jour par coiffeuse. Touchez un rendez-vous pour changer son statut.</p>
       <div class="toolbar">
         <input type="date" id="todayDate">
         <button class="btn small" id="todayBtn" type="button">Revenir à aujourd’hui</button>
       </div>
+      <div class="day-sum" id="daySum"></div>
       <div class="legend" id="statusLegend"></div>
       <div class="timeline-wrap"><div class="timeline" id="timeline"></div></div>
       <div id="dayDetail" style="margin-top:16px"></div>
@@ -427,8 +449,8 @@ footer{max-width:1180px;margin:0 auto;padding:0 16px calc(var(--sb) + 26px);colo
         </div>
         <div class="card">
           <h3 style="margin:0 0 12px">Code d’accès au dashboard</h3>
-          <label for="codeSetting">Code (démo : 1111)</label>
-          <input id="codeSetting" type="text" autocomplete="off">
+          <label for="codeSetting">Nouveau code</label>
+          <input id="codeSetting" type="text" inputmode="numeric" autocomplete="off">
           <button class="btn gold small" id="saveCode" type="button" style="margin-top:10px">Enregistrer le code</button>
           <div class="msg" id="codeMsg"></div>
         </div>
@@ -477,7 +499,7 @@ let STAFF = [];
 const DAY_NAMES = ['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
 const STATUSES = [
   {k:'pending', l:'En attente'}, {k:'confirmed', l:'Confirmé'}, {k:'arrived', l:'Arrivée'},
-  {k:'inprogress', l:'En cours'}, {k:'done', l:'Terminé'}, {k:'cancelled', l:'Annulé'}, {k:'noshow', l:'Absente'}
+  {k:'inprogress', l:'En cours'}, {k:'done', l:'Fini'}, {k:'cancelled', l:'Annulé'}, {k:'noshow', l:'Absente'}
 ];
 const STATUS_LABEL = Object.fromEntries(STATUSES.map(s=>[s.k,s.l]));
 
@@ -692,36 +714,44 @@ function renderAll(){
 }
 
 /* ---------- Vue Aujourd'hui : planning en grille ---------- */
-const TL_START = 540, TL_END = 1080, TL_PX = 0.72; // 9 h → 18 h
-const TL_PAD = 14; // marge verticale : les libellés d'heures sont centrés sur leur trait (translateY(-50%)),
-// sans cette marge le 09:00 en haut et le 18:00 en bas sortaient de la grille et étaient tronqués.
+const TL_PAD = 14; // marge verticale : les libellés d'heures (centrés sur leur trait) ne sont pas coupés en haut et en bas
 function renderToday(){
   refreshStaff(); // colonnes du planning = membres ACTIFS du store équipe
   const iso = $('#todayDate').value || todayISO();
   $('#todayDate').value = iso;
   $('#todayTitle').textContent = iso===todayISO() ? 'Aujourd’hui — '+fmtDate(iso) : fmtDate(iso);
   $('#statusLegend').innerHTML = STATUSES.map(s=>'<span class="badge '+s.k+'">'+s.l+'</span>').join('');
-  const height = (TL_END-TL_START)*TL_PX + TL_PAD*2;
-  let html = '<div class="tl-head" style="grid-row:1"></div>' + STAFF.map(s=>'<div class="tl-head" style="grid-row:1">'+s+'</div>').join('');
-  // colonne heures
-  let hours = '';
-  for(let m=TL_START;m<=TL_END;m+=60){
-    const top = TL_PAD + (m-TL_START)*TL_PX;
-    hours += '<div class="tl-hour" style="top:'+top+'px">'+minToStr(m)+'</div>';
-  }
-  html += '<div class="tl-hours" style="height:'+height+'px;grid-row:2">'+hours+'</div>';
+  // Plages d'ouverture RÉELLES du jour (Réglages + fermetures exceptionnelles) :
+  // le planning grise ce qui est fermé (pause, samedi après-midi, jour fermé).
+  const st = DB.settings();
+  const ranges = st.closures.includes(iso) ? [] : (st.hours[String(parseISO(iso).getDay())]||[]).slice().sort((x,y)=>x[0]-y[0]);
   const dayAppts = DB.appointments().filter(a=>a.date===iso);
+  let T0 = 540, T1 = 1080;
+  ranges.forEach(r=>{ T0=Math.min(T0,r[0]); T1=Math.max(T1,r[1]); });
+  dayAppts.forEach(a=>{ T0=Math.min(T0,a.start); T1=Math.max(T1,a.start+a.duration); });
+  T0 = Math.floor(T0/60)*60; T1 = Math.ceil(T1/60)*60;
+  const PX = innerWidth>=1024 ? 1.4 : 1.15; // 1 h = 69 px sur mobile : un RDV de 45 min reste lisible
+  const Y = m => TL_PAD + (m-T0)*PX;
+  const height = (T1-T0)*PX + TL_PAD*2;
+  // Zones fermées = tout ce qui n'est pas dans une plage d'ouverture
+  const closed = []; let cur = T0;
+  ranges.forEach(r=>{ if(r[0]>cur) closed.push([cur,r[0]]); cur=Math.max(cur,r[1]); });
+  if(cur<T1) closed.push([cur,T1]);
+  const closedLabel = (c)=> !ranges.length ? 'Salon fermé' : (c[0]>ranges[0][0] && c[1]<ranges[ranges.length-1][1] ? 'Pause' : 'Fermé');
+  let html = '<div class="tl-head" style="grid-row:1"></div>' + STAFF.map(s=>'<div class="tl-head" style="grid-row:1">'+esc(s)+'</div>').join('');
+  let hours = '';
+  for(let m=T0;m<=T1;m+=60) hours += '<div class="tl-hour" style="top:'+Y(m)+'px">'+minToStr(m)+'</div>';
+  html += '<div class="tl-hours" style="height:'+height+'px;grid-row:2">'+hours+'</div>';
+  const now = new Date(), nowMin = now.getHours()*60+now.getMinutes();
   STAFF.forEach(staff=>{
     let col = '';
-    for(let m=TL_START;m<TL_END;m+=60) col += '<div class="tl-line" style="top:'+(TL_PAD+(m-TL_START)*TL_PX)+'px"></div>';
-    // zone pause 12 h - 14 h
-    col += '<div class="tl-pause" style="top:'+(TL_PAD+(720-TL_START)*TL_PX)+'px;height:'+((840-720)*TL_PX)+'px">Pause</div>';
+    for(let m=T0;m<T1;m+=60) col += '<div class="tl-line" style="top:'+Y(m)+'px"></div>';
+    closed.forEach(c=>{ if(c[1]-c[0]>=30) col += '<div class="tl-closed" style="top:'+Y(c[0])+'px;height:'+((c[1]-c[0])*PX)+'px">'+closedLabel(c)+'</div>'; });
+    if(iso===todayISO() && nowMin>=T0 && nowMin<=T1) col += '<div class="tl-now" style="top:'+Y(nowMin)+'px"></div>';
     dayAppts.filter(a=>a.staff===staff).sort((a,b)=>a.start-b.start).forEach(a=>{
-      const top = TL_PAD + (a.start-TL_START)*TL_PX;
-      // Hauteur plancher 52 px : les 2 lignes (nom + prestation) restent entièrement
-      // visibles même pour un RDV de 45 min (32 px théoriques) ou de 20 min.
-      const h = Math.max(52, a.duration*TL_PX);
-      col += '<div class="blk '+a.status+'" data-blk="'+a.id+'" style="top:'+top+'px;height:'+h+'px;z-index:2"><b>'+minToStr(a.start)+' · '+esc(a.firstName)+' '+esc(a.lastName)+'</b>'+esc(DB.serviceNames(a))+' ('+a.duration+' min)</div>';
+      const h = Math.max(36, a.duration*PX - 3);
+      const short = h < 44;
+      col += '<div class="blk '+a.status+'" data-blk="'+a.id+'" role="button" tabindex="0" style="top:'+(Y(a.start)+1)+'px;height:'+h+'px;z-index:2" title="'+esc(a.firstName+' '+a.lastName+' — '+DB.serviceNames(a))+'"><b>'+minToStr(a.start)+' · '+esc(a.firstName)+' '+esc(a.lastName)+'</b>'+(short?'':'<span class="bsub">'+esc(DB.serviceNames(a))+' · '+a.duration+' min</span>')+'</div>';
     });
     html += '<div class="tl-body" style="height:'+height+'px;grid-row:2">'+col+'</div>';
   });
@@ -735,21 +765,25 @@ function renderToday(){
   tlEl.style.gridTemplateColumns = tlHw+'px' + STAFF.map(()=>' 1fr').join('');
   tlEl.style.minWidth = STAFF.length>2 ? (tlHw + STAFF.length*150)+'px' : '';
   tlEl.parentElement.style.overflowX = STAFF.length>2 ? 'auto' : '';
-  $$('#timeline [data-blk]').forEach(b=>b.addEventListener('click',()=>{
-    const a = DB.appointments().find(x=>x.id===b.dataset.blk);
-    if(a) renderDayDetail(a);
-  }));
-  // Détail ouvert sur un RDV d'un AUTRE jour : on le referme proprement pour
-  // ne pas laisser un panneau figé qui ne correspond plus au planning affiché.
-  // (S'il concerne un RDV de ce jour, il a déjà été re-rendu par renderAll
-  // via bindStatusButtons, ou le sera au prochain clic.)
+  const active = dayAppts.filter(a=>a.status!=='cancelled');
+  $('#daySum').innerHTML = '<span class="badge">'+active.length+' rendez-vous</span>' +
+    STAFF.map(s=>'<span class="badge">'+esc(s)+' : '+active.filter(a=>a.staff===s).length+'</span>').join('') +
+    (active.filter(a=>a.status==='pending').length ? '<span class="badge pending">'+active.filter(a=>a.status==='pending').length+' à confirmer</span>' : '');
+  $$('#timeline [data-blk]').forEach(b=>{
+    const open = ()=>{ const a = DB.appointments().find(x=>x.id===b.dataset.blk); if(a){ renderDayDetail(a); $('#dayDetail').scrollIntoView({behavior:'smooth', block:'nearest'}); } };
+    b.addEventListener('click', open);
+    b.addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); open(); } });
+  });
+  // Détail ouvert sur un RDV d'un AUTRE jour : on le referme proprement.
   if(openDetailId && !dayAppts.some(x=>x.id===openDetailId)){
     openDetailId = null;
     $('#dayDetail').innerHTML = '<div class="empty">Touchez un rendez-vous du planning pour le gérer.</div>';
   }
   if(!dayAppts.length){
     openDetailId = null;
-    $('#dayDetail').innerHTML = '<div class="empty">Aucun rendez-vous ce jour-là.</div>';
+    $('#dayDetail').innerHTML = '<div class="empty">'+(ranges.length ? 'Aucun rendez-vous ce jour-là.' : 'Salon fermé ce jour-là.')+'</div>';
+  } else if(!openDetailId){
+    $('#dayDetail').innerHTML = '<div class="empty">Touchez un rendez-vous du planning pour le gérer.</div>';
   }
 }
 function statusButtons(a){
@@ -982,8 +1016,8 @@ $('#saveSvc').addEventListener('click',()=>{
 });
 $('#addSvc').addEventListener('click',()=>{
   const name = $('#newSvcName').value.trim();
-  if(!name){ return; }
-  const list = DB.services();
+  if(!name){ showMsg($('#svcMsg'),'Indiquez au moins le nom de la nouvelle prestation.'); $('#newSvcName').focus(); return; }
+  const list = collectServices(); // garde les modifications non enregistrées des autres lignes
   list.push({ id:'svc-'+Date.now(), name, duration: Math.max(5, Number($('#newSvcDur').value)||30),
     category: $('#newSvcCat').value.trim()||'Divers', price: $('#newSvcPrice').value.trim(), active:true });
   DB.saveServices(list);
@@ -1092,24 +1126,36 @@ function renderReminders(){
 }
 $('#saveHours').addEventListener('click',()=>{
   const st = DB.settings();
-  $$('#hoursForm input[data-day]').forEach(inp=>{ st.hours[inp.dataset.day] = textToRanges(inp.value); });
-  DB.saveSettings(st);
+  const bad = [];
+  $$('#hoursForm input[data-day]').forEach(inp=>{
+    const txt = inp.value.trim();
+    const ranges = textToRanges(txt);
+    const parts = txt ? txt.split(',').length : 0;
+    const okOrder = ranges.every(r=>r[0]<r[1] && r[1]<=1440);
+    if(ranges.length!==parts || !okOrder){ bad.push(DAY_NAMES[inp.dataset.day]); inp.style.borderColor='#8a3434'; }
+    else { inp.style.borderColor=''; st.hours[inp.dataset.day] = ranges.sort((x,y)=>x[0]-y[0]); }
+  });
+  if(bad.length){ showMsg($('#hoursMsg'),'Horaires non enregistrés : format incorrect pour '+bad.join(', ')+'. Exemple : 09:00-12:00, 14:00-18:00'); return; }
+  DB.saveSettings(st); renderToday();
   showMsg($('#hoursMsg'),'Horaires enregistrés — le calendrier clientes est à jour.', true);
 });
 $('#addClosure').addEventListener('click',()=>{
   const v = $('#closureDate').value; if(!v) return;
+  $('#closureDate').value='';
   const st = DB.settings();
   if(!st.closures.includes(v)) st.closures.push(v);
   DB.saveSettings(st); renderSettings();
 });
 $('#saveCode').addEventListener('click',()=>{
-  const v = $('#codeSetting').value.trim(); if(!v) return;
+  const v = $('#codeSetting').value.trim();
+  if(v.length<4){ showMsg($('#codeMsg'),'Le code doit contenir au moins 4 caractères.'); return; }
   const st = DB.settings(); st.demoCode = v; DB.saveSettings(st);
   showMsg($('#codeMsg'),'Nouveau code enregistré.', true);
 });
 $('#resetDemo').addEventListener('click',()=>{
   if(!confirm('Réinitialiser toutes les données de démonstration (prestations, horaires, rendez-vous) ?')) return;
   Object.entries(LS_KEYS).forEach(([name,k])=>{ if(name!=='photos') localStorage.removeItem(k); }); // les photos de la galerie sont conservées
+  ensureDemoData(); openDetailId = null;
   renderAll();
 });
 
@@ -1164,6 +1210,10 @@ function renderStats(){
    le chargement (voir le correctif dans la section Connexion).
    Si la session persiste, le dashboard s'ouvre directement, fonctionnel ;
    sinon, on repart d'un champ code vide. */
+// Le planning change d'échelle entre mobile et ordinateur : on le redessine au redimensionnement.
+let rsT; addEventListener('resize',()=>{ clearTimeout(rsT); rsT=setTimeout(()=>{ if($('#app').style.display==='block') renderToday(); },200); });
+// Ligne « maintenant » du planning mise à jour chaque minute.
+setInterval(()=>{ if($('#app').style.display==='block' && $('#view-today').classList.contains('on')) renderToday(); },60000);
 ensureDemoData();
 if(sessionStorage.getItem('maevaWeb.gestionAuth')==='1'){
   showApp();
