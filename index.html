@@ -28,7 +28,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* =====================================================================
    Les ciseaux de Maëva — site clientes, 2 modèles (data-model="1" | "2")
@@ -419,7 +419,7 @@ footer .legal a{color:var(--muted)}
   [data-model="2"] .svc img{width:96px;min-height:84px}
   [data-model="2"] .svc .meta{flex-direction:row}
 
-  .wiz{padding:18px 14px 20px;border-radius:20px}
+  .wiz{padding:18px 14px 20px;border-radius:var(--r)}
   .ws{min-width:66px;font-size:11.5px}
   .ws i{width:34px;height:34px;font-size:14px}
   .ws+.ws::before{top:17px;right:calc(50% + 20px);width:calc(100% - 40px)}
@@ -427,7 +427,7 @@ footer .legal a{color:var(--muted)}
   .picks{grid-template-columns:1fr}
   .staff-grid{grid-template-columns:repeat(2,1fr)}
   .dates{gap:5px}
-  .dbtn{font-size:17px;min-height:58px;border-radius:10px}
+  .dbtn{font-size:17px;min-height:58px;border-radius:12px}
   .fields{grid-template-columns:1fr}
   .wnav .btn{flex:1}
   .wnav .sp{display:none}
@@ -642,6 +642,274 @@ html.js .rv.in{opacity:1;transform:none}
   .h2.hero-plein .icons{background:rgba(16,12,7,.55)}
 }
 </style>
+<style id="nav-pages">
+/* =====================================================================
+   NAVIGATION PAR ÉCRANS — système UNIQUE toutes largeurs (remplace
+   l'ancien bloc « ordinateur uniquement ») : main[data-page] décide de
+   la seule section visible, tout le reste est masqué ; le hash suit
+   l'écran, le retour navigateur revient à l'écran précédent.
+   Mobile : principes apple_design (clarté, grille 8 pt, cibles ≥ 44 px,
+   barre basse translucide floutée, accent doré unique, zones sûres).
+   Bureau : principes web_design (une page = un écran logique, lien
+   actif toujours visible, transitions 150–300 ms, focus clavier).
+   ===================================================================== */
+
+/* --- Règle de base, toutes largeurs : une seule section visible --- */
+main[data-page]>section.sec,
+main[data-page]>section.only-m1,
+main[data-page]>section.only-m2{display:none}
+[data-model="1"] main[data-page="accueil"]>section.only-m1,
+[data-model="2"] main[data-page="accueil"]>section.only-m2{display:block}
+main[data-page="prestations"]>#prestations,
+main[data-page="reservation"]>#reservation,
+main[data-page="equipe"]>#equipe,
+main[data-page="mes-rendez-vous"]>#mes-rendez-vous,
+main[data-page="profil"]>#mes-rendez-vous,
+main[data-page="avis"]>#avis,
+main[data-page="galerie"]>#galerie,
+main[data-page="contact"]>#contact{display:block;animation:pageIn .28s ease both}
+
+/* --- Passe détail : libellés fonctionnels lisibles et contrastés ---
+   (le doré clair #C9A24B sur fond clair ≈ 2,2:1 : réservé aux icônes et
+   aux filets décoratifs ; les libellés passent en doré foncé ≥ 4,5:1) */
+.svc .cat-l{font-size:12px;color:var(--orclair)}
+.slot-g{color:var(--orclair)}
+
+/* --- Bureau (web_design) : menu lisible, lignes de texte maîtrisées --- */
+@media (min-width:1024px){
+  #topNav a{transition:color .2s ease,border-color .2s ease}
+  .sec-h p{max-width:65ch}
+}
+
+/* --- Mobile (apple_design) --- */
+@media (max-width:1023px){
+  /* Écran Profil : seul le panneau profil (son titre est dans le panneau,
+     l'en-tête « Mes rendez-vous » est masqué pour rester clair).
+     Écran Mes RDV : seul le panneau rendez-vous. */
+  main[data-page="profil"]>#mes-rendez-vous .sec-h{display:none}
+  main[data-page="profil"]>#mes-rendez-vous .two>.pane:not(#profil){display:none}
+  main[data-page="mes-rendez-vous"]>#mes-rendez-vous #profil{display:none}
+  /* Barre basse : surface translucide floutée, contenu devinable dessous ;
+     le bas respecte la zone sûre iPhone (padding déjà en var(--sb)). */
+  .bnav{background:rgba(255,253,246,.84);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5)}
+  .bnav a{min-height:48px;justify-content:center;border-radius:12px;transition:opacity .15s ease,color .2s ease}
+  .bnav a:active{opacity:.5}
+  /* Cibles tactiles ≥ 44 px, réponse immédiate au toucher */
+  .chipf{min-height:44px}
+  .menu-links a{min-height:48px}
+  /* Aucun libellé essentiel sous 12 px sur mobile */
+  .bnav a{font-size:12px}
+  .sdot{font-size:12px}
+  .ws{font-size:12px}
+  .dbtn small{font-size:12px}
+  /* Grille 8 pt : rythme vertical constant des écrans */
+  .sec{padding-top:40px}
+}
+</style>
+<style id="compact-v4">
+/* =====================================================================
+   COMPACTION « TOUT TIENT SUR UN ÉCRAN » (retour Denis) : rythme
+   vertical resserré partout, zones mortes éliminées, pied de page
+   compact épinglé en bas sur les écrans courts. Cibles ≥ 44 px et
+   textes essentiels ≥ 12 px préservés.
+   ===================================================================== */
+
+/* ---------- MOBILE ---------- */
+@media (max-width:1023px){
+  /* Colonne pleine hauteur : le pied de page descend en bas de
+     l'écran au lieu de flotter au milieu d'un trou (Mes RDV, Profil). */
+  body{display:flex;flex-direction:column;min-height:100dvh}
+  main{flex:1 0 auto}
+  /* Rythme vertical resserré (44 → 16 px en tête d'écran) */
+  .sec{padding:16px 0 0}
+  .sec-h{margin-bottom:8px}
+  .sec-h h2{font-size:24px}
+  .sec-h p{margin-top:4px}
+  /* Héros modèle 1 : photo 304 → ~211 px à 390 px de large,
+     surimpression rapprochée : héros + étapes + phares tiennent. */
+  .h1-photo{height:min(54vw,230px)}
+  .h1-txt{margin-top:-84px}
+  .h1-txt .tags{margin-bottom:10px}
+  /* Héros modèle 2 : texte et icônes resserrés */
+  .h2 .txt{padding:16px 18px 12px}
+  .h2 h1{font-size:34px;margin:6px 0 8px}
+  .h2 .tags{margin-bottom:12px}
+  .h2 .icons{padding:0 16px 10px;gap:8px}
+  .h2 .icons .cat{padding:8px 4px}
+  /* Bande « 4 étapes » compacte */
+  .steps-card{margin:8px 16px 0;padding:12px 10px 10px}
+  .steps-card h3{font-size:19px;margin-bottom:8px}
+  .sdot{gap:4px;width:68px}
+  .sdot i{width:32px;height:32px}
+  .sarrow{margin-top:7px}
+  /* Bloc crème (prestations phares) resserré */
+  .creme{margin:8px 16px 0;padding:12px 12px 10px}
+  .creme h2{font-size:19px;margin-bottom:8px}
+  .phare b{font-size:15px}
+  /* Prestations : photos 2,4/1 → 2/1, cartes plus denses
+     (4 cartes entières par écran) */
+  .svc img{aspect-ratio:2/1}
+  .svc .b{padding:8px 10px 10px;gap:2px}
+  .svc-grid{gap:8px}
+  .filters{margin-bottom:8px}
+  [data-model="2"] .svc img{min-height:72px}
+  /* Wizard réservation : paddings resserrés, cibles intactes */
+  .wiz{padding:14px 12px 16px}
+  .dbtn{min-height:52px}
+  /* Panneaux Mes RDV / Profil */
+  .pane{padding:16px}
+  .pane h3{font-size:20px}
+  .two{gap:12px}
+  /* Pied de page compact mobile : une ligne logo + liens, mention
+     démo dessous — plus de bloc de ~180 px qui laisse un trou. */
+  footer{margin-top:16px;padding:12px 0 calc(10px + var(--sb))}
+  footer .f{flex-direction:row;align-items:center;gap:10px}
+  footer .brand img{width:36px;height:36px}
+  footer .brand .bt b{font-size:16px}
+  footer .brand .bt small{font-size:9px}
+  footer .legal{gap:12px;font-size:13px}
+  footer .demo{margin-top:6px;font-size:12px}
+}
+
+/* ---------- BUREAU : pages qui tiennent dans l'écran ---------- */
+@media (min-width:1024px){
+  main[data-page]>section.sec{padding-top:20px}
+  .sec-h{margin-bottom:14px}
+  .h1-grid{padding-top:0}
+  .h1-top{min-height:0}
+  .h1-txt{padding:26px 36px}
+  /* Apparition au défilement : les blocs de la page affichée doivent
+     être visibles immédiatement (pas d'attente de défilement). */
+  main[data-page] .rv{opacity:1;transform:none}
+  /* Les cartes latérales du héros bureau doivent rester entières :
+     l'apparition au défilement ne s'applique pas à elles. */
+  .aside .card{opacity:1!important;transform:none!important}
+  .creme{margin-top:12px}
+  .pg footer{margin-top:14px;padding:12px 0 10px}
+}
+@media (min-width:1024px) and (max-height:960px){
+  .h1-txt{padding:18px 32px}
+  main[data-page]>section.sec{padding-top:16px}
+}
+/* Ancrage vertical : le héros bureau est plus haut que son contenu
+   (photo étirée par la grille) — on ancre la photo et les cartes
+   latérales en haut, alignées sur le haut du panneau texte. */
+@media (min-width:1024px){
+  .h1-grid{align-items:start}
+  .h1-photo{align-self:start;height:clamp(300px,42vh,430px)}
+  .h1-photo img{height:100%}
+}
+@media (min-width:1024px) and (max-height:960px){
+  .h1-photo{height:clamp(260px,38vh,340px)}
+  .h1-grid{padding-top:0}
+}
+</style>
+<style id="waouh-v5">
+/* =====================================================================
+   WAOUH V5 — élévation visuelle d'après les planches Pinterest fournies
+   par Denis (voir rapport) : arche (réf. 1), bandeau d'infos et portrait
+   sur forme douce (réf. 3), cartes services à action + preuve (réf. 2),
+   pastilles et cartes coiffeuses (réf. 4), filet à points Matin/Après-
+   midi et récap en cartes (réf. 5), filigrane manuscrit et menu épuré
+   « durée | prix » (réf. 6). Aucune hauteur d'écran modifiée : les
+   formes sont des rayons, les chiffres des graisses — pas des tailles.
+   ===================================================================== */
+
+/* --- Chiffres alignés et prix en serif (réf. 6 : « 90 mins | 200 » épuré) --- */
+.svc .meta,.phare small,.hrs,.slot,.dbtn,.total b,.sline b,.steps-card{font-variant-numeric:tabular-nums}
+.svc .meta b{font-family:'Playfair Display',Georgia,serif;font-size:19px;font-weight:600;letter-spacing:.01em}
+.svc .meta .dur{display:inline-flex;align-items:center;gap:6px}
+.svc .meta .dur .ico{color:#8A6414;font-size:16px}
+.total b{font-family:'Playfair Display',Georgia,serif;font-size:21px}
+
+/* --- Boutons pleins bien arrondis (réf. 1 : bouton brun arrondi) --- */
+.btn{border-radius:999px}
+
+/* --- Photos en ARCHE (réf. 1 : portrait et photo styliste en arche) --- */
+.svc img{border-radius:110px 110px 0 0}
+.phare img{border-radius:72px 72px 0 0}
+[data-model="2"] .svc img{border-radius:0}
+.gal .g{border-radius:110px 110px 16px 16px}
+.tm .av{width:54px;height:68px;border-radius:999px 999px 16px 16px;font-size:26px}
+.tm b{font-family:'Playfair Display',Georgia,serif;font-size:21px;font-weight:600}
+
+/* --- Filigrane manuscrit « Maëva » (réf. 6 : grand mot manuscrit en fond) --- */
+#equipe .sec-h{position:relative}
+#equipe .sec-h::before{content:"Maëva";position:absolute;right:0;top:-26px;font-family:'Pinyon Script','Playfair Display',cursive;font-size:88px;line-height:1;color:rgba(169,127,34,.12);transform:rotate(-4deg);pointer-events:none}
+#equipe .sec-h>div{position:relative;z-index:1}
+
+/* --- Réservation : filet vertical à points Matin / Après-midi (réf. 5) --- */
+.slot-g{position:relative;padding-left:24px}
+.slot-g::before{content:"";position:absolute;left:3px;top:50%;margin-top:-5px;width:10px;height:10px;border-radius:50%;background:var(--or);box-shadow:0 0 0 3px rgba(201,162,75,.25)}
+#slotZone .slots{margin-left:8px;padding-left:17px;border-left:2px dotted rgba(169,127,34,.5)}
+.slot{border-radius:999px}
+.dbtn{border-radius:16px}
+
+/* --- Cartes coiffeuses : médaillon cerclé, coche quand choisie (réf. 4) --- */
+.st-card{position:relative}
+.st-card .av{width:64px;height:64px;font-size:26px;box-shadow:inset 0 0 0 3px #FFFDF6,0 0 0 1.5px var(--or)}
+.st-card.sel::after{content:"✓";position:absolute;top:10px;right:10px;width:24px;height:24px;border-radius:50%;background:var(--grad);color:#1A1307;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center}
+
+/* --- Récapitulatif en cartes nettes (réf. 5 : « Order Details ») --- */
+#summaryLines{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#summaryLines .sline{flex-direction:column;align-items:flex-start;gap:2px;background:#FFFDF6;border:1px solid var(--ligne);border-radius:14px;padding:11px 14px}
+#summaryLines .sline span{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#8A6414;font-weight:600}
+#summaryLines .sline b{text-align:left;font-size:16.5px;word-break:break-word}
+
+/* --- États vides soignés (Mes rendez-vous) --- */
+.empty-state{border:1.5px dashed rgba(169,127,34,.5);background:#FFFDF6;border-radius:16px;padding:18px 16px;text-align:center;color:var(--creme2)}
+.empty-state .es-ico{width:52px;height:60px;margin:0 auto 10px;border-radius:999px 999px 14px 14px;background:var(--noir3);color:#8A6414;display:flex;align-items:center;justify-content:center;font-size:24px}
+.empty-state p{margin:0}
+.empty-state b{color:var(--encre);font-family:'Playfair Display',Georgia,serif;font-size:18px;font-weight:600}
+.empty-state .btn{margin-top:12px}
+
+/* --- Mes rendez-vous : cartes plus nettes --- */
+.rdv{border-radius:16px;box-shadow:0 1px 2px rgba(96,74,28,.05),0 10px 22px -12px rgba(96,74,28,.22)}
+.rdv .t b{font-family:'Playfair Display',Georgia,serif;font-size:18px;font-weight:600}
+
+/* --- Champs : fond ivoire et halo de focus doux --- */
+.field input,.search-row input{background:#FFFDF6;transition:border-color .15s ease,box-shadow .15s ease}
+.field input:focus,.search-row input:focus{box-shadow:0 0 0 4px rgba(201,162,75,.18)}
+
+/* --- Barre basse mobile : entrée active en pastille (réf. 4) --- */
+@media (max-width:1023px){
+  .bnav a.on{background:rgba(201,162,75,.16)}
+  .bnav a.res .rb{box-shadow:0 8px 20px rgba(201,162,75,.45),0 0 0 5px rgba(201,162,75,.18)}
+  #equipe .sec-h::before{font-size:62px;top:-16px}
+}
+
+/* --- BUREAU : bandeau d'infos utiles en ligne (réf. 3) --- */
+.topbar{display:none}
+@media (min-width:1024px){
+  .topbar{display:block;border-bottom:1px solid var(--ligne);background:rgba(255,253,246,.65)}
+  .tb-in{max-width:var(--wrap);margin:0 auto;display:flex;align-items:center;gap:26px;padding:6px 20px;font-size:13.5px;color:var(--creme2);white-space:nowrap;overflow:hidden}
+  .tb-i{display:inline-flex;align-items:center;gap:10px}
+  .tb-i::before{content:"";width:18px;height:2px;border-radius:2px;background:var(--grad);flex:none}
+  a.tb-i{text-decoration:none}
+  .tb-tel{font-weight:700;color:var(--encre)}
+  .tb-note{margin-left:auto;font-weight:600;color:#8A6414}
+  .tb-stars{color:#A97F22;letter-spacing:2px}
+  /* L'en-tête principal s'affine d'autant : hauteur totale inchangée. */
+  .top .in{min-height:52px;padding-top:5px;padding-bottom:5px}
+  .brand img{width:42px;height:42px}
+  .brand .bt b{font-size:20px}
+
+  /* Héros : portrait en ARCHE pleine hauteur sur forme douce (réf. 1 et 3) */
+  .h1-photo{height:auto;align-self:stretch;margin:16px 16px 16px 0;border-radius:190px 190px 20px 20px}
+  .h1-photo img{height:100%}
+  .h1-photo .hero-badge{right:20px;bottom:18px}
+  /* Filigrane manuscrit derrière le titre du héros (réf. 6) */
+  .h1-txt{position:relative}
+  .h1-txt::before{content:"Maëva";position:absolute;top:-14px;left:22px;font-family:'Pinyon Script','Playfair Display',cursive;font-size:104px;line-height:1;color:rgba(169,127,34,.13);transform:rotate(-5deg);pointer-events:none}
+  .h1-txt>*{position:relative;z-index:1}
+  /* Héros modèle 2 : même filigrane, en crème sur la photo */
+  .h2.hero-plein .txt::before{content:"Maëva";position:absolute;top:-44px;left:50px;font-family:'Pinyon Script','Playfair Display',cursive;font-size:96px;line-height:1;color:rgba(247,239,221,.20);transform:rotate(-5deg);pointer-events:none}
+  .h2.hero-plein .txt>*{position:relative;z-index:1}
+}
+@media (min-width:1024px) and (max-height:960px){
+  .h1-photo{margin:12px 12px 12px 0}
+}
+</style>
 </head>
 <body>
 
@@ -670,6 +938,15 @@ html.js .rv.in{opacity:1;transform:none}
 </svg>
 
 <header class="top">
+  <div class="topbar" aria-label="Informations pratiques">
+    <div class="tb-in">
+      <span class="tb-i">Mar – Ven · 9 h – 12 h / 14 h – 18 h</span>
+      <span class="tb-i">Sam · 9 h – 14 h</span>
+      <a class="tb-i tb-tel" href="tel:+33468463707">04 68 46 37 07</a>
+      <span class="tb-i">4 rue de la Peyrade, Ginestas</span>
+      <span class="tb-note"><span class="tb-stars">★★★★★</span> 5,0 · 21 avis Google</span>
+    </div>
+  </div>
   <div class="in">
     <button class="icon-btn" id="menuBtn" type="button" aria-label="Ouvrir le menu"><svg class="ico"><use href="#i-menu"/></svg></button>
     <a class="brand" href="#accueil" aria-label="Les ciseaux de Maëva — accueil">
@@ -690,7 +967,7 @@ html.js .rv.in{opacity:1;transform:none}
   </div>
 </header>
 
-<main id="accueil">
+<main>
 
 <!-- ======================= MODÈLE 1 ======================= -->
 <section class="only-m1" aria-label="Accueil">
@@ -843,7 +1120,7 @@ html.js .rv.in{opacity:1;transform:none}
           <input id="myPhone" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="search" placeholder="Votre numéro de téléphone" aria-label="Votre numéro de téléphone">
           <button class="btn gold" id="mySearch" type="button">Rechercher</button>
         </div>
-        <div id="myList"></div>
+        <div id="myList"><div class="empty-state"><span class="es-ico"><svg class="ico"><use href="#i-cal"/></svg></span><p><b>Aucun rendez-vous affiché</b><br>Saisissez votre numéro pour retrouver vos rendez-vous.</p></div></div>
       </div>
       <div class="card pane" id="profil">
         <h3>Mon profil</h3>
@@ -1227,7 +1504,7 @@ function renderServices(){
   $('#svcGrid').innerHTML = list.length ? list.map(s=>
     '<button type="button" class="svc" data-book="'+esc(s.id)+'"><img src="'+photoFor(s)+'" alt="" loading="lazy">'+
     '<div class="b"><div class="cat-l">'+esc(s.category)+'</div><h3>'+esc(s.name)+'</h3>'+
-    '<div class="meta"><span>⏱ '+s.duration+' min</span><b>'+esc(MODEL===2? priceFrom(s) : priceShort(s))+'</b></div>'+
+    '<div class="meta"><span class="dur">'+ico('i-clock')+s.duration+' min</span><b>'+esc(MODEL===2? priceFrom(s) : priceShort(s))+'</b></div>'+
     '<span class="btn line small go">Réserver</span></div><span class="chev">'+ico('i-chev')+'</span></button>'
   ).join('') : '<p class="empty-f">Cette prestation se fait sur demande : appelez le salon au <a href="tel:+33468463707">04 68 46 37 07</a>.</p>';
   bindBook('#svcGrid [data-book]');
@@ -1461,9 +1738,9 @@ $('#confirmClose').addEventListener('click',()=>{
 function canChange(a){ return a.date > todayISO() && a.status!=='cancelled'; }
 function renderMyAppointments(){
   const phone=normPhone($('#myPhone').value), zone=$('#myList');
-  if(phone.length<10){ zone.innerHTML='<p class="muted">Saisissez votre numéro pour retrouver vos rendez-vous.</p>'; return; }
+  if(phone.length<10){ zone.innerHTML='<div class="empty-state"><span class="es-ico">'+ico('i-cal')+'</span><p><b>Aucun rendez-vous affiché</b><br>Saisissez votre numéro pour retrouver vos rendez-vous.</p></div>'; return; }
   const mine=DB.appointments().filter(a=>normPhone(a.phone)===phone).sort((a,b)=>(a.date).localeCompare(b.date)||a.start-b.start);
-  if(!mine.length){ zone.innerHTML='<p class="muted">Aucun rendez-vous trouvé pour ce numéro.</p>'; return; }
+  if(!mine.length){ zone.innerHTML='<div class="empty-state"><span class="es-ico">'+ico('i-search')+'</span><p><b>Aucun rendez-vous trouvé</b><br>pour ce numéro. Vérifiez le numéro, ou prenez rendez-vous :</p><a class="btn gold small" href="#reservation">Prendre rendez-vous</a></div>'; return; }
   const L={pending:'En attente',confirmed:'Confirmé',arrived:'Arrivée',inprogress:'En cours',done:'Terminé',cancelled:'Annulé',noshow:'Absente'};
   zone.innerHTML=mine.map(a=>'<div class="rdv"><div class="t"><b>'+fmtDate(a.date)+' · '+minToStr(a.start)+'</b><span class="badge '+a.status+'">'+(L[a.status]||a.status)+'</span></div>'+
     '<p>'+esc(DB.serviceNames(a))+' — avec '+esc(a.staff)+' ('+a.duration+' min)</p>'+
@@ -1511,16 +1788,8 @@ function go(id){ const el=document.getElementById(id); if(el) el.scrollIntoView(
 $('#menuBtn').addEventListener('click',()=>openOverlay('#menuOverlay'));
 $$('#menuOverlay a').forEach(a=>a.addEventListener('click',()=>closeOverlay('#menuOverlay')));
 $('#searchBtn').addEventListener('click',()=>{ FILTER='all'; renderServices(); go('prestations'); });
-(function(){
-  const links=$$('.bnav a, #topNav a');
-  function update(){
-    const y=innerHeight*0.35; let cur='accueil';
-    ['prestations','reservation','equipe','mes-rendez-vous','profil','avis','galerie','contact'].forEach(id=>{ const s=document.getElementById(id); if(s && s.offsetParent!==null && s.getBoundingClientRect().top<=y) cur=id; });
-    const bn = (cur==='equipe'||cur==='avis'||cur==='galerie'||cur==='contact') ? (cur) : cur;
-    links.forEach(l=>l.classList.toggle('on', l.dataset.sec===bn || (cur==='profil' && l.dataset.sec==='profil')));
-  }
-  addEventListener('scroll',update,{passive:true}); update();
-})();
+/* État actif des menus : géré par le système de navigation par écrans
+   (script dédié plus bas) — plus aucun suivi au défilement. */
 
 /* ---------- Mise à jour si Mon espace change le modèle ou les données ---------- */
 function renderAllClient(){
@@ -1537,16 +1806,25 @@ renderProfile();
 </script>
 
 <script>
-/* ===== Navigation par page — ORDINATEUR UNIQUEMENT (≥1024px) =====
-   Au-dessous de 1024px, ce script est totalement inactif :
-   ni écouteur, ni masquage — le site garde son comportement d'origine. */
+/* ===== Navigation par ÉCRANS — système unique, toutes largeurs =====
+   Une seule section visible à la fois, décidée par main[data-page].
+   - Mobile : la barre basse affiche Accueil / Prestations / Réserver /
+     Mes RDV / Profil comme de vrais écrans (aucun défilement d'ancre) ;
+     le menu burger et tous les liens internes utilisent le même
+     système (Équipe, Avis, Galerie, Contact inclus).
+   - Bureau : le menu de l'en-tête affiche une page à la fois, lien
+     actif marqué — même mécanisme, mêmes pages.
+   - Le hash suit l'écran (#prestations…) : le bouton retour du
+     navigateur revient à l'écran précédent (popstate / hashchange).
+   - « Profil » est un écran dédié sur mobile ; au bureau, il ramène
+     à la page Mes rendez-vous, panneau profil en vue. */
 (function(){
-  if(!window.matchMedia) return;
-  var mq = window.matchMedia('(min-width:1024px)');
-  var main = document.getElementById('accueil');
+  var main = document.querySelector('main');
   if(!main) return;
-  var PAGES = ['accueil','prestations','reservation','equipe','mes-rendez-vous','avis','galerie','contact'];
-  var origGo = window.go, active = false, current = 'accueil';
+  var PAGES = ['accueil','prestations','reservation','equipe','mes-rendez-vous','profil','avis','galerie','contact'];
+  var mqMobile = window.matchMedia ? window.matchMedia('(max-width:1023px)') : { matches:false };
+  var current = 'accueil', currentTarget = null;
+
   function pageOf(id){
     if(PAGES.indexOf(id) !== -1) return id;
     var el = document.getElementById(id);
@@ -1556,52 +1834,54 @@ renderProfile();
     }
     return 'accueil';
   }
-  function markNav(){
-    var links = document.querySelectorAll('#topNav a');
+  function markNav(navPage){
+    var links = document.querySelectorAll('#topNav a, .bnav a');
     for(var i=0;i<links.length;i++){
-      links[i].classList.toggle('on', links[i].getAttribute('data-sec') === current);
+      links[i].classList.toggle('on', links[i].getAttribute('data-sec') === navPage);
     }
   }
-  function showPage(page, targetId){
-    current = page;
+  function showPage(page, targetId, push){
+    /* Bureau : « profil » n'est pas une page du menu, c'est le panneau
+       profil de la page Mes rendez-vous. Mobile : écran dédié. */
+    if(page === 'profil' && !mqMobile.matches){ page = 'mes-rendez-vous'; targetId = 'profil'; }
+    current = page; currentTarget = targetId || null;
     main.setAttribute('data-page', page);
-    markNav();
-    if(targetId && targetId !== page){
-      var el = document.getElementById(targetId);
-      if(el){ el.scrollIntoView(); return; }
-    }
-    window.scrollTo(0,0);
+    document.documentElement.classList.add('pg');
+    markNav(targetId === 'profil' ? 'profil' : page);
+    var el = (targetId && targetId !== page) ? document.getElementById(targetId) : null;
+    var sec = (el && el.closest) ? el.closest('section') : null;
+    if(el && sec && sec.id === page){ el.scrollIntoView(); }
+    else{ window.scrollTo({ top:0, left:0, behavior:'instant' }); }
+    var hash = '#' + (targetId || page);
+    try{
+      if(push){ if(location.hash !== hash) history.pushState(null,'',hash); }
+      else if(location.hash !== hash){ history.replaceState(null,'',hash); }
+    }catch(err){}
   }
-  function onClick(e){
+  function fromHash(){
+    var h = (location.hash || '').slice(1);
+    if(h && document.getElementById(h)){ showPage(pageOf(h), h, false); }
+    else{ showPage('accueil', null, false); }
+  }
+  document.addEventListener('click', function(e){
     var t = e.target;
     var a = (t && t.closest) ? t.closest('a[href^="#"]') : null;
     if(!a) return;
     var id = a.getAttribute('href').slice(1);
     if(!id || id.indexOf('i-') === 0) return;
-    if(!document.getElementById(id)) return;
+    if(PAGES.indexOf(id) === -1 && !document.getElementById(id)) return;
     e.preventDefault();
-    showPage(pageOf(id), id);
-    try{ history.replaceState(null,'','#'+id); }catch(err){}
+    showPage(pageOf(id), id, true);
+  });
+  window.go = function(id){ showPage(pageOf(id), id, true); };
+  window.addEventListener('popstate', fromHash);
+  window.addEventListener('hashchange', fromHash);
+  if(mqMobile.addEventListener){
+    mqMobile.addEventListener('change', function(){
+      showPage((currentTarget === 'profil' || current === 'profil') ? 'profil' : current, currentTarget, false);
+    });
   }
-  function enable(){
-    if(active) return; active = true;
-    document.documentElement.classList.add('pg');
-    document.addEventListener('click', onClick);
-    window.go = function(id){ showPage(pageOf(id), id); };
-    var h = (location.hash || '').slice(1);
-    showPage(h && document.getElementById(h) ? pageOf(h) : 'accueil', h || null);
-  }
-  function disable(){
-    if(!active) return; active = false;
-    document.documentElement.classList.remove('pg');
-    document.removeEventListener('click', onClick);
-    window.go = origGo;
-    main.removeAttribute('data-page');
-  }
-  function apply(){ if(mq.matches) enable(); else disable(); }
-  if(mq.addEventListener) mq.addEventListener('change', apply);
-  else if(mq.addListener) mq.addListener(apply);
-  apply();
+  fromHash();
 })();
 </script>
 <script>
