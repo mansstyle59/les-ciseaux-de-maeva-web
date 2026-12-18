@@ -1,8 +1,4 @@
-<
-  .h1-photo{position:relative}
-  .medal{position:absolute;top:14px;left:50%;transform:translateX(-50%);width:72px;height:72px;border-radius:50%;overflow:hidden;border:3px solid #E9CE8C;box-shadow:0 10px 24px rgba(96,74,28,.35);background:#fff;z-index:4}
-  .medal img{width:100%;height:100%;object-fit:cover;display:block}
-!doctype html>
+<!doctype html>
 <html lang="fr" data-model="1">
 <head>
 <meta charset="utf-8">
@@ -12,7 +8,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icone-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/icone-180.png">
-<meta name="theme-color" content="#14110E">
+<meta name="theme-color" content="#FAF5EA">
 <meta name="color-scheme" content="dark">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -24,7 +20,7 @@
    l'adresse permet un aperçu sans changer le réglage. */
 (function(){
   var m = 1;
-  try{ var s = JSON.parse(localStorage.getItem('maevaWeb.settings.v3')||'{}'); if(s && (s.model===2 || s.model==='2')) m = 2; }catch(e){}
+  try{ var s = JSON.parse(localStorage.getItem('maevaWeb.settings.v2')||'{}'); if(s && (s.model===2 || s.model==='2')) m = 2; }catch(e){}
   var q = new URLSearchParams(location.search).get('modele');
   if(q==='1' || q==='2') m = Number(q);
   document.documentElement.setAttribute('data-model', String(m));
@@ -39,13 +35,13 @@
    Mobile (< 1024 px) et ordinateur (≥ 1024 px) ont chacun leur mise en page.
    ===================================================================== */
 :root{
-  --noir:#14110E; --noir2:#1B1712; --noir3:#25201A; --noir4:#2E2820;
-  --or:#C9A24B; --or2:#B8893A; --orclair:#E3C26E;
-  --creme:#F7EFDD; --creme2:#EFE3C8; --creme3:#F4EBDA; --muted:#B5A88F; --encre:#221A10;
-  --ligne:rgba(201,162,75,.22); --ligne2:rgba(201,162,75,.45);
-  --grad:linear-gradient(180deg,#E8C977,#C9A24B 55%,#AC832E);
+  --noir:#FAF5EA; --noir2:#FFFFFF; --noir3:#F7EFDD; --noir4:#EFE3C8;
+  --or:#C9A24B; --or2:#B8893A; --orclair:#8A6414;
+  --creme:#1A1710; --creme2:#4A4234; --creme3:#F7EFDD; --muted:#6E5D40; --encre:#221A10;
+  --ligne:rgba(201,162,75,.35); --ligne2:rgba(201,162,75,.55);
+  --grad:linear-gradient(180deg,#E3C26E,#C29B40 55%,#A37C26);
   --r:18px; --st:env(safe-area-inset-top,0px); --sb:env(safe-area-inset-bottom,0px);
-  --shadow:0 18px 50px rgba(0,0,0,.45);
+  --shadow:0 18px 50px rgba(96,74,28,.16);
   --wrap:1320px;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -118,7 +114,7 @@ input,select,textarea{font-size:16px;font-family:inherit}
 .cat{background:none;border:0;border-right:1px solid var(--ligne);padding:16px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--creme);font-weight:600;font-size:14.5px;line-height:1.2;text-align:center}
 .cat:last-child{border-right:0}
 .cat .ico{font-size:30px;color:var(--or)}
-.cat small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.cat small{display:block;font-weight:400;color:#7A6A45;font-size:12px}
 .cat:active{background:var(--noir3)}
 .aside{display:flex;flex-direction:column;gap:16px}
 .aside .card{padding:20px 22px}
@@ -151,10 +147,10 @@ input,select,textarea{font-size:16px;font-family:inherit}
 .h2 .ph img{width:100%;height:100%;object-fit:cover;object-position:30% 30%}
 .h2 .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#100D0A 0,rgba(16,13,10,.5) 9%,rgba(16,13,10,0) 30%),linear-gradient(0deg,#100D0A 0,transparent 30%)}
 .h2 .txt{position:relative;z-index:2;padding:64px 56px 30px;max-width:620px;flex:1}
-.h2 h1{font-family:'Playfair Display',serif;font-style:italic;font-weight:500;font-size:clamp(52px,5.2vw,78px);line-height:.98;margin:14px 0 18px}
-.h2 .tags{color:var(--creme2);font-size:19px;line-height:1.45;margin:0 0 28px}
+.h2 h1{font-family:'Playfair Display',serif;font-style:italic;font-weight:500;font-size:clamp(52px,5.2vw,78px);line-height:.98;margin:14px 0 18px;color:#F7EFDD}
+.h2 .tags{color:#EFE3C8;font-size:19px;line-height:1.45;margin:0 0 28px}
 .h2 .icons{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:0 40px 30px}
-.h2 .icons .cat{border:0;background:none}
+.h2 .icons .cat{border:0;background:none;color:#F7EFDD}
 .h2 .icons .cat .ico{font-size:34px}
 .infos3{display:grid;grid-template-columns:1fr 1.1fr 1.1fr;gap:16px;margin-top:18px}
 .infos3 .card{padding:20px 22px;display:flex;gap:16px;align-items:flex-start}
@@ -247,8 +243,8 @@ input,select,textarea{font-size:16px;font-family:inherit}
 .field input{width:100%;background:var(--noir);border:1.5px solid var(--ligne2);border-radius:12px;padding:13px 14px;color:var(--creme);min-height:50px}
 .field input:focus{border-color:var(--or);outline:none}
 .msg{display:none;border-radius:12px;padding:11px 14px;margin:12px 0 0;font-size:15px}
-.msg.err{display:block;background:#3A1717;color:#F6B4B4;border:1px solid #6E2A2A}
-.msg.ok{display:block;background:#1C3020;color:#B5E6BE;border:1px solid #2F5A37}
+.msg.err{display:block;background:#F9DEDC;color:#7A1F1F;border:1px solid #D8A7A7}
+.msg.ok{display:block;background:#DCEDDE;color:#1E5A2E;border:1px solid #9CC5A5}
 .edit-banner{display:none;align-items:center;gap:10px;flex-wrap:wrap;background:rgba(201,162,75,.12);border:1px solid var(--ligne2);border-radius:14px;padding:10px 14px;margin-bottom:18px}
 .edit-banner.on{display:flex}
 .edit-banner span{flex:1;min-width:180px}
@@ -272,9 +268,9 @@ input,select,textarea{font-size:16px;font-family:inherit}
 .rdv p{margin:6px 0 0;color:var(--creme2);font-size:15.5px}
 .rdv .acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 .badge{display:inline-block;border-radius:999px;padding:4px 11px;font-size:13px;font-weight:600;background:var(--noir3);color:var(--creme2)}
-.badge.pending{background:#3A2E12;color:#F3D98B}.badge.confirmed{background:#173022;color:#A9E2B7}
-.badge.cancelled{background:#3D1616;color:#F3A8A8}.badge.arrived{background:#12303A;color:#9ED6E8}
-.badge.inprogress{background:#3A2A10;color:#F3D98B}.badge.done{background:#26262A;color:#CFCFCF}.badge.noshow{background:#3A1030;color:#F0A8E0}
+.badge.pending{background:#F7ECD2;color:#7A5A14}.badge.confirmed{background:#DCEDDE;color:#1E5A2E}
+.badge.cancelled{background:#F9DEDC;color:#7A1F1F}.badge.arrived{background:#DCEEF7;color:#1D4E63}
+.badge.inprogress{background:#F7ECD2;color:#7A5A14}.badge.done{background:#E9E6DE;color:#4A463E}.badge.noshow{background:#F6DFF2;color:#6E2A63}
 .muted{color:var(--muted)}
 
 /* ---------- Avis, galerie, contact ---------- */
@@ -296,6 +292,7 @@ footer .f{display:flex;gap:24px;align-items:center;justify-content:space-between
 footer .brand img{width:64px;height:64px}
 footer .legal{display:flex;gap:18px;flex-wrap:wrap}
 footer .legal a{color:var(--muted)}
+.demo{display:inline-block;margin-top:14px;border:1px dashed var(--ligne2);border-radius:999px;padding:4px 12px;font-size:12.5px;color:var(--muted)}
 
 /* ---------- Menu (mobile) ---------- */
 .overlay{position:fixed;inset:0;z-index:120;background:rgba(8,6,4,.72);display:none;align-items:flex-end;justify-content:center}
@@ -382,7 +379,7 @@ footer .legal a{color:var(--muted)}
   .h2 .tags{font-size:14.5px;margin-bottom:18px;max-width:62%}
   .h2 .txt .btn{width:100%}
   .h2 .icons{grid-template-columns:repeat(4,1fr);padding:0 16px 18px;gap:10px}
-  .h2 .icons .cat{background:var(--noir2);border:1px solid var(--ligne);border-radius:14px;padding:12px 4px;font-size:13px}
+  .h2 .icons .cat{background:var(--noir2);border:1px solid var(--ligne);border-radius:14px;padding:12px 4px;font-size:13px;color:#1A1710}
   .h2 .icons .cat small{display:none}
   .h2 .icons .cat .ico{font-size:26px}
   .infos3{display:none}
@@ -418,11 +415,11 @@ footer .legal a{color:var(--muted)}
   .contact{grid-template-columns:1fr}
   footer .f{flex-direction:column;align-items:flex-start}
 
-  .bnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:70;background:#17130F;border-top:1px solid var(--ligne2);padding:6px 2px calc(6px + var(--sb));align-items:end}
+  .bnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:70;background:#FFFDF6;border-top:1px solid var(--ligne2);padding:6px 2px calc(6px + var(--sb));align-items:end}
   .bnav a{display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--muted);text-decoration:none;font-size:11px;font-weight:600;line-height:1.1;padding:4px 0;white-space:nowrap}
   .bnav a .ico{font-size:22px}
   .bnav a.on{color:var(--orclair)}
-  .bnav a.res .rb{width:52px;height:52px;border-radius:50%;background:var(--grad);color:#1A1307;display:flex;align-items:center;justify-content:center;margin-top:-22px;border:3px solid #17130F;box-shadow:0 6px 18px rgba(201,162,75,.3)}
+  .bnav a.res .rb{width:52px;height:52px;border-radius:50%;background:var(--grad);color:#1A1307;display:flex;align-items:center;justify-content:center;margin-top:-22px;border:3px solid #FFFDF6;box-shadow:0 6px 18px rgba(201,162,75,.3)}
   .bnav a.res{color:var(--orclair)}
   [data-model="2"] .bnav a.res .rb{width:auto;height:auto;margin:0;border:0;background:none;box-shadow:none;color:inherit}
   [data-model="2"] .bnav a.res{color:var(--muted)}
@@ -434,84 +431,70 @@ footer .legal a{color:var(--muted)}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
-  /* ===== Enrichissement : jeu d'icônes unifié + responsive complété ===== */
-  .ico.fill{fill:currentColor}
-  .stars{display:inline-flex;gap:3px;letter-spacing:0}
-  .contact .card p .ico{color:var(--or);vertical-align:-.13em}
-  @media (max-width:1023px){
-    [data-model="1"] .aside{display:flex}
-    [data-model="2"] .infos3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:16px}
-    .bnav{grid-template-columns:.95fr 1.32fr .8fr .95fr 1.08fr 1fr .95fr}
-  }
-  @media (max-width:400px){
-    .bnav a{font-size:9.5px}
-    .bnav a .ico{font-size:19px}
-  }
-
-  /* ===== Charte claire (référence Denis) : crème, blanc, doré ===== */
-  :root{
-    --noir:#FAF5EA; --noir2:#FFFFFF; --noir3:#F7EFDD; --noir4:#F1E7CF;
-    --or:#96702A; --or2:#86631F; --orclair:#B8893A;
-    --creme:#1A1710; --creme2:#4A4234; --creme3:#6E5D40; --muted:#8A7D63;
-    --ligne:rgba(163,124,38,.22); --ligne2:rgba(163,124,38,.45);
-    --grad:linear-gradient(180deg,#E3C26E,#C29B40 55%,#A37C26);
-    --shadow:0 14px 34px rgba(96,74,28,.14);
-  }
-  .kick{color:#8A6414}
-  .card,.svc{box-shadow:0 10px 26px rgba(96,74,28,.09)}
-  .stars{color:#C29B40}
-  .msg.err{background:#FDECEC;color:#8A2323;border-color:#EFC5C5}
-  .msg.ok{background:#EAF6EC;color:#1E5A2A;border-color:#BFE0C6}
-  .badge.pending{background:#FBF0D2;color:#7A5A14}
-  .badge.confirmed{background:#E2F2E6;color:#1E6B34}
-  .badge.arrived{background:#DFF0F8;color:#155E75}
-  .badge.inprogress{background:#FBEED3;color:#8A5A10}
-  .badge.done{background:#EFEAE0;color:#5E5546}
-  .badge.cancelled{background:#FBE3E3;color:#9B2C2C}
-  .badge.noshow{background:#F7E3F1;color:#8A2A6B}
-  /* Barre du bas claire, page active en pastille dorée */
-  .bnav{background:#FFFDF6;border-top:1px solid var(--ligne2)}
-  .bnav a.on{color:#8A6414}
-  .bnav a.on .ico{background:linear-gradient(180deg,#E3C26E,#C29B40);color:#1A1307;border-radius:999px;padding:4px 14px}
-  .bnav a.res .rb{border-color:#FFFDF6}
-  /* Héros modèle 2 : la zone photo reste sombre, son texte reste clair */
-  .h2 .txt,.h2 h1,.h2 .tags{color:#F7EFDD}
-  .h2 .kick{color:#E3C26E}
-  .h2 .icons .cat{color:#F7EFDD}
-  @media (max-width:1023px){
-    /* Héros modèle 1 mobile : texte en surimpression sur la photo (zone sombre) */
-    .h1-txt h1,.h1-txt .tags{color:#F7EFDD}
-    .h1-txt .kick{color:#E3C26E}
-    /* Modèle 2 mobile : les catégories sont des cartes blanches, texte foncé */
-    .h2 .icons .cat{color:#1A1710}
-  }
-</style>
-<style>
-  /* Page « accueil » : seule sa section est visible, le DOM complet reste en place pour que les fonctions partagées tournent à l’identique. */
-  main>section[id]{display:none!important}
-  main>section#accueil-note{display:block!important}
-  @media (max-width:1023px){
-    .bnav{grid-template-columns:repeat(7,1fr)}
-    .bnav a{font-size:10px;gap:2px}
-    .bnav a .ico{font-size:20px}
-    .bnav a.res .rb{width:46px;height:46px;margin-top:-18px}
-  }
+/* ===== Navigation par page — ORDINATEUR UNIQUEMENT (≥1024px) =====
+   Ajout desktop : chaque entrée du menu affiche sa propre « page ».
+   Au-dessous de 1024px, aucune de ces règles ne s'applique :
+   le mobile garde l'affichage d'origine (une page, défilement). */
+@media (min-width:1024px){
+  html main[data-page]>section.sec,
+  html main[data-page]>section.only-m1,
+  html main[data-page]>section.only-m2{display:none}
+  html[data-model="1"] main[data-page="accueil"]>section.only-m1,
+  html[data-model="2"] main[data-page="accueil"]>section.only-m2{display:block}
+  main[data-page="prestations"]>#prestations,
+  main[data-page="reservation"]>#reservation,
+  main[data-page="equipe"]>#equipe,
+  main[data-page="mes-rendez-vous"]>#mes-rendez-vous,
+  main[data-page="avis"]>#avis,
+  main[data-page="galerie"]>#galerie,
+  main[data-page="contact"]>#contact{display:block}
+}
 </style>
 </head>
-<body data-page="accueil">
+<body>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/></symbol><symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M5 20v-6M10 20V9M15 20v-8M20 20V5"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol><symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol><symbol id="i-child" viewBox="0 0 24 24"><circle cx="12" cy="12.5" r="7.5"/><path d="M9.5 11h.01M14.5 11h.01M9.5 15a3.5 3.5 0 0 0 5 0"/><path d="M12 5c0-1.5 1-2 2-2"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol><symbol id="i-color" viewBox="0 0 24 24"><path d="M14 3.5 20.5 10 11 19.5a3 3 0 0 1-4.2 0l-2.3-2.3a3 3 0 0 1 0-4.2z"/><path d="m8 15 2-2M4 21h4"/></symbol><symbol id="i-dots" viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01"/></symbol><symbol id="i-edit" viewBox="0 0 24 24"><path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></symbol><symbol id="i-euro" viewBox="0 0 24 24"><path d="M17.5 6.5a7 7 0 1 0 0 11M4 10.5h9M4 13.5h9"/></symbol><symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></symbol><symbol id="i-gift" viewBox="0 0 24 24"><path d="M20 12v10H4V12"/><rect x="2" y="7" width="20" height="5"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v8.5a1 1 0 0 1-1 1h-4.5V15h-5v5.5H5a1 1 0 0 1-1-1z"/></symbol><symbol id="i-insta" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol><symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 15-14-1 10-6 15-14 15"/><path d="M5 19 13 11"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol><symbol id="i-man" viewBox="0 0 24 24"><path d="M3.5 13.5c2.2 1.6 4.8 1.6 6.6 0 .8-.7 1.2-.7 1.9-.7s1.1 0 1.9.7c1.8 1.6 4.4 1.6 6.6 0-1.4 3.6-5 4-7.2 2.4-.6-.4-.9-.4-1.3-.4s-.7 0-1.3.4c-2.2 1.6-5.8 1.2-7.2-2.4z"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol><symbol id="i-out" viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l4-4-4-4M14 12H4"/></symbol><symbol id="i-photo" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6.2-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.4"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-rings" viewBox="0 0 24 24"><circle cx="9" cy="14.5" r="5"/><circle cx="15" cy="14.5" r="5"/><path d="m10.5 4.5 1.5-1.5 1.5 1.5L12 6z"/></symbol><symbol id="i-sc" viewBox="0 0 24 24"><circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.2 15.8 19 3M15.8 15.8 5 3"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol><symbol id="i-site" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="14" rx="2"/><path d="M3 9h18"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"/></symbol><symbol id="i-team" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="3"/><circle cx="5.5" cy="10" r="2.3"/><circle cx="18.5" cy="10" r="2.3"/><path d="M7 19.5a5 5 0 0 1 10 0M1.8 18.5a3.8 3.8 0 0 1 5.4-3.4M22.2 18.5a3.8 3.8 0 0 0-5.4-3.4"/></symbol><symbol id="i-tel" viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4.5-2 1.5a12 12 0 0 0 5.5 5.5l1.5-2 4.5 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5.5a2 2 0 0 1 2-2z"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6M14 11v6"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></symbol><symbol id="i-userplus" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M19 8v6M16 11h6"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="9" r="3.3"/><path d="M3 19.5a6 6 0 0 1 12 0"/><circle cx="16.5" cy="8" r="2.6"/><path d="M15.5 13.2a5 5 0 0 1 6 5"/></symbol><symbol id="i-woman" viewBox="0 0 24 24"><path d="M7 17.5c-1.2-1.6-1.6-3.6-1.6-6.2A6.6 6.6 0 0 1 12 4.5a6.6 6.6 0 0 1 6.6 6.8c0 2.6-.4 4.6-1.6 6.2"/><ellipse cx="12" cy="11.8" rx="3.4" ry="4"/><path d="M8.6 10.2c1.6 0 3.2-.9 4.2-2.4.6 1.2 1.5 2 2.6 2.3"/><path d="M5.5 21c1-2.3 3.6-3.4 6.5-3.4s5.5 1.1 6.5 3.4"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol><symbol id="i-expand" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-sc" viewBox="0 0 24 24"><circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.2 15.8 19 3M15.8 15.8 5 3"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-tel" viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4.5-2 1.5a12 12 0 0 0 5.5 5.5l1.5-2 4.5 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5.5a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6.2-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.4"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v8.5a1 1 0 0 1-1 1h-4.5V15h-5v5.5H5a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="9" r="3.3"/><path d="M3 19.5a6 6 0 0 1 12 0"/><circle cx="16.5" cy="8" r="2.6"/><path d="M15.5 13.2a5 5 0 0 1 6 5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="i-woman" viewBox="0 0 24 24"><path d="M7 17.5c-1.2-1.6-1.6-3.6-1.6-6.2A6.6 6.6 0 0 1 12 4.5a6.6 6.6 0 0 1 6.6 6.8c0 2.6-.4 4.6-1.6 6.2"/><ellipse cx="12" cy="11.8" rx="3.4" ry="4"/><path d="M8.6 10.2c1.6 0 3.2-.9 4.2-2.4.6 1.2 1.5 2 2.6 2.3"/><path d="M5.5 21c1-2.3 3.6-3.4 6.5-3.4s5.5 1.1 6.5 3.4"/></symbol>
+  <symbol id="i-man" viewBox="0 0 24 24"><path d="M3.5 13.5c2.2 1.6 4.8 1.6 6.6 0 .8-.7 1.2-.7 1.9-.7s1.1 0 1.9.7c1.8 1.6 4.4 1.6 6.6 0-1.4 3.6-5 4-7.2 2.4-.6-.4-.9-.4-1.3-.4s-.7 0-1.3.4c-2.2 1.6-5.8 1.2-7.2-2.4z"/></symbol>
+  <symbol id="i-child" viewBox="0 0 24 24"><circle cx="12" cy="12.5" r="7.5"/><path d="M9.5 11h.01M14.5 11h.01M9.5 15a3.5 3.5 0 0 0 5 0"/><path d="M12 5c0-1.5 1-2 2-2"/></symbol>
+  <symbol id="i-color" viewBox="0 0 24 24"><path d="M14 3.5 20.5 10 11 19.5a3 3 0 0 1-4.2 0l-2.3-2.3a3 3 0 0 1 0-4.2z"/><path d="m8 15 2-2M4 21h4"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 15-14-1 10-6 15-14 15"/><path d="M5 19 13 11"/></symbol>
+  <symbol id="i-rings" viewBox="0 0 24 24"><circle cx="9" cy="14.5" r="5"/><circle cx="15" cy="14.5" r="5"/><path d="m10.5 4.5 1.5-1.5 1.5 1.5L12 6z"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><rect x="4" y="4.5" width="16" height="16" rx="2.5"/><path d="M8 3v3M16 3v3M8 11h8M8 15h5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+</svg>
 
 <header class="top">
   <div class="in">
     <button class="icon-btn" id="menuBtn" type="button" aria-label="Ouvrir le menu"><svg class="ico"><use href="#i-menu"/></svg></button>
-    <a class="brand" href="./" aria-label="Les ciseaux de Maëva — accueil">
+    <a class="brand" href="#accueil" aria-label="Les ciseaux de Maëva — accueil">
       <img src="assets/logo-maeva-officiel.jpg" alt="" width="1179" height="1179">
       <span class="bt"><b>Les ciseaux de Maëva</b><small>Ginestas</small></span>
     </a>
     <button class="icon-btn" id="searchBtn" type="button" aria-label="Chercher une prestation"><svg class="ico"><use href="#i-search"/></svg></button>
-    <nav class="nav" id="topNav" aria-label="Menu principal"><a href="./" data-sec="accueil" class="on">Accueil</a><a href="prestations/" data-sec="prestations">Prestations</a><a href="avis/" data-sec="avis">Avis</a><a href="galerie/" data-sec="galerie">Galerie</a><a href="mes-rendez-vous/" data-sec="mes-rendez-vous">Mes rendez-vous</a><a href="contact/" data-sec="contact">Contact</a></nav>
-    <a class="btn gold small cta" href="reservation/"><svg class="ico"><use href="#i-cal"/></svg>Réserver un rendez-vous</a>
+    <nav class="nav" id="topNav" aria-label="Menu principal">
+      <a href="#accueil" data-sec="accueil" class="on">Accueil</a>
+      <a href="#prestations" data-sec="prestations">Prestations</a>
+      <a href="#equipe" data-sec="equipe" class="only-m1">L’équipe</a>
+      <a href="#contact" data-sec="contact" class="only-m2">À propos</a>
+      <a href="#avis" data-sec="avis"><span class="only-m1">Avis</span><span class="only-m2">Avis clients</span></a>
+      <a href="#contact" data-sec="contact" class="only-m1">Contact</a>
+      <a href="#contact" data-sec="contact" class="only-m2">Contact</a>
+    </nav>
+    <a class="btn gold small cta" href="#reservation"><svg class="ico"><use href="#i-cal"/></svg>Réserver un rendez-vous</a>
   </div>
 </header>
 
@@ -523,13 +506,13 @@ footer .legal a{color:var(--muted)}
     <div class="h1-grid">
       <div class="h1-main">
         <div class="h1-top">
-          <div class="h1-photo"><span class="medal"><img src="assets/logo-maeva-officiel.jpg" alt="Les ciseaux de Maëva — logo du salon"></span><img src="assets/hero-modele1.jpg" alt="Coiffure ondulée réalisée au salon" width="720" height="675" fetchpriority="high"></div>
+          <div class="h1-photo"><img src="assets/hero-modele1.jpg" alt="Coiffure ondulée réalisée au salon" width="720" height="675" fetchpriority="high"></div>
           <div class="h1-txt" style="order:-1">
             <div class="kick">Salon de coiffure à Ginestas</div>
             <h1><span class="d-only">Les Ciseaux<br>de Maëva</span><span class="m-only">Votre salon de coiffure<br>à Ginestas</span></h1>
             <p class="tags">Coiffure • Coloration • Soin • Conseil</p>
             <p class="desc">Un salon chaleureux et à votre écoute, pour révéler votre style, au quotidien comme pour vos événements.</p>
-            <div><a class="btn gold" href="reservation/"><svg class="ico"><use href="#i-cal"/></svg>Réserver un rendez-vous<svg class="ico"><use href="#i-arrow"/></svg></a></div>
+            <div><a class="btn gold" href="#reservation"><svg class="ico"><use href="#i-cal"/></svg>Réserver un rendez-vous<svg class="ico"><use href="#i-arrow"/></svg></a></div>
           </div>
         </div>
         <div class="cats" id="cats1"></div>
@@ -566,13 +549,13 @@ footer .legal a{color:var(--muted)}
 <!-- ======================= MODÈLE 2 ======================= -->
 <section class="only-m2" aria-label="Accueil">
   <div class="wrap h2-wrap">
-    <div class="h2"><span class="medal"><img src="assets/logo-maeva-officiel.jpg" alt="Les ciseaux de Maëva — logo du salon"></span>
+    <div class="h2">
       <div class="ph"><img src="assets/hero-modele2.jpg" alt="Coiffure ondulée réalisée au salon" width="924" height="696" fetchpriority="high"></div>
       <div class="txt">
         <div class="kick">Salon de coiffure à Ginestas</div>
         <h1>Les Ciseaux<br>de Maëva</h1>
         <p class="tags">Coiffure femme, homme, enfant<br>Conseil, style et bien-être</p>
-        <a class="btn gold" href="reservation/"><svg class="ico"><use href="#i-cal"/></svg>Réserver un rendez-vous<svg class="ico"><use href="#i-arrow"/></svg></a>
+        <a class="btn gold" href="#reservation"><svg class="ico"><use href="#i-cal"/></svg>Réserver un rendez-vous<svg class="ico"><use href="#i-arrow"/></svg></a>
       </div>
       <div class="icons" id="cats2"></div>
     </div>
@@ -584,17 +567,6 @@ footer .legal a{color:var(--muted)}
     <div class="m-only" style="padding:6px 16px 0">
       <div class="sec-h" style="margin:18px 0 10px"><h2 style="font-size:22px">Nos prestations phares</h2></div>
       <div id="phares2"></div>
-    </div>
-  </div>
-</section>
-
-
-<!-- Note Google (carte statique, mêmes valeurs que la page Avis) -->
-<section class="sec" id="accueil-note">
-  <div class="wrap">
-    <div class="card avis">
-      <div class="n">5,0</div>
-      <div><div class="stars"><svg class="ico fill"><use href="#i-star"/></svg><svg class="ico fill"><use href="#i-star"/></svg><svg class="ico fill"><use href="#i-star"/></svg><svg class="ico fill"><use href="#i-star"/></svg><svg class="ico fill"><use href="#i-star"/></svg></div><b style="font-size:19px">21 avis Google</b><p class="muted" style="margin:6px 0 0">Note affichée sur la fiche Google du salon. <a href="avis/">Voir la page Avis</a></p></div>
     </div>
   </div>
 </section>
@@ -702,7 +674,7 @@ footer .legal a{color:var(--muted)}
     <div class="sec-h"><div><div class="kick">Avis clients</div><h2>Elles nous font confiance</h2></div></div>
     <div class="card avis">
       <div class="n">5,0</div>
-      <div><div class="stars"><svg class="ico fill"><use href="#i-star"/></svg><svg class="ico fill"><use href="#i-star"/></svg><svg class="ico fill"><use href="#i-star"/></svg><svg class="ico fill"><use href="#i-star"/></svg><svg class="ico fill"><use href="#i-star"/></svg></div><b style="font-size:19px">21 avis Google</b><p class="muted" style="margin:6px 0 0">Note affichée sur la fiche Google du salon.</p></div>
+      <div><div class="stars">★★★★★</div><b style="font-size:19px">21 avis Google</b><p class="muted" style="margin:6px 0 0">Note affichée sur la fiche Google du salon.</p></div>
     </div>
   </div>
 </section>
@@ -722,7 +694,7 @@ footer .legal a{color:var(--muted)}
     <div class="contact">
       <div class="card"><h3>Le salon</h3><p><b>Les ciseaux de Maëva</b></p><p>4 rue de la Peyrade<br>11120 Ginestas</p><p>Ouvert depuis le 20 avril 2026.</p><a class="btn line small" href="https://www.google.com/maps/search/?api=1&amp;query=4+rue+de+la+Peyrade+11120+Ginestas" target="_blank" rel="noopener"><svg class="ico"><use href="#i-pin"/></svg>Itinéraire</a></div>
       <div class="card"><h3>Horaires</h3><div class="hrs" id="hrs3"></div></div>
-      <div class="card"><h3>Contact</h3><p><svg class="ico"><use href="#i-tel"/></svg> <a href="tel:+33468463707">04 68 46 37 07</a></p><p><svg class="ico"><use href="#i-insta"/></svg> Instagram : <a href="https://www.instagram.com/lesciseauxdemaeva11/" target="_blank" rel="noopener">@lesciseauxdemaeva11</a></p><p class="muted">Réservation en ligne sans compte · règlement au salon.</p></div>
+      <div class="card"><h3>Contact</h3><p><a href="tel:+33468463707">04 68 46 37 07</a></p><p>Instagram : <a href="https://www.instagram.com/lesciseauxdemaeva11/" target="_blank" rel="noopener">@lesciseauxdemaeva11</a></p><p class="muted">Réservation en ligne sans compte · règlement au salon.</p></div>
     </div>
   </div>
 </section>
@@ -731,18 +703,34 @@ footer .legal a{color:var(--muted)}
 <footer>
   <div class="wrap">
     <div class="f">
-      <a class="brand" href="./"><img src="assets/logo-maeva-officiel.jpg" alt="" width="1179" height="1179" loading="lazy"><span class="bt"><b>Les ciseaux de Maëva</b><small>Ginestas</small></span></a>
-      <div class="legal"><a href="./">Accueil</a><a href="contact/">Contact</a></div>
+      <a class="brand" href="#accueil"><img src="assets/logo-maeva-officiel.jpg" alt="" width="1179" height="1179" loading="lazy"><span class="bt"><b>Les ciseaux de Maëva</b><small>Ginestas</small></span></a>
+      <div class="legal"><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Politique de confidentialité</a></div>
     </div>
+    <span class="demo">Version de démonstration — données fictives</span>
   </div>
 </footer>
 
-<nav class="bnav" aria-label="Navigation"><a href="./" data-sec="accueil" class="on"><svg class="ico"><use href="#i-home"/></svg>Accueil</a><a href="prestations/" data-sec="prestations" class=""><svg class="ico"><use href="#i-sc"/></svg>Prestations</a><a href="avis/" data-sec="avis" class=""><svg class="ico"><use href="#i-star"/></svg>Avis</a><a href="galerie/" data-sec="galerie" class=""><svg class="ico"><use href="#i-photo"/></svg>Galerie</a><a href="reservation/" data-sec="reservation" class="res"><span class="rb"><svg class="ico"><use href="#i-cal"/></svg></span>Réserver</a><a href="mes-rendez-vous/" data-sec="mes-rendez-vous" class=""><svg class="ico"><use href="#i-clock"/></svg>Mes RDV</a><a href="contact/" data-sec="contact" class=""><svg class="ico"><use href="#i-tel"/></svg>Contact</a></nav>
+<nav class="bnav" aria-label="Navigation">
+  <a href="#accueil" data-sec="accueil" class="on"><svg class="ico"><use href="#i-home"/></svg>Accueil</a>
+  <a href="#prestations" data-sec="prestations"><svg class="ico"><use href="#i-sc"/></svg>Prestations</a>
+  <a href="#reservation" data-sec="reservation" class="res"><span class="rb"><svg class="ico"><use href="#i-cal"/></svg></span>Réserver</a>
+  <a href="#mes-rendez-vous" data-sec="mes-rendez-vous"><svg class="ico"><use href="#i-list"/></svg>Mes RDV</a>
+  <a href="#profil" data-sec="profil"><svg class="ico"><use href="#i-user"/></svg>Profil</a>
+</nav>
 
 <div class="overlay" id="menuOverlay" role="dialog" aria-modal="true" aria-label="Menu">
   <div class="sheet">
     <h3>Menu</h3>
-    <div class="menu-links"><a href="./"><svg class="ico"><use href="#i-home"/></svg>Accueil</a><a href="prestations/"><svg class="ico"><use href="#i-sc"/></svg>Prestations</a><a href="reservation/"><svg class="ico"><use href="#i-cal"/></svg>Prendre rendez-vous</a><a href="avis/"><svg class="ico"><use href="#i-star"/></svg>Avis clients</a><a href="galerie/"><svg class="ico"><use href="#i-photo"/></svg>Galerie</a><a href="mes-rendez-vous/"><svg class="ico"><use href="#i-clock"/></svg>Mes rendez-vous</a><a href="contact/"><svg class="ico"><use href="#i-photo"/></svg>Nous trouver</a><a href="tel:+33468463707"><svg class="ico"><use href="#i-tel"/></svg>Appeler le 04 68 46 37 07</a></div>
+    <div class="menu-links">
+      <a href="#accueil"><svg class="ico"><use href="#i-home"/></svg>Accueil</a>
+      <a href="#prestations"><svg class="ico"><use href="#i-sc"/></svg>Prestations</a>
+      <a href="#reservation"><svg class="ico"><use href="#i-cal"/></svg>Prendre rendez-vous</a>
+      <a href="#equipe"><svg class="ico"><use href="#i-users"/></svg>L’équipe</a>
+      <a href="#mes-rendez-vous"><svg class="ico"><use href="#i-list"/></svg>Mes rendez-vous</a>
+      <a href="#avis"><svg class="ico"><use href="#i-star"/></svg>Avis clients</a>
+      <a href="#contact"><svg class="ico"><use href="#i-pin"/></svg>Nous trouver</a>
+      <a href="tel:+33468463707"><svg class="ico"><use href="#i-tel"/></svg>Appeler le 04 68 46 37 07</a>
+    </div>
   </div>
 </div>
 
@@ -757,7 +745,7 @@ footer .legal a{color:var(--muted)}
 
 <div class="overlay center-ov" id="confirmOverlay" role="dialog" aria-modal="true" aria-label="Confirmation">
   <div class="confirm">
-    <div class="ok"><svg class="ico"><use href="#i-check"/></svg></div>
+    <div class="ok">✓</div>
     <h3 style="font-size:26px;margin:0 0 8px" id="confirmTitle">Demande reçue !</h3>
     <p id="confirmText" style="color:var(--creme2)"></p>
     <p class="muted" style="font-size:15px">Le salon confirmera votre rendez-vous. Retrouvez-le dans « Mes rendez-vous » avec votre numéro.</p>
@@ -767,19 +755,19 @@ footer .legal a{color:var(--muted)}
 
 <script>
 /* =====================================================================
-   Les ciseaux de Maëva — application clientes (données locales)
+   Les ciseaux de Maëva — application clientes (MODE DÉMO local)
    Module d'accès données unique : const DB.
    Pour brancher Supabase plus tard, il suffit de remplacer les méthodes
    de DB (load/save) par des appels réseau — le reste du code ne change pas.
    Clés localStorage PARTAGÉES avec le dashboard (gestion/index.html).
    ===================================================================== */
 const LS_KEYS = {
-  services: 'maevaWeb.services.v3',
-  appointments: 'maevaWeb.appointments.v3',
-  settings: 'maevaWeb.settings.v3',
-  myPhone: 'maevaWeb.myPhone.v3',
-  photos: 'maevaWeb.photos.v3',
-  team: 'maevaWeb.team.v3'
+  services: 'maevaWeb.services.v2',
+  appointments: 'maevaWeb.appointments.v2',
+  settings: 'maevaWeb.settings.v2',
+  myPhone: 'maevaWeb.myPhone.v2',
+  photos: 'maevaWeb.photos.v1',
+  team: 'maevaWeb.team.v1'
 };
 const DAY_NAMES = ['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
 const DAY_SHORT = ['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'];
@@ -797,7 +785,7 @@ function esc(s){ return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&
 function hToTxt(m){ return minToStr(m).replace(':',' h '); }
 function priceTxt(s){ return esc(fmtPrice(s && s.price)); }
 
-/* ---------- Équipe du salon (store partagé maevaWeb.team.v3) ----------
+/* ---------- Équipe du salon (store partagé maevaWeb.team.v1) ----------
    Tableau de membres {id, name, active} réglé depuis l'espace gestion
    (onglet Équipe). Identifiants stables 'maeva' et 'collegue'. Les
    rendez-vous portent le NOM de la coiffeuse (staff / requestedStaff) :
@@ -826,7 +814,7 @@ function defaultSettings(){
   return {
     hours: { '0':[], '1':[], '2':[[540,720],[840,1080]], '3':[[540,720],[840,1080]], '4':[[540,720],[840,1080]], '5':[[540,720],[840,1080]], '6':[[540,840]] },
     closures: [],           // dates ISO de fermeture exceptionnelle
-    accessCode: ''          // code d'accès : géré uniquement côté gestion
+    demoCode: '1111'        // code d'accès dashboard (démo)
   };
 }
 function nextOpenISO(fromISO, maxSteps){
@@ -839,6 +827,48 @@ function nextOpenISO(fromISO, maxSteps){
   }
   return iso;
 }
+function demoOpenISO(fromISO, st, dir){
+  // Premier jour OUVERT à partir de fromISO, dans le sens dir (+1 / -1) :
+  // un RDV de démonstration ne tombe donc jamais un dimanche ni un lundi.
+  let iso = fromISO;
+  for(let i=0;i<40;i++){
+    const d = parseISO(iso);
+    if((st.hours[String(d.getDay())]||[]).length && !st.closures.includes(iso)) return iso;
+    iso = addDays(iso, dir);
+  }
+  return iso;
+}
+function demoFitStart(iso, preferred, duration, placed, staff, st){
+  // Garantit que [start, start+duration] tient ENTIÈREMENT dans une seule plage
+  // d'ouverture du jour : jamais pendant la pause 12 h-14 h, jamais après la
+  // fermeture (samedi 14 h inclus), jamais en chevauchement avec un autre RDV
+  // de démonstration de la même coiffeuse le même jour.
+  const ranges = (st.hours[String(parseISO(iso).getDay())]||[]);
+  const candidates = [preferred];
+  ranges.forEach(r=>{ candidates.push(r[0], r[1]-duration); });
+  for(const c of candidates){
+    if(!ranges.some(r=> c>=r[0] && c+duration<=r[1])) continue;
+    const clash = placed.some(p=> p.staff===staff && p.date===iso && c < p.start+p.duration && p.start < c+duration);
+    if(!clash) return c;
+  }
+  return ranges.length ? ranges[0][0] : preferred;
+}
+function seedAppointments(){
+  const t = todayISO();
+  const st = defaultSettings();
+  const d0 = demoOpenISO(t, st, 1);
+  const d1 = demoOpenISO(addDays(d0,1), st, 1);
+  const past = demoOpenISO(addDays(t,-1), st, -1);
+  const placed = [];
+  const mk = o => { o.start = demoFitStart(o.date, o.start, o.duration, placed, o.staff, st); placed.push(o); return o; };
+  return [
+    mk({id:'demo-1', firstName:'Exemple', lastName:'Camille', phone:'0600000001', email:'exemple.camille@exemple.fr', serviceIds:['coupe-femme'], staff:'Maëva', requestedStaff:'Maëva', date:d0, start:600, duration:45, status:'confirmed', reminded:false, createdAt:'demo'}),
+    mk({id:'demo-2', firstName:'Exemple', lastName:'Nora', phone:'0600000002', email:'exemple.nora@exemple.fr', serviceIds:['coloration'], staff:'Collègue', requestedStaff:'Collègue', date:d0, start:870, duration:90, status:'pending', reminded:false, createdAt:'demo'}),
+    mk({id:'demo-3', firstName:'Exemple', lastName:'Léa', phone:'0600000003', email:'exemple.lea@exemple.fr', serviceIds:['balayage'], staff:'Maëva', requestedStaff:'Sans préférence', date:d1, start:570, duration:120, status:'confirmed', reminded:false, createdAt:'demo'}),
+    mk({id:'demo-4', firstName:'Exemple', lastName:'Camille', phone:'0600000001', email:'exemple.camille@exemple.fr', serviceIds:['brushing'], staff:'Maëva', requestedStaff:'Maëva', date:past, start:600, duration:30, status:'done', reminded:true, createdAt:'demo'})
+  ];
+}
+
 const DB = {
   read(key, fallback){
     try{ const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback(); }
@@ -855,7 +885,7 @@ const DB = {
   },
   settings(){ return DB.read(LS_KEYS.settings, defaultSettings); },
   saveSettings(v){ DB.write(LS_KEYS.settings, v); },
-  appointments(){ return DB.read(LS_KEYS.appointments, ()=>[]); },
+  appointments(){ return DB.read(LS_KEYS.appointments, seedAppointments); },
   saveAppointments(v){ DB.write(LS_KEYS.appointments, v); },
   serviceById(id){ return DB.services().find(s=>s.id===id); },
   serviceNames(a){ return a.serviceIds.map(id=>{ const s=DB.serviceById(id); return s?s.name:'Prestation'; }).join(' + '); },
@@ -1066,7 +1096,7 @@ function renderBookServices(){
   const list = activeServices();
   $('#bookServices').innerHTML = list.map(s=>
     '<button type="button" class="pick'+(W.services.has(s.id)?' sel':'')+'" data-id="'+esc(s.id)+'"><img src="'+photoFor(s)+'" alt="" loading="lazy">'+
-    '<span class="nm">'+esc(s.name)+'<small>'+s.duration+' min · '+esc(priceShort(s))+'</small></span><span class="ck">'+(W.services.has(s.id)?'<svg class="ico"><use href="#i-check"/></svg>':'')+'</span></button>'
+    '<span class="nm">'+esc(s.name)+'<small>'+s.duration+' min · '+esc(priceShort(s))+'</small></span><span class="ck">'+(W.services.has(s.id)?'✓':'')+'</span></button>'
   ).join('');
   $$('#bookServices .pick').forEach(b=>b.addEventListener('click',()=>{
     const id=b.dataset.id; W.services.has(id) ? W.services.delete(id) : W.services.add(id);
@@ -1236,7 +1266,7 @@ $('#mySearch').addEventListener('click',renderMyAppointments);
 $('#myPhone').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); renderMyAppointments(); } });
 
 /* ---------- Profil (sans compte, gardé sur l'appareil) ---------- */
-const PROFILE_KEY='maevaWeb.profile.v3';
+const PROFILE_KEY='maevaWeb.profile.v1';
 function getProfile(){ try{ return JSON.parse(localStorage.getItem(PROFILE_KEY)||'null')||{}; }catch(e){ return {}; } }
 function saveProfile(p, silent){
   localStorage.setItem(PROFILE_KEY, JSON.stringify(p));
@@ -1287,62 +1317,72 @@ renderProfile();
 </script>
 
 <script>
-/* ===== Routeur multi-pages (ajouté lors de la découpe en pages) =====
-   go() navigue vers la page qui contient la section demandée ; la
-   présélection d'une prestation et la modification d'un rendez-vous
-   sont transmises d'une page à l'autre. */
+/* ===== Navigation par page — ORDINATEUR UNIQUEMENT (≥1024px) =====
+   Au-dessous de 1024px, ce script est totalement inactif :
+   ni écouteur, ni masquage — le site garde son comportement d'origine. */
 (function(){
-  var PAGE = document.body.getAttribute('data-page');
-  var URLS = {"accueil": "./", "prestations": "prestations/", "avis": "avis/", "galerie": "galerie/", "reservation": "reservation/", "mes-rendez-vous": "mes-rendez-vous/", "contact": "contact/"};
-  var PAGES = {accueil:'accueil', prestations:'prestations', reservation:'reservation',
-    'mes-rendez-vous':'mes-rendez-vous', profil:'mes-rendez-vous', avis:'avis',
-    galerie:'galerie', contact:'contact', equipe:'accueil'};
-  var origGo = window.go;
-  function val(s){ var el = document.querySelector(s); return el ? el.value : ''; }
-  function setVal(s, v){ var el = document.querySelector(s); if(el && v != null) el.value = v; }
-  window.go = function(id){
-    var p = PAGES[id] || 'accueil';
-    if(p === PAGE){ origGo(id); return; }
-    var url = URLS[p];
-    if(p === 'reservation' && typeof W !== 'undefined'){
-      try{
-        if(W.editingId){
-          sessionStorage.setItem('maevaWeb.editBridge', JSON.stringify({
-            editingId: W.editingId, services: Array.from(W.services), staff: W.staff,
-            date: W.date, wantStart: W.wantStart,
-            editTxt: document.querySelector('#editTxt') ? document.querySelector('#editTxt').textContent : '',
-            fields: {first: val('#fFirst'), last: val('#fLast'), phone: val('#fPhone'), email: val('#fEmail')}
-          }));
-        } else if(W.services && W.services.size){
-          url += '?s=' + encodeURIComponent(Array.from(W.services).join(','));
-        }
-      }catch(e){}
+  if(!window.matchMedia) return;
+  var mq = window.matchMedia('(min-width:1024px)');
+  var main = document.getElementById('accueil');
+  if(!main) return;
+  var PAGES = ['accueil','prestations','reservation','equipe','mes-rendez-vous','avis','galerie','contact'];
+  var origGo = window.go, active = false, current = 'accueil';
+  function pageOf(id){
+    if(PAGES.indexOf(id) !== -1) return id;
+    var el = document.getElementById(id);
+    if(el && el.closest){
+      var s = el.closest('section');
+      if(s && s.id) return s.id;
     }
-    location.href = url;
-  };
-  if(PAGE === 'reservation'){
-    try{
-      var bridge = sessionStorage.getItem('maevaWeb.editBridge');
-      if(bridge){
-        sessionStorage.removeItem('maevaWeb.editBridge');
-        var b = JSON.parse(bridge);
-        W.editingId = b.editingId; W.services = new Set(b.services || []);
-        W.staff = b.staff || 'any'; W.date = b.date || null;
-        W.wantStart = (b.wantStart == null ? null : b.wantStart); W.slot = null;
-        setVal('#fFirst', b.fields.first); setVal('#fLast', b.fields.last);
-        setVal('#fPhone', b.fields.phone); setVal('#fEmail', b.fields.email);
-        if(b.editTxt) document.querySelector('#editTxt').textContent = b.editTxt;
-        renderBookServices();
-        goStep(stepsDef().findIndex(function(s){ return s.p === 'date'; }));
-      } else {
-        var q = new URLSearchParams(location.search).get('s');
-        if(q){
-          q.split(',').forEach(function(id){ var s = DB.serviceById(id); if(s && s.active) W.services.add(id); });
-          renderBookServices(); goStep(0);
-        }
-      }
-    }catch(e){}
+    return 'accueil';
   }
+  function markNav(){
+    var links = document.querySelectorAll('#topNav a');
+    for(var i=0;i<links.length;i++){
+      links[i].classList.toggle('on', links[i].getAttribute('data-sec') === current);
+    }
+  }
+  function showPage(page, targetId){
+    current = page;
+    main.setAttribute('data-page', page);
+    markNav();
+    if(targetId && targetId !== page){
+      var el = document.getElementById(targetId);
+      if(el){ el.scrollIntoView(); return; }
+    }
+    window.scrollTo(0,0);
+  }
+  function onClick(e){
+    var t = e.target;
+    var a = (t && t.closest) ? t.closest('a[href^="#"]') : null;
+    if(!a) return;
+    var id = a.getAttribute('href').slice(1);
+    if(!id || id.indexOf('i-') === 0) return;
+    if(!document.getElementById(id)) return;
+    e.preventDefault();
+    showPage(pageOf(id), id);
+    try{ history.replaceState(null,'','#'+id); }catch(err){}
+  }
+  function onScroll(){ if(active) markNav(); }
+  function enable(){
+    if(active) return; active = true;
+    document.addEventListener('click', onClick);
+    window.addEventListener('scroll', onScroll, {passive:true});
+    window.go = function(id){ showPage(pageOf(id), id); };
+    var h = (location.hash || '').slice(1);
+    showPage(h && document.getElementById(h) ? pageOf(h) : 'accueil', h || null);
+  }
+  function disable(){
+    if(!active) return; active = false;
+    document.removeEventListener('click', onClick);
+    window.removeEventListener('scroll', onScroll);
+    window.go = origGo;
+    main.removeAttribute('data-page');
+  }
+  function apply(){ if(mq.matches) enable(); else disable(); }
+  if(mq.addEventListener) mq.addEventListener('change', apply);
+  else if(mq.addListener) mq.addListener(apply);
+  apply();
 })();
 </script>
 </body>

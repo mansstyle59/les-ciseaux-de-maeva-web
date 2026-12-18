@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mon espace — Les ciseaux de Maëva</title>
-<script>(function(){var m=1;try{var s=JSON.parse(localStorage.getItem('maevaWeb.settings.v3')||'{}');if(s&&Number(s.model)===2)m=2;}catch(e){}document.documentElement.setAttribute('data-model',String(m));})();</script>
+<script>(function(){var m=1;try{var s=JSON.parse(localStorage.getItem('maevaWeb.settings.v2')||'{}');if(s&&Number(s.model)===2)m=2;}catch(e){}document.documentElement.setAttribute('data-model',String(m));})();</script>
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="../assets/icone-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../assets/icone-180.png">
-<meta name="theme-color" content="#14110E">
+<meta name="theme-color" content="#FAF5EA">
 <meta name="color-scheme" content="dark">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -19,12 +19,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --noir:#14110E; --noir2:#1D1913; --noir3:#262019; --ligne:rgba(201,162,75,.25);
-  --or:#C9A24B; --or2:#B8893A; --orclair:#E3C26E;
-  --creme:#F7EFDD; --creme2:#EFE3C8; --muted:#B9AC93;
+  --noir:#FAF5EA; --noir2:#FFFFFF; --noir3:#F7EFDD; --ligne:rgba(201,162,75,.38);
+  --or:#C9A24B; --or2:#B8893A; --orclair:#8A6414;
+  --creme:#1A1710; --creme2:#4A4234; --muted:#6E5D40;
   --grad:linear-gradient(180deg,#E3C26E,#C29B40 55%,#A37C26);
   --radius:18px; --st:env(safe-area-inset-top,0px); --sb:env(safe-area-inset-bottom,0px);
-  --ok:#9ED6A8; --err:#F3A8A8; --warn:#F3D98B;
+  --ok:#1E7A34; --err:#B3261E; --warn:#8A6414;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%}
@@ -41,12 +41,12 @@ a{color:var(--orclair)}
 .btn:active{transform:scale(.97)}
 .btn.gold{background:var(--grad);color:#171106;border:none}
 .btn.small{padding:8px 13px;font-size:14px;border-radius:10px}
-.btn.danger{background:#3D1616;color:#F3C1C1;border-color:#8a3434}
+.btn.danger{background:#F9DEDC;color:#7A1F1F;border-color:#D8A7A7}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 
 /* ---------- Connexion ---------- */
-#login{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(110% 80% at 50% 0%,#2A2115,var(--noir) 65%)}
-.login-box{width:100%;max-width:380px;background:#211A10;border:1px solid rgba(201,162,75,.45);border-radius:26px;padding:34px 26px;text-align:center;animation:pop .5s cubic-bezier(.22,1.3,.36,1) both}
+#login{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(110% 80% at 50% 0%,#F1E6CB,var(--noir) 65%)}
+.login-box{width:100%;max-width:380px;background:#FFFFFF;border:1px solid rgba(201,162,75,.45);border-radius:26px;padding:34px 26px;text-align:center;animation:pop .5s cubic-bezier(.22,1.3,.36,1) both}
 @keyframes pop{from{opacity:0;transform:scale(.9) translateY(20px)}to{opacity:1;transform:none}}
 .login-box .sc{font-size:40px}
 .login-logo{display:block;width:104px;height:104px;object-fit:cover;border-radius:50%;border:3px solid var(--or);box-shadow:0 12px 28px rgba(0,0,0,.5),0 0 0 5px rgba(201,162,75,.14);margin:0 auto 8px;animation:logoIn .8s cubic-bezier(.22,1,.36,1) both}
@@ -60,9 +60,10 @@ a{color:var(--orclair)}
 .login-box input{width:100%;text-align:center;font-size:26px;letter-spacing:.5em;background:var(--noir);border:1.5px solid rgba(201,162,75,.4);border-radius:14px;padding:14px;color:var(--creme);margin-bottom:14px}
 .login-box input:focus{outline:2px solid var(--or)}
 #loginForm{margin:0}
+.demo-note{margin-top:16px;font-size:13px;color:var(--orclair);border:1px dashed rgba(201,162,75,.5);border-radius:12px;padding:8px 12px}
 .msg{display:none;border-radius:12px;padding:10px 14px;margin-top:12px;font-weight:500}
-.msg.err{display:block;background:#3D1616;border:1px solid #8a3434;color:#F3C1C1}
-.msg.ok{display:block;background:#17301B;border:1px solid #356B3D;color:#C9EBCF}
+.msg.err{display:block;background:#F9DEDC;border:1px solid #D8A7A7;color:#7A1F1F}
+.msg.ok{display:block;background:#DCEDDE;border:1px solid #9CC5A5;color:#1E5A2E}
 
 /* ---------- Coquille dashboard ---------- */
 #app{display:none}
@@ -85,24 +86,24 @@ main{max-width:1180px;margin:0 auto;padding:22px 16px calc(var(--sb) + 40px)}
 .toolbar input[type="date"],.toolbar input[type="search"],.toolbar input[type="text"],.toolbar select{background:var(--noir2);border:1.5px solid rgba(201,162,75,.35);border-radius:12px;padding:11px 13px;color:var(--creme)}
 .toolbar input[type="search"]{flex:1;min-width:180px}
 .card{background:var(--noir2);border:1px solid var(--ligne);border-radius:var(--radius);padding:18px;margin-bottom:14px}
-.badge{display:inline-block;padding:3px 12px;border-radius:99px;font-size:13px;font-weight:700;background:#38301F;color:var(--orclair);white-space:nowrap}
-.badge.confirmed{background:#17301B;color:var(--ok)}
-.badge.arrived{background:#12303A;color:#9ED6E8}
-.badge.inprogress{background:#3A2A10;color:var(--warn)}
-.badge.done{background:#26262A;color:#CFCFCF}
-.badge.cancelled{background:#3D1616;color:var(--err)}
-.badge.noshow{background:#3A1030;color:#F0A8E0}
+.badge{display:inline-block;padding:3px 12px;border-radius:99px;font-size:13px;font-weight:700;background:#F7EFDD;color:var(--orclair);white-space:nowrap}
+.badge.confirmed{background:#DCEDDE;color:var(--ok)}
+.badge.arrived{background:#DCEEF7;color:#1D4E63}
+.badge.inprogress{background:#F7ECD2;color:var(--warn)}
+.badge.done{background:#E9E6DE;color:#4A463E}
+.badge.cancelled{background:#F9DEDC;color:var(--err)}
+.badge.noshow{background:#F6DFF2;color:#6E2A63}
 .empty{color:var(--muted);border:1px dashed rgba(201,162,75,.35);border-radius:var(--radius);padding:22px;text-align:center}
 
 /* ---------- Planning du jour (grille façon Sua Hair) ---------- */
 .timeline-wrap{overflow-x:auto;overflow-y:hidden;border:1px solid var(--ligne);border-radius:var(--radius);background:var(--noir2)}
 .timeline{min-width:560px;display:grid;grid-template-columns:56px 1fr 1fr;position:relative}
-.tl-head{padding:12px;text-align:center;font-family:'Playfair Display',serif;font-size:18px;border-bottom:1px solid var(--ligne);background:#211A10;position:sticky;top:0;z-index:3}
+.tl-head{padding:12px;text-align:center;font-family:'Playfair Display',serif;font-size:18px;border-bottom:1px solid var(--ligne);background:#F7EFDD;position:sticky;top:0;z-index:3}
 .tl-body{position:relative;border-left:1px solid rgba(201,162,75,.14)}
 .tl-hours{position:relative}
 .tl-hour{position:absolute;right:8px;transform:translateY(-50%);font-size:12px;line-height:1.2;color:var(--muted);font-weight:600;white-space:nowrap}
 .tl-line{position:absolute;left:0;right:0;border-top:1px dashed rgba(201,162,75,.13)}
-.tl-pause{position:absolute;left:0;right:0;background:repeating-linear-gradient(45deg,rgba(201,162,75,.05) 0 8px,transparent 8px 16px);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+.tl-pause{position:absolute;left:0;right:0;background:repeating-linear-gradient(45deg,rgba(201,162,75,.13) 0 8px,transparent 8px 16px);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12px;letter-spacing:.2em;text-transform:uppercase}
 .blk{position:absolute;left:6px;right:6px;border-radius:12px;padding:6px 9px;font-size:12.5px;line-height:1.25;overflow:hidden;cursor:pointer;border:1px solid rgba(0,0,0,.35);transition:transform .12s,box-shadow .12s;color:#171106}
 /* Correctif : un RDV court (45 min = 32 px) ne contenait pas ses 2 lignes de texte
    (nom + prestation) qui étaient rognées par overflow:hidden. La hauteur minimale
@@ -113,9 +114,9 @@ main{max-width:1180px;margin:0 auto;padding:22px 16px calc(var(--sb) + 40px)}
 .blk.confirmed{background:linear-gradient(160deg,#BFE3C6,#8FCB9C)}
 .blk.arrived{background:linear-gradient(160deg,#BFE0F0,#8FC3DE)}
 .blk.inprogress{background:linear-gradient(160deg,#F0C98A,#DFA84E)}
-.blk.done{background:#4A463E;color:#D8D2C4}
-.blk.cancelled{background:#5A2A2A;color:#E8B4B4;text-decoration:line-through}
-.blk.noshow{background:#5A2A4A;color:#E8B4D8}
+.blk.done{background:#E9E6DE;color:#4A463E}
+.blk.cancelled{background:#F3D2D2;color:#7A1F1F;text-decoration:line-through}
+.blk.noshow{background:#F0D9EA;color:#6E2A63}
 .legend{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 18px}
 
 /* ---------- Liste RDV / clientes ---------- */
@@ -128,7 +129,7 @@ main{max-width:1180px;margin:0 auto;padding:22px 16px calc(var(--sb) + 40px)}
 .status-btns button.on{background:var(--grad);color:#171106;border-color:transparent}
 .client-head{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
 .avatar{width:52px;height:52px;flex:none;border-radius:50%;background:var(--grad);color:#171106;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:900;font-size:20px}
-.gauge{height:12px;border-radius:99px;background:#38301F;overflow:hidden;margin-top:8px}
+.gauge{height:12px;border-radius:99px;background:#EFE6CE;overflow:hidden;margin-top:8px}
 .gauge i{display:block;height:100%;background:var(--grad);border-radius:99px;transition:width .8s cubic-bezier(.22,1,.36,1)}
 .hist{margin-top:10px;border-top:1px dashed rgba(201,162,75,.2);padding-top:10px;display:none}
 .hist.open{display:block;animation:fadeUp .3s ease both}
@@ -160,15 +161,16 @@ main{max-width:1180px;margin:0 auto;padding:22px 16px calc(var(--sb) + 40px)}
 
 /* ---------- Statistiques ---------- */
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
-.stat{background:linear-gradient(160deg,#241C0E,var(--noir2));border:1px solid rgba(201,162,75,.35);border-radius:var(--radius);padding:20px;text-align:center}
+.stat{background:linear-gradient(160deg,#F7EFDD,var(--noir2));border:1px solid rgba(201,162,75,.35);border-radius:var(--radius);padding:20px;text-align:center}
 .stat .n{font-family:'Playfair Display',serif;font-size:44px;font-weight:900;line-height:1;color:var(--orclair)}
 .stat .l{color:var(--muted);font-weight:600;margin-top:6px}
 .bar-row{display:flex;align-items:center;gap:12px;margin-bottom:10px}
 .bar-row .bl{flex:0 0 130px;font-weight:600}
-.bar-row .bt{flex:1;height:14px;background:#38301F;border-radius:99px;overflow:hidden}
+.bar-row .bt{flex:1;height:14px;background:#EFE6CE;border-radius:99px;overflow:hidden}
 .bar-row .bt i{display:block;height:100%;background:var(--grad);width:0;transition:width .9s cubic-bezier(.22,1,.36,1)}
 .bar-row .bv{flex:0 0 44px;text-align:right;font-weight:700;color:var(--orclair)}
 footer{max-width:1180px;margin:0 auto;padding:0 16px calc(var(--sb) + 26px);color:var(--muted);text-align:center}
+.demo-tag{display:inline-block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;border:1px dashed rgba(201,162,75,.5);color:var(--orclair);padding:4px 12px;border-radius:99px}
 @media (hover:hover) and (pointer:fine){
   .blk:hover{box-shadow:0 0 0 2px var(--creme),0 8px 22px rgba(0,0,0,.4);z-index:6}
   .side-tabs .tab:not(.on):hover{background:var(--noir3);color:var(--creme)}
@@ -176,7 +178,7 @@ footer{max-width:1180px;margin:0 auto;padding:0 16px calc(var(--sb) + 26px);colo
   .status-btns button:not(.on):hover{border-color:var(--or);color:var(--creme)}
 }
 .blk:active{box-shadow:0 0 0 2px var(--creme)}
-.tl-closed{position:absolute;left:0;right:0;background:repeating-linear-gradient(45deg,rgba(201,162,75,.06) 0 8px,transparent 8px 16px);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12px;letter-spacing:.2em;text-transform:uppercase;text-align:center}
+.tl-closed{position:absolute;left:0;right:0;background:repeating-linear-gradient(45deg,rgba(201,162,75,.15) 0 8px,transparent 8px 16px);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12px;letter-spacing:.2em;text-transform:uppercase;text-align:center}
 .tl-now{position:absolute;left:0;right:0;border-top:2px solid #E86A5A;z-index:4;pointer-events:none}
 .tl-now::before{content:"";position:absolute;left:-5px;top:-6px;width:10px;height:10px;border-radius:50%;background:#E86A5A}
 .blk .bsub{display:block;opacity:.85}
@@ -194,7 +196,7 @@ footer{max-width:1180px;margin:0 auto;padding:0 16px calc(var(--sb) + 26px);colo
 @media (min-width:1024px){
   body{font-size:17px}
   /* Barre latérale fixe */
-  #sideNav{display:flex;flex-direction:column;gap:22px;position:fixed;top:0;left:0;bottom:0;width:264px;z-index:60;background:#1B1610;border-right:1px solid var(--ligne);padding:26px 18px;overflow-y:auto}
+  #sideNav{display:flex;flex-direction:column;gap:22px;position:fixed;top:0;left:0;bottom:0;width:264px;z-index:60;background:#FFFDF6;border-right:1px solid var(--ligne);padding:26px 18px;overflow-y:auto}
   .side-brand{display:flex;align-items:center;gap:12px;padding:0 4px}
   .side-brand .brand-logo{width:46px;height:46px}
   .side-brand .ttl{font-family:'Playfair Display',serif;font-size:19px;font-weight:900;line-height:1.15}
@@ -203,6 +205,7 @@ footer{max-width:1180px;margin:0 auto;padding:0 16px calc(var(--sb) + 26px);colo
   .side-tabs .tab{text-align:left;background:transparent;border:1px solid transparent;color:var(--creme2);border-radius:14px;padding:13px 16px;font-weight:600;font-size:16px;transition:.15s}
   .side-tabs .tab.on{background:var(--grad);color:#171106}
   .side-foot{margin-top:auto;display:flex;flex-direction:column;gap:10px;align-items:stretch}
+  .side-foot .demo-tag{text-align:center}
   /* Le contenu se décale à droite de la barre latérale ;
      la barre supérieure mobile (titre + onglets) est remplacée par la latérale */
   .topbar{display:none}
@@ -309,7 +312,7 @@ footer{max-width:1180px;margin:0 auto;padding:0 16px calc(var(--sb) + 26px);colo
 .kpi .kh .ico{font-size:22px;color:var(--or)}
 .kpi .kv{font-family:'Jost',sans-serif;font-size:32px;font-weight:600;margin:8px 0 2px;color:var(--creme);white-space:nowrap}
 .kpi .kv small{font-size:16px;color:var(--muted);font-weight:500}
-.kpi .kd{font-size:13px;color:#8FD3A0}
+.kpi .kd{font-size:13px;color:#1E7A34}
 .kpi .kd.neutral{color:var(--muted)}
 .dash-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px}
 .dash-grid .card{margin:0}
@@ -399,70 +402,36 @@ footer{max-width:1180px;margin:0 auto;padding:0 16px calc(var(--sb) + 26px);colo
   .kpi.mhide{display:none}
   .fgrid{grid-template-columns:1fr}
   .model-pick{grid-template-columns:1fr}
-  .bnav-g{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:70;background:#17130F;border-top:1px solid rgba(201,162,75,.45);padding:6px 2px calc(6px + var(--sb))}
+  .bnav-g{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:70;background:#FFFDF6;border-top:1px solid rgba(201,162,75,.45);padding:6px 2px calc(6px + var(--sb))}
   .bnav-g button{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--muted);font-size:11px;font-weight:600;padding:4px 0}
   .bnav-g button .ico{font-size:22px}
   .bnav-g button.on{color:var(--orclair)}
 }
 @media (min-width:1024px){ .kpi .kl{display:none} }
-
-  /* ===== Enrichissement : jeu d'icônes unifié + responsive complété ===== */
-  .ico.fill{fill:currentColor}
-  .card h3 .ico{color:var(--or);vertical-align:-.12em}
-  @media (max-width:1023px){
-    .timeline-wrap{overflow-x:auto;box-shadow:inset -24px 0 24px -24px rgba(0,0,0,.65)}
-  }
-  @media (max-width:720px){
-    .card:has(#week){overflow-x:auto}
-    #week{min-width:620px}
-  }
-
-  /* ===== Charte claire harmonisée : même palette que le site clientes ===== */
-  :root{
-    --noir:#FAF5EA; --noir2:#FFFFFF; --noir3:#F7EFDD;
-    --or:#96702A; --or2:#86631F; --orclair:#B8893A;
-    --creme:#1A1710; --creme2:#4A4234; --muted:#8A7D63;
-    --ligne:rgba(163,124,38,.22);
-    --ok:#1E7A34; --err:#B3261E; --warn:#8A6414;
-  }
-  #login{background:radial-gradient(110% 80% at 50% 0%,#FFF6DE,var(--noir) 65%)}
-  .login-box{background:#FFFFFF;box-shadow:0 18px 44px rgba(96,74,28,.16)}
-  #sideNav{background:#FFFDF6}
-  .tl-head{background:#F7EFDD}
-  .card{box-shadow:0 10px 26px rgba(96,74,28,.09)}
-  .msg.err{background:#FDECEC;border-color:#EFC5C5;color:#8A2323}
-  .msg.ok{background:#EAF6EC;border-color:#BFE0C6;color:#1E5A2A}
-  .badge{background:#F3E9CF;color:#8A6414}
-  .badge.confirmed{background:#E2F2E6}
-  .badge.arrived{background:#DFF0F8;color:#155E75}
-  .badge.inprogress{background:#FBF0D2}
-  .badge.done{background:#EFEAE0;color:#5E5546}
-  .badge.cancelled{background:#FBE3E3}
-  .badge.noshow{background:#F7E3F1;color:#8A2A6B}
-  .gauge,.bar-row .bt{background:#EFE7D2}
-  .blk{border-color:rgba(96,74,28,.25)}
-  .blk.done{background:#E9E4D8;color:#5E5546}
-  .blk.cancelled{background:#F6DEDE;color:#8A2A2A}
-  .blk.noshow{background:#F6DEF0;color:#7E2A63}
-  .tl-line,.wk-line{border-top-color:rgba(163,124,38,.25)}
-  .tl-pause,.tl-closed,.wk-off{background-color:rgba(96,74,28,.05)}
-
-  /* ===== Agenda plein écran (vue du jour) ===== */
-  body.fs-lock{overflow:hidden}
-  #view-today.fs-on{position:fixed;inset:0;z-index:300;background:var(--noir);display:flex;flex-direction:column;padding:14px 18px calc(14px + var(--sb));overflow:hidden}
-  #view-today:fullscreen{background:var(--noir);display:flex;flex-direction:column;padding:14px 18px;overflow:hidden}
-  #view-today.fs-on .timeline-wrap,#view-today:fullscreen .timeline-wrap{flex:1;min-height:0;overflow:auto}
-  #view-today.fs-on .timeline,#view-today:fullscreen .timeline{min-height:100%}
-  #view-today.fs-on h2{font-size:26px}
-  #view-today.fs-on .blk,#view-today:fullscreen .blk{font-size:13.5px}
-  #view-today.fs-on .blk b,#view-today:fullscreen .blk b{font-size:14.5px}
-  #view-today.fs-on .tl-head,#view-today:fullscreen .tl-head{font-size:19px}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/></symbol><symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M5 20v-6M10 20V9M15 20v-8M20 20V5"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol><symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol><symbol id="i-child" viewBox="0 0 24 24"><circle cx="12" cy="12.5" r="7.5"/><path d="M9.5 11h.01M14.5 11h.01M9.5 15a3.5 3.5 0 0 0 5 0"/><path d="M12 5c0-1.5 1-2 2-2"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol><symbol id="i-color" viewBox="0 0 24 24"><path d="M14 3.5 20.5 10 11 19.5a3 3 0 0 1-4.2 0l-2.3-2.3a3 3 0 0 1 0-4.2z"/><path d="m8 15 2-2M4 21h4"/></symbol><symbol id="i-dots" viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01"/></symbol><symbol id="i-edit" viewBox="0 0 24 24"><path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></symbol><symbol id="i-euro" viewBox="0 0 24 24"><path d="M17.5 6.5a7 7 0 1 0 0 11M4 10.5h9M4 13.5h9"/></symbol><symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></symbol><symbol id="i-gift" viewBox="0 0 24 24"><path d="M20 12v10H4V12"/><rect x="2" y="7" width="20" height="5"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v8.5a1 1 0 0 1-1 1h-4.5V15h-5v5.5H5a1 1 0 0 1-1-1z"/></symbol><symbol id="i-insta" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol><symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 15-14-1 10-6 15-14 15"/><path d="M5 19 13 11"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol><symbol id="i-man" viewBox="0 0 24 24"><path d="M3.5 13.5c2.2 1.6 4.8 1.6 6.6 0 .8-.7 1.2-.7 1.9-.7s1.1 0 1.9.7c1.8 1.6 4.4 1.6 6.6 0-1.4 3.6-5 4-7.2 2.4-.6-.4-.9-.4-1.3-.4s-.7 0-1.3.4c-2.2 1.6-5.8 1.2-7.2-2.4z"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol><symbol id="i-out" viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l4-4-4-4M14 12H4"/></symbol><symbol id="i-photo" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6.2-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.4"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-rings" viewBox="0 0 24 24"><circle cx="9" cy="14.5" r="5"/><circle cx="15" cy="14.5" r="5"/><path d="m10.5 4.5 1.5-1.5 1.5 1.5L12 6z"/></symbol><symbol id="i-sc" viewBox="0 0 24 24"><circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.2 15.8 19 3M15.8 15.8 5 3"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol><symbol id="i-site" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="14" rx="2"/><path d="M3 9h18"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"/></symbol><symbol id="i-team" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="3"/><circle cx="5.5" cy="10" r="2.3"/><circle cx="18.5" cy="10" r="2.3"/><path d="M7 19.5a5 5 0 0 1 10 0M1.8 18.5a3.8 3.8 0 0 1 5.4-3.4M22.2 18.5a3.8 3.8 0 0 0-5.4-3.4"/></symbol><symbol id="i-tel" viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4.5-2 1.5a12 12 0 0 0 5.5 5.5l1.5-2 4.5 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5.5a2 2 0 0 1 2-2z"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6M14 11v6"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></symbol><symbol id="i-userplus" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M19 8v6M16 11h6"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="9" r="3.3"/><path d="M3 19.5a6 6 0 0 1 12 0"/><circle cx="16.5" cy="8" r="2.6"/><path d="M15.5 13.2a5 5 0 0 1 6 5"/></symbol><symbol id="i-woman" viewBox="0 0 24 24"><path d="M7 17.5c-1.2-1.6-1.6-3.6-1.6-6.2A6.6 6.6 0 0 1 12 4.5a6.6 6.6 0 0 1 6.6 6.8c0 2.6-.4 4.6-1.6 6.2"/><ellipse cx="12" cy="11.8" rx="3.4" ry="4"/><path d="M8.6 10.2c1.6 0 3.2-.9 4.2-2.4.6 1.2 1.5 2 2.6 2.3"/><path d="M5.5 21c1-2.3 3.6-3.4 6.5-3.4s5.5 1.1 6.5 3.4"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol><symbol id="i-expand" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v8.5a1 1 0 0 1-1 1h-4.5V15h-5v5.5H5a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="9" r="3.3"/><path d="M3 19.5a6 6 0 0 1 12 0"/><circle cx="16.5" cy="8" r="2.6"/><path d="M15.5 13.2a5 5 0 0 1 6 5"/></symbol>
+  <symbol id="i-team" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="3"/><circle cx="5.5" cy="10" r="2.3"/><circle cx="18.5" cy="10" r="2.3"/><path d="M7 19.5a5 5 0 0 1 10 0M1.8 18.5a3.8 3.8 0 0 1 5.4-3.4M22.2 18.5a3.8 3.8 0 0 0-5.4-3.4"/></symbol>
+  <symbol id="i-sc" viewBox="0 0 24 24"><circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.2 15.8 19 3M15.8 15.8 5 3"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M5 20v-6M10 20V9M15 20v-8M20 20V5"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-euro" viewBox="0 0 24 24"><path d="M17.5 6.5a7 7 0 1 0 0 11M4 10.5h9M4 13.5h9"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="i-dots" viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-userplus" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M19 8v6M16 11h6"/></symbol>
+  <symbol id="i-site" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="14" rx="2"/><path d="M3 9h18"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l4-4-4-4M14 12H4"/></symbol>
+</svg>
 
-<!-- ======== Connexion ======== -->
+<!-- ======== Connexion (code de démonstration) ======== -->
 <div id="login">
   <div class="login-box">
     <img class="login-logo" src="../assets/logo-maeva-officiel.jpg" alt="Les ciseaux de Maëva — enseigne du salon" width="1179" height="1179" loading="eager" decoding="async">
@@ -472,10 +441,11 @@ footer{max-width:1180px;margin:0 auto;padding:0 16px calc(var(--sb) + 26px);colo
          champ vidé par le script à chaque affichage de l'écran de connexion —
          le navigateur ne peut plus y réinjecter une ancienne valeur fausse. -->
     <form id="loginForm" autocomplete="off" onsubmit="return false">
-    <input id="accesCodeSalon" name="acces-salon-7f3" type="password" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore placeholder="••••••" maxlength="12" aria-label="Code d’accès">
+    <input id="accesCodeSalon" name="acces-salon-7f3" type="password" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore placeholder="••••" maxlength="12" aria-label="Code d’accès">
     <button class="btn gold" id="loginBtn" type="button" style="width:100%">Entrer</button>
     </form>
     <div class="msg" id="loginMsg"></div>
+    <div class="demo-note">Démonstration : code par défaut <b>1111</b> (modifiable dans Réglages).</div>
   </div>
 </div>
 
@@ -501,6 +471,7 @@ footer{max-width:1180px;margin:0 auto;padding:0 16px calc(var(--sb) + 26px);colo
       <div class="side-status only-m1"><i></i><span>Salon en ligne<small>Réservations actives</small></span></div>
       <a class="btn small" href="../index.html">Voir le site clientes</a>
       <button class="btn small" id="logoutBtnSide" type="button">Se déconnecter</button>
+      <span class="demo-tag">Démonstration</span>
     </div>
   </aside>
   <div class="topbar">
@@ -529,7 +500,7 @@ footer{max-width:1180px;margin:0 auto;padding:0 16px calc(var(--sb) + 26px);colo
     <!-- Aujourd'hui -->
     <section class="view on" id="view-dash">
       <div class="dash-head">
-        <div><h2 id="dashHello">Bonjour Maëva</h2><p>Voici la synthèse de votre salon.</p></div>
+        <div><h2 id="dashHello">Bonjour Maëva 👋</h2><p>Voici la synthèse de votre salon.</p></div>
         <span class="sp"></span>
         <div class="datenav"><button type="button" id="dashPrev" aria-label="Jour précédent">‹</button><span id="dashDate"></span><button type="button" id="dashNext" aria-label="Jour suivant">›</button></div>
         <button class="bell d-dash" type="button" aria-label="Rendez-vous à confirmer"><svg class="ico"><use href="#i-bell"/></svg><b></b></button>
@@ -575,12 +546,10 @@ footer{max-width:1180px;margin:0 auto;padding:0 16px calc(var(--sb) + 26px);colo
 
     <section class="view" id="view-today">
       <h2 id="todayTitle">Aujourd’hui</h2>
-      <p class="sub">Planning du jour par coiffeuse. Touchez un rendez-vous pour changer son statut, ou un créneau libre pour créer un rendez-vous.</p>
+      <p class="sub">Planning du jour par coiffeuse. Touchez un rendez-vous pour changer son statut.</p>
       <div class="toolbar">
         <input type="date" id="todayDate">
         <button class="btn small" id="todayBtn" type="button">Revenir à aujourd’hui</button>
-        <button class="btn gold small" type="button" data-newrdv="rdv"><svg class="ico"><use href="#i-plus"/></svg>Ajouter un rendez-vous</button>
-        <button class="btn small" type="button" id="fsBtn" aria-pressed="false"><svg class="ico"><use href="#i-expand"/></svg><span>Plein écran</span></button>
       </div>
       <div class="day-sum" id="daySum"></div>
       <div class="legend" id="statusLegend"></div>
@@ -618,7 +587,7 @@ footer{max-width:1180px;margin:0 auto;padding:0 16px calc(var(--sb) + 26px);colo
         <h3 style="margin:0 0 12px">Ajouter une coiffeuse</h3>
         <div class="team-add">
           <div class="svc-field"><span>Nom</span><input id="newTeamName" placeholder="Prénom de la coiffeuse"></div>
-          <button class="btn gold small" id="addTeam" type="button"><svg class="ico"><use href="#i-plus"/></svg>Ajouter</button>
+          <button class="btn gold small" id="addTeam" type="button">Ajouter</button>
         </div>
       </div>
       <button class="btn gold" id="saveTeam" type="button">Enregistrer l’équipe</button>
@@ -637,7 +606,7 @@ footer{max-width:1180px;margin:0 auto;padding:0 16px calc(var(--sb) + 26px);colo
           <div class="svc-field"><span>Durée (min)</span><input id="newSvcDur" type="number" min="5" step="5" placeholder="Durée (min)"></div>
           <div class="svc-field"><span>Catégorie</span><input id="newSvcCat" placeholder="Catégorie"></div>
           <div class="svc-field"><span>Tarif — optionnel</span><input id="newSvcPrice" placeholder="Vide = « Tarif au salon »"></div>
-          <button class="btn gold small" id="addSvc" type="button"><svg class="ico"><use href="#i-plus"/></svg>Ajouter</button>
+          <button class="btn gold small" id="addSvc" type="button">Ajouter</button>
         </div>
       </div>
       <button class="btn gold" id="saveSvc" type="button">Enregistrer les prestations</button>
@@ -659,14 +628,14 @@ footer{max-width:1180px;margin:0 auto;padding:0 16px calc(var(--sb) + 26px);colo
         <div class="msg" id="modelMsg"></div>
       </div>
       <div class="card">
-        <h3 style="margin:0 0 6px"><svg class="ico"><use href="#i-tel"/></svg> À rappeler — rendez-vous de demain</h3>
+        <h3 style="margin:0 0 6px">📞 À rappeler — rendez-vous de demain</h3>
         <p style="color:var(--muted);margin:0 0 12px">Les clientes à appeler pour confirmer leur rendez-vous du lendemain.</p>
         <div id="remindList"></div>
       </div>
       <div class="card">
-        <h3 style="margin:0 0 6px"><svg class="ico"><use href="#i-photo"/></svg> Photos de la galerie</h3>
+        <h3 style="margin:0 0 6px">🖼 Photos de la galerie</h3>
         <p style="color:var(--muted);margin:0 0 6px">Ajoutez les photos du salon : elles s’affichent dans la galerie du site clientes, à la place des emplacements d’attente. Chaque photo est réduite (max 1 200 px de large) avant enregistrement.</p>
-        <p style="color:var(--muted);margin:0 0 12px">Photos enregistrées sur cet appareil.</p>
+        <p style="color:var(--muted);margin:0 0 12px">Photos enregistrées sur cet appareil (version de démonstration).</p>
         <label class="btn gold small" for="photoInput" style="cursor:pointer">Ajouter des photos</label>
         <input id="photoInput" type="file" accept="image/*" multiple hidden>
         <div class="photo-grid" id="photoGrid"></div>
@@ -684,7 +653,7 @@ footer{max-width:1180px;margin:0 auto;padding:0 16px calc(var(--sb) + 26px);colo
           <div id="closureList"></div>
           <div style="display:flex;gap:8px;margin-top:8px">
             <input type="date" id="closureDate" style="flex:1;background:var(--noir);border:1.5px solid rgba(201,162,75,.3);border-radius:10px;padding:11px;color:var(--creme)">
-            <button class="btn small" id="addClosure" type="button"><svg class="ico"><use href="#i-plus"/></svg>Ajouter</button>
+            <button class="btn small" id="addClosure" type="button">Ajouter</button>
           </div>
         </div>
         <div class="card">
@@ -695,9 +664,9 @@ footer{max-width:1180px;margin:0 auto;padding:0 16px calc(var(--sb) + 26px);colo
           <div class="msg" id="codeMsg"></div>
         </div>
         <div class="card">
-          <h3 style="margin:0 0 12px">Données du salon</h3>
-          <p style="color:var(--muted);margin:0 0 12px">Réinitialise les prestations, horaires, rendez-vous et clientes enregistrés sur cet appareil, partagés avec le site clientes. Les photos de la galerie sont conservées.</p>
-          <button class="btn danger small" id="resetAll" type="button">Tout réinitialiser</button>
+          <h3 style="margin:0 0 12px">Données de démonstration</h3>
+          <p style="color:var(--muted);margin:0 0 12px">Réinitialise les prestations, horaires et rendez-vous d’exemple partagés avec le site clientes. Les photos de la galerie sont conservées.</p>
+          <button class="btn danger small" id="resetDemo" type="button">Tout réinitialiser (démo)</button>
         </div>
       </div>
     </section>
@@ -713,6 +682,7 @@ footer{max-width:1180px;margin:0 auto;padding:0 16px calc(var(--sb) + 26px);colo
       </div>
     </section>
   </main>
+  <footer><span class="demo-tag">Version de démonstration — données fictives</span></footer>
   <nav class="bnav-g" id="bnavG" aria-label="Navigation"></nav>
 </div>
 
@@ -763,15 +733,15 @@ footer{max-width:1180px;margin:0 auto;padding:0 16px calc(var(--sb) + 26px);colo
    Branchement Supabase ultérieur : remplacer les méthodes de DB.
    ===================================================================== */
 const LS_KEYS = {
-  services: 'maevaWeb.services.v3',
-  appointments: 'maevaWeb.appointments.v3',
-  settings: 'maevaWeb.settings.v3',
-  myPhone: 'maevaWeb.myPhone.v3',
-  photos: 'maevaWeb.photos.v3',
-  team: 'maevaWeb.team.v3'
+  services: 'maevaWeb.services.v2',
+  appointments: 'maevaWeb.appointments.v2',
+  settings: 'maevaWeb.settings.v2',
+  myPhone: 'maevaWeb.myPhone.v2',
+  photos: 'maevaWeb.photos.v1',
+  team: 'maevaWeb.team.v1'
 };
 /* Équipe du salon : STAFF n'est plus une constante codée en dur — c'est la
-   liste des membres ACTIFS du store partagé maevaWeb.team.v3 (onglet
+   liste des membres ACTIFS du store partagé maevaWeb.team.v1 (onglet
    Équipe), recalculée à chaque rendu par refreshStaff(). */
 let STAFF = [];
 const DAY_NAMES = ['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
@@ -791,13 +761,13 @@ function fmtDate(iso){ const d=parseISO(iso); return DAY_NAMES[d.getDay()]+' '+d
 function normPhone(p){ return (p||'').replace(/\D/g,''); }
 function esc(s){ return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
-/* ---------- Équipe du salon (store partagé maevaWeb.team.v3) ----------
+/* ---------- Équipe du salon (store partagé maevaWeb.team.v1) ----------
    Tableau de membres {id, name, active} réglé dans l'onglet Équipe.
    Identifiants stables 'maeva' et 'collegue'. Les rendez-vous portent le
    NOM de la coiffeuse (staff / requestedStaff) : la résolution membre ↔
    rendez-vous se fait par nom, et un renommage enregistré ici migre les
    rendez-vous existants vers le nouveau nom (voir le bouton Enregistrer
-   de l'onglet Équipe) — les rendez-vous existants continuent donc de
+   de l'onglet Équipe) — les données de démonstration continuent donc de
    fonctionner sans conversion. */
 function defaultTeam(){
   return [
@@ -819,7 +789,7 @@ function defaultSettings(){
   return {
     hours: { '0':[], '1':[], '2':[[540,720],[840,1080]], '3':[[540,720],[840,1080]], '4':[[540,720],[840,1080]], '5':[[540,720],[840,1080]], '6':[[540,840]] },
     closures: [],
-    accessCode: '274116'
+    demoCode: '1111'
   };
 }
 function nextOpenISO(fromISO, settings){
@@ -831,6 +801,48 @@ function nextOpenISO(fromISO, settings){
   }
   return iso;
 }
+function demoOpenISO(fromISO, st, dir){
+  // Premier jour OUVERT à partir de fromISO, dans le sens dir (+1 / -1) :
+  // un RDV de démonstration ne tombe donc jamais un dimanche ni un lundi.
+  let iso = fromISO;
+  for(let i=0;i<40;i++){
+    const d = parseISO(iso);
+    if((st.hours[String(d.getDay())]||[]).length && !st.closures.includes(iso)) return iso;
+    iso = addDays(iso, dir);
+  }
+  return iso;
+}
+function demoFitStart(iso, preferred, duration, placed, staff, st){
+  // Garantit que [start, start+duration] tient ENTIÈREMENT dans une seule plage
+  // d'ouverture du jour : jamais pendant la pause 12 h-14 h, jamais après la
+  // fermeture (samedi 14 h inclus), jamais en chevauchement avec un autre RDV
+  // de démonstration de la même coiffeuse le même jour.
+  const ranges = (st.hours[String(parseISO(iso).getDay())]||[]);
+  const candidates = [preferred];
+  ranges.forEach(r=>{ candidates.push(r[0], r[1]-duration); });
+  for(const c of candidates){
+    if(!ranges.some(r=> c>=r[0] && c+duration<=r[1])) continue;
+    const clash = placed.some(p=> p.staff===staff && p.date===iso && c < p.start+p.duration && p.start < c+duration);
+    if(!clash) return c;
+  }
+  return ranges.length ? ranges[0][0] : preferred;
+}
+function seedAppointments(){
+  const t = todayISO();
+  const st = defaultSettings();
+  const d0 = demoOpenISO(t, st, 1);
+  const d1 = demoOpenISO(addDays(d0,1), st, 1);
+  const past = demoOpenISO(addDays(t,-1), st, -1);
+  const placed = [];
+  const mk = o => { o.start = demoFitStart(o.date, o.start, o.duration, placed, o.staff, st); placed.push(o); return o; };
+  return [
+    mk({id:'demo-1', firstName:'Exemple', lastName:'Camille', phone:'0600000001', email:'exemple.camille@exemple.fr', serviceIds:['coupe-femme'], staff:'Maëva', requestedStaff:'Maëva', date:d0, start:600, duration:45, status:'confirmed', reminded:false, createdAt:'demo'}),
+    mk({id:'demo-2', firstName:'Exemple', lastName:'Nora', phone:'0600000002', email:'exemple.nora@exemple.fr', serviceIds:['coloration'], staff:'Collègue', requestedStaff:'Collègue', date:d0, start:870, duration:90, status:'pending', reminded:false, createdAt:'demo'}),
+    mk({id:'demo-3', firstName:'Exemple', lastName:'Léa', phone:'0600000003', email:'exemple.lea@exemple.fr', serviceIds:['balayage'], staff:'Maëva', requestedStaff:'Sans préférence', date:d1, start:570, duration:120, status:'confirmed', reminded:false, createdAt:'demo'}),
+    mk({id:'demo-4', firstName:'Exemple', lastName:'Camille', phone:'0600000001', email:'exemple.camille@exemple.fr', serviceIds:['brushing'], staff:'Maëva', requestedStaff:'Maëva', date:past, start:600, duration:30, status:'done', reminded:true, createdAt:'demo'})
+  ];
+}
+
 const DB = {
   read(key, fallback){ try{ const raw=localStorage.getItem(key); return raw?JSON.parse(raw):fallback(); }catch(e){ return fallback(); } },
   write(key, value){ localStorage.setItem(key, JSON.stringify(value)); },
@@ -847,7 +859,7 @@ const DB = {
   photos(){ const v = DB.read(LS_KEYS.photos, ()=>[]); return Array.isArray(v) ? v : []; },
   // Renvoie false si le stockage est plein : l'appelant garde alors l'existant.
   savePhotos(v){ try{ DB.write(LS_KEYS.photos, v); return true; }catch(e){ return false; } },
-  appointments(){ return DB.read(LS_KEYS.appointments, ()=>[]); },
+  appointments(){ return DB.read(LS_KEYS.appointments, seedAppointments); },
   saveAppointments(v){ DB.write(LS_KEYS.appointments, v); },
   serviceById(id){ return DB.services().find(s=>s.id===id); },
   serviceNames(a){ return a.serviceIds.map(id=>{ const s=DB.serviceById(id); return s?s.name:'Prestation'; }).join(' + '); },
@@ -873,70 +885,26 @@ const $ = sel => document.querySelector(sel);
 const $$ = sel => Array.from(document.querySelectorAll(sel));
 function showMsg(el, txt, ok){ el.textContent=txt; el.className='msg '+(ok?'ok':'err'); }
 
-/* ---------- Connexion (code d'accès) ---------- */
-/* Anti-force brute : compteur d'échecs persisté dans localStorage.
-   Après 5 codes faux consécutifs, la saisie se bloque 5 minutes ;
-   le blocage survit au rechargement. Une connexion réussie remet
-   le compteur à zéro. */
-const LOCK_KEY = 'maevaWeb.gestionLock.v3';
-const LOCK_MAX_FAILS = 5;
-const LOCK_MS = 5*60*1000;
-let lockTimer = null;
-function getLock(){
-  try { const l = JSON.parse(localStorage.getItem(LOCK_KEY)); if(l && typeof l==='object') return { fails: Number(l.fails)||0, until: Number(l.until)||0 }; } catch(e){}
-  return { fails:0, until:0 };
-}
-function setLock(l){ try { localStorage.setItem(LOCK_KEY, JSON.stringify(l)); } catch(e){} }
-function lockRemainingMs(){ return Math.max(0, getLock().until - Date.now()); }
-function refreshLockUI(){
-  const inp = $('#accesCodeSalon'), btn = $('#loginBtn'), msg = $('#loginMsg');
-  if(!inp || !btn || !msg) return false;
-  const rem = lockRemainingMs();
-  if(rem > 0){
-    inp.disabled = true; btn.disabled = true;
-    showMsg(msg, 'Trop d\u2019essais. Réessayez dans ' + Math.ceil(rem/60000) + ' min.');
-    if(!lockTimer){
-      lockTimer = setInterval(()=>{
-        if(lockRemainingMs() <= 0){
-          clearInterval(lockTimer); lockTimer = null;
-          inp.disabled = false; btn.disabled = false;
-          msg.textContent = ''; msg.className = 'msg';
-        } else {
-          refreshLockUI();
-        }
-      }, 15000);
-    }
-    return true;
-  }
-  inp.disabled = false; btn.disabled = false;
-  return false;
-}
+/* ---------- Connexion (code simple de démonstration) ---------- */
 function tryLogin(){
-  if(refreshLockUI()) return;
   const code = $('#accesCodeSalon').value.trim();
-  if(code === (DB.settings().accessCode || '274116')){
-    setLock({ fails:0, until:0 });
-    sessionStorage.setItem('maevaWeb.gestionAuth.v3','1');
+  if(code === (DB.settings().demoCode || '1111')){
+    sessionStorage.setItem('maevaWeb.gestionAuth','1');
     showApp();
   } else {
-    const l = getLock();
-    l.fails += 1;
-    if(l.fails >= LOCK_MAX_FAILS){ l.until = Date.now() + LOCK_MS; l.fails = 0; }
-    setLock(l);
-    if(!refreshLockUI()) showMsg($('#loginMsg'),'Code incorrect, réessayez.');
+    showMsg($('#loginMsg'),'Code incorrect. Pour la démonstration, le code est indiqué sous le bouton.');
   }
 }
 $('#loginBtn').addEventListener('click', tryLogin);
 $('#accesCodeSalon').addEventListener('keydown', e=>{ if(e.key==='Enter') tryLogin(); });
 function doLogout(){
-  sessionStorage.removeItem('maevaWeb.gestionAuth.v3');
+  sessionStorage.removeItem('maevaWeb.gestionAuth');
   openDetailId = null;
   $('#app').style.display='none'; $('#login').style.display='flex';
   // Champ code toujours vide au retour sur l'écran de connexion
   // (voir aussi le correctif anti-autofill sur #accesCodeSalon).
   const ci = $('#accesCodeSalon'); if(ci) ci.value = '';
   const lm = $('#loginMsg'); if(lm){ lm.textContent=''; lm.className='msg'; }
-  refreshLockUI();
 }
 $('#logoutBtn').addEventListener('click', doLogout);
 $('#logoutBtnSide').addEventListener('click', doLogout);
@@ -955,13 +923,11 @@ function showApp(){
 // reproduisait à chaque chargement avec session. Le démarrage est donc
 // repoussé TOUT À LA FIN du script (voir « Démarrage » en bas de fichier),
 // quand toutes les constantes, fonctions et écouteurs existent.
-// Robustesse données : si des données sont absentes ou illisibles au
-// démarrage, on réinstalle les valeurs par défaut légitimes (prestations,
-// équipe, horaires). Les rendez-vous et les clientes, eux, repartent
-// d'une liste VIDE : aucun exemple ne revient jamais.
-function ensureData(){
+// Robustesse données : si les données de démonstration sont absentes ou
+// illisibles au démarrage, on régénère le jeu d'exemple propre.
+function ensureDemoData(){
   const checks = [
-    [LS_KEYS.appointments, ()=>[], v=>Array.isArray(v)],
+    [LS_KEYS.appointments, seedAppointments, v=>Array.isArray(v)],
     [LS_KEYS.services, defaultServices, v=>Array.isArray(v) && v.length>0],
     [LS_KEYS.team, defaultTeam, v=>Array.isArray(v) && v.length>0 && v.every(m=>m && m.id && m.name)],
     [LS_KEYS.settings, defaultSettings, v=>!!(v && v.hours && typeof v.hours==='object')]
@@ -971,12 +937,6 @@ function ensureData(){
     try{ const raw = localStorage.getItem(key); ok = !!raw && isValid(JSON.parse(raw)); }catch(e){ ok = false; }
     if(!ok){ try{ localStorage.setItem(key, JSON.stringify(gen())); }catch(e){ /* stockage indisponible : DB.read régénérera en mémoire */ } }
   });
-  // Migration du code d'accès : l'ancien code par défaut n'est plus accepté,
-  // y compris sur les appareils où les réglages étaient déjà enregistrés.
-  try{
-    const st = DB.settings();
-    if(!st.accessCode || st.accessCode === '1111'){ st.accessCode = '274116'; DB.saveSettings(st); }
-  }catch(e){}
 }
 
 /* ---------- Navigation ---------- */
@@ -1043,7 +1003,7 @@ function renderToday(){
       const short = h < 44;
       col += '<div class="blk '+a.status+'" data-blk="'+a.id+'" role="button" tabindex="0" style="top:'+(Y(a.start)+1)+'px;height:'+h+'px;z-index:2" title="'+esc(a.firstName+' '+a.lastName+' — '+DB.serviceNames(a))+'"><b>'+minToStr(a.start)+' · '+esc(a.firstName)+' '+esc(a.lastName)+'</b>'+(short?'':'<span class="bsub">'+esc(DB.serviceNames(a))+' · '+a.duration+' min</span>')+'</div>';
     });
-    html += '<div class="tl-body" data-staff="'+esc(staff)+'" style="height:'+height+'px;grid-row:2">'+col+'</div>';
+    html += '<div class="tl-body" style="height:'+height+'px;grid-row:2">'+col+'</div>';
   });
   $('#timeline').innerHTML = html;
   // Nombre de colonnes variable selon l'équipe : la grille CSS prévoit 2
@@ -1063,21 +1023,6 @@ function renderToday(){
     const open = ()=>{ const a = DB.appointments().find(x=>x.id===b.dataset.blk); if(a){ renderDayDetail(a); $('#dayDetail').scrollIntoView({behavior:'smooth', block:'nearest'}); } };
     b.addEventListener('click', open);
     b.addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); open(); } });
-  });
-  // Clic sur un créneau LIBRE d'une colonne : ouvre « Nouveau rendez-vous »
-  // pré-rempli (coiffeuse de la colonne, jour affiché, heure visée arrondie
-  // au quart d'heure — présélectionnée dans le formulaire si elle est libre
-  // pour les prestations choisies). Un clic sur un rendez-vous ouvre son
-  // détail (ci-dessus) ; un clic sur une zone fermée (pause, fermeture)
-  // n'ouvre rien.
-  $$('#timeline .tl-body').forEach(colEl=>{
-    colEl.addEventListener('click', e=>{
-      if(e.target.closest('[data-blk]') || e.target.closest('.tl-closed')) return;
-      const rect = colEl.getBoundingClientRect();
-      const minute = Math.round((T0 + (e.clientY - rect.top - TL_PAD)/PX)/15)*15;
-      if(minute<T0 || minute>=T1) return;
-      openNewRdv('rdv', {staff: colEl.dataset.staff, date: iso, time: minute});
-    });
   });
   // Détail ouvert sur un RDV d'un AUTRE jour : on le referme proprement.
   if(openDetailId && !dayAppts.some(x=>x.id===openDetailId)){
@@ -1183,7 +1128,7 @@ function renderClients(){
     '<div><b style="font-family:\'Playfair Display\',serif;font-size:20px">'+esc(c.firstName)+' '+esc(c.lastName)+'</b><br>'+
     '<a href="tel:'+normPhone(c.phone)+'">'+esc(c.phone)+'</a> · '+esc(c.email)+'</div>'+
     '<span style="flex:1"></span><span class="badge">'+c.total+' rendez-vous</span></div>'+
-    '<p style="color:var(--muted);margin-top:10px">Carte fidélité — '+loyalty+' / 10 prestations terminées'+(loyalty===0 && c.done>0 ? ' · <svg class="ico"><use href="#i-gift"/></svg> une prestation offerte gagnée !' : '')+'</p>'+
+    '<p style="color:var(--muted);margin-top:10px">Carte fidélité — '+loyalty+' / 10 prestations terminées'+(loyalty===0 && c.done>0 ? ' · 🎉 une prestation offerte gagnée !' : '')+'</p>'+
     '<div class="gauge"><i style="width:'+pct+'%"></i></div>'+
     '<button class="btn small" data-hist="'+i+'" type="button" style="margin-top:12px">Voir l’historique</button>'+
     '<div class="hist" id="hist-'+i+'">'+c.appts.map(a=>'<p>'+fmtDate(a.date)+' · '+minToStr(a.start)+' — '+esc(DB.serviceNames(a))+' ('+esc(a.staff)+') · '+STATUS_LABEL[a.status]+'</p>').join('')+'</div></div>';
@@ -1194,14 +1139,14 @@ function renderClients(){
 }
 $('#clientSearch').addEventListener('input', renderClients);
 
-/* ---------- Équipe : édition (store partagé maevaWeb.team.v3) ---------- */
+/* ---------- Équipe : édition (store partagé maevaWeb.team.v1) ---------- */
 function renderTeamForm(){
   const list = DB.team();
   $('#teamList').innerHTML = list.length ? list.map((m,i)=>
     '<div class="team-row" data-i="'+i+'">'+
     '<div class="svc-field"><span>Nom</span><input data-tf="name" value="'+esc(m.name)+'" aria-label="Nom de la coiffeuse"></div>'+
     '<label class="sw"><input data-tf="active" type="checkbox" '+(m.active?'checked':'')+'> Active</label>'+
-    '<button class="btn danger small" data-team-del="'+i+'" type="button" title="Supprimer ce membre de l’équipe"><svg class="ico"><use href="#i-trash"/></svg>Supprimer</button>'+
+    '<button class="btn danger small" data-team-del="'+i+'" type="button" title="Supprimer ce membre de l’équipe">Supprimer</button>'+
     '</div>'
   ).join('') : '<div class="empty">Aucun membre dans l’équipe.</div>';
   // Suppression : on part des valeurs affichées (collectTeam) pour ne pas
@@ -1286,7 +1231,7 @@ function renderServicesForm(){
     '<div class="svc-field"><span>Catégorie</span><input data-f="category" value="'+esc(s.category)+'" aria-label="Catégorie"></div>'+
     '<div class="svc-field"><span>Tarif — vide = « au salon »</span><input data-f="price" value="'+esc(s.price||'')+'" placeholder="Tarif libre" aria-label="Tarif"></div>'+
     '<label class="sw"><input data-f="active" type="checkbox" '+(s.active?'checked':'')+'> Active</label>'+
-    '<button class="btn danger small" data-del="'+i+'" type="button" title="Supprimer cette prestation"><svg class="ico"><use href="#i-trash"/></svg>Supprimer</button>'+
+    '<button class="btn danger small" data-del="'+i+'" type="button" title="Supprimer cette prestation">Supprimer</button>'+
     '</div>'
   ).join('');
   // Suppression d'une prestation : on part des valeurs actuellement affichées
@@ -1353,13 +1298,12 @@ function renderSettings(){
   $$('#closureList [data-closure]').forEach(b=>b.addEventListener('click',()=>{
     const s2 = DB.settings(); s2.closures = s2.closures.filter(x=>x!==b.dataset.closure); DB.saveSettings(s2); renderSettings();
   }));
-  // Le code actuel n'est jamais affiché : le champ sert uniquement à en définir un nouveau.
-  $('#codeSetting').value = '';
+  $('#codeSetting').value = st.demoCode || '1111';
   renderReminders();
   renderPhotos();
 }
 
-/* ---------- Réglages : photos de la galerie (store partagé maevaWeb.photos.v3) ---------- */
+/* ---------- Réglages : photos de la galerie (store partagé maevaWeb.photos.v1) ---------- */
 function renderPhotos(){
   const photos = DB.photos();
   $('#photoGrid').innerHTML = photos.length ? photos.map((src,i)=>
@@ -1377,7 +1321,7 @@ function renderPhotos(){
   }));
 }
 // Réduit une image à 1 200 px de large max, ré-encodée en JPEG qualité 0,82 :
-// indispensable pour tenir dans le quota du localStorage (données locales).
+// indispensable pour tenir dans le quota du localStorage (données locales, démo).
 function resizePhoto(file){
   return new Promise((resolve,reject)=>{
     const url = URL.createObjectURL(file);
@@ -1454,15 +1398,14 @@ $('#addClosure').addEventListener('click',()=>{
 });
 $('#saveCode').addEventListener('click',()=>{
   const v = $('#codeSetting').value.trim();
-  if(!v){ showMsg($('#codeMsg'),'Saisissez un nouveau code pour le changer.'); return; }
   if(v.length<4){ showMsg($('#codeMsg'),'Le code doit contenir au moins 4 caractères.'); return; }
-  const st = DB.settings(); st.accessCode = v; DB.saveSettings(st);
+  const st = DB.settings(); st.demoCode = v; DB.saveSettings(st);
   showMsg($('#codeMsg'),'Nouveau code enregistré.', true);
 });
-$('#resetAll').addEventListener('click',()=>{
-  if(!confirm('Réinitialiser toutes les données (prestations, horaires, rendez-vous, clientes) ?')) return;
+$('#resetDemo').addEventListener('click',()=>{
+  if(!confirm('Réinitialiser toutes les données de démonstration (prestations, horaires, rendez-vous) ?')) return;
   Object.entries(LS_KEYS).forEach(([name,k])=>{ if(name!=='photos') localStorage.removeItem(k); }); // les photos de la galerie sont conservées
-  ensureData(); openDetailId = null;
+  ensureDemoData(); openDetailId = null;
   renderAll();
 });
 
@@ -1562,7 +1505,7 @@ function renderDash(){
   const prev = appts.filter(a=>a.date===addDays(iso,-1) && live(a));
   const ws = weekStart(iso), we = addDays(ws,6);
   const week = appts.filter(a=>a.date>=ws && a.date<=we && live(a));
-  $('#dashHello').textContent = 'Bonjour '+ownerName();
+  $('#dashHello').textContent = 'Bonjour '+ownerName()+' 👋';
   $('#dashDate').textContent = fmtDate(iso);
   $('#dashAvatar').textContent = ownerName().charAt(0).toUpperCase();
   $('#mAvatar').textContent = ownerName().charAt(0).toUpperCase();
@@ -1667,7 +1610,7 @@ $$('.bell').forEach(b=>b.addEventListener('click',()=>{ showView('rdv'); scrollT
 $$('[data-newrdv]').forEach(b=>b.addEventListener('click',()=>openNewRdv(b.dataset.newrdv)));
 
 /* ---------- Nouveau rendez-vous (pris par le salon) ---------- */
-const NR = { svcs:new Set(), preferTime:null };
+const NR = { svcs:new Set() };
 function svcDur(ids){ return ids.reduce((t,id)=>{ const x=DB.serviceById(id); return t+(x?x.duration:0); },0); }
 function nrSlots(){
   const iso=$('#nrDate').value, staff=$('#nrStaff').value, dur=svcDur(Array.from(NR.svcs));
@@ -1677,13 +1620,9 @@ function nrSlots(){
   const busy = DB.appointments().filter(a=>a.date===iso && a.staff===staff && a.status!=='cancelled');
   const opts=[]; ranges.forEach(([rs,re])=>{ for(let s=rs;s+dur<=re;s+=15){ if(!busy.some(a=>s<a.start+a.duration && a.start<s+dur)) opts.push(s); } });
   sel.innerHTML = opts.length ? opts.map(s=>'<option value="'+s+'">'+minToStr(s)+'</option>').join('') : '<option value="">'+(ranges.length?'Aucun horaire libre':'Salon fermé ce jour-là')+'</option>';
-  // Heure visée par un clic sur un créneau libre de l'agenda : présélectionnée
-  // si elle fait partie des horaires libres pour les prestations choisies.
-  if(NR.preferTime!=null && opts.indexOf(NR.preferTime)!==-1) sel.value = String(NR.preferTime);
 }
-function openNewRdv(kind, preset){
+function openNewRdv(kind){
   NR.svcs.clear();
-  NR.preferTime = preset && preset.time!=null ? preset.time : null;
   $('#nrTitle').textContent = kind==='client' ? 'Nouvelle cliente' : 'Nouveau rendez-vous';
   $('#nrNote').style.display = kind==='client' ? 'block' : 'none';
   ['#nrFirst','#nrLast','#nrPhone','#nrEmail'].forEach(s=>$(s).value='');
@@ -1691,8 +1630,7 @@ function openNewRdv(kind, preset){
   $('#nrSvcs').innerHTML = DB.services().filter(s=>s.active).map(s=>'<button type="button" data-id="'+esc(s.id)+'">'+esc(s.name)+' · '+s.duration+' min</button>').join('');
   $$('#nrSvcs button').forEach(b=>b.addEventListener('click',()=>{ const id=b.dataset.id; NR.svcs.has(id)?NR.svcs.delete(id):NR.svcs.add(id); b.classList.toggle('on'); nrSlots(); }));
   $('#nrStaff').innerHTML = TEAM.actives().map(m=>'<option>'+esc(m.name)+'</option>').join('');
-  if(preset && preset.staff) $('#nrStaff').value = preset.staff;
-  $('#nrDate').value = preset && preset.date ? preset.date : (DASH_DATE && DASH_DATE>=todayISO() ? DASH_DATE : todayISO());
+  $('#nrDate').value = DASH_DATE && DASH_DATE>=todayISO() ? DASH_DATE : todayISO();
   nrSlots(); openOv('#newRdvOv');
 }
 ['#nrDate','#nrStaff'].forEach(s=>$(s).addEventListener('change',nrSlots));
@@ -1731,59 +1669,12 @@ $$('#modelPick button').forEach(b=>b.addEventListener('click',()=>{
 let rsT; addEventListener('resize',()=>{ clearTimeout(rsT); rsT=setTimeout(()=>{ if($('#app').style.display==='block') renderToday(); },200); });
 // Ligne « maintenant » du planning mise à jour chaque minute.
 setInterval(()=>{ if($('#app').style.display==='block' && $('#view-today').classList.contains('on')) renderToday(); },60000);
-ensureData();
-if(sessionStorage.getItem('maevaWeb.gestionAuth.v3')==='1'){
+ensureDemoData();
+if(sessionStorage.getItem('maevaWeb.gestionAuth')==='1'){
   showApp();
 } else {
   const ci = $('#accesCodeSalon'); if(ci) ci.value = '';
-  refreshLockUI();
 }
-</script>
-
-<script>
-/* Agenda plein écran : API Fullscreen si disponible, sinon mode fixe plein cadre.
-   La classe .fs-on porte la mise en page dans les deux cas. */
-(function(){
-  var sec = document.getElementById('view-today');
-  var btn = document.getElementById('fsBtn');
-  if(!sec || !btn) return;
-  var label = btn.querySelector('span');
-  var use = btn.querySelector('use');
-  var realFs = false;
-  function setUi(on){
-    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-    if(label) label.textContent = on ? 'Quitter le plein écran' : 'Plein écran';
-    if(use) use.setAttribute('href', on ? '#i-x' : '#i-expand');
-  }
-  function enter(){
-    sec.classList.add('fs-on');
-    document.body.classList.add('fs-lock');
-    setUi(true);
-    var req = sec.requestFullscreen || sec.webkitRequestFullscreen;
-    if(req){ try { var p = req.call(sec); if(p && p.catch) p.catch(function(){}); } catch(e){} }
-  }
-  function exit(){
-    sec.classList.remove('fs-on');
-    document.body.classList.remove('fs-lock');
-    setUi(false);
-    var el = document.fullscreenElement || document.webkitFullscreenElement;
-    if(el && document.exitFullscreen){ document.exitFullscreen(); }
-    realFs = false;
-  }
-  btn.addEventListener('click', function(){
-    if(sec.classList.contains('fs-on')) exit(); else enter();
-  });
-  function onFsChange(){
-    var el = document.fullscreenElement || document.webkitFullscreenElement;
-    if(el === sec){ realFs = true; return; }
-    if(!el && realFs){ realFs = false; sec.classList.remove('fs-on'); document.body.classList.remove('fs-lock'); setUi(false); }
-  }
-  document.addEventListener('fullscreenchange', onFsChange);
-  document.addEventListener('webkitfullscreenchange', onFsChange);
-  document.addEventListener('keydown', function(e){
-    if(e.key === 'Escape' && sec.classList.contains('fs-on') && !(document.fullscreenElement || document.webkitFullscreenElement)) exit();
-  });
-})();
 </script>
 </body>
 </html>
