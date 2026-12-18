@@ -627,9 +627,9 @@ const LS_KEYS = {
   appointments: 'maevaWeb.appointments.v2',
   settings: 'maevaWeb.settings.v2',
   myPhone: 'maevaWeb.myPhone.v2',
-  photos: 'maevaWeb.photos.v1'
+  photos: 'maevaWeb.photos.v1',
+  team: 'maevaWeb.team.v1'
 };
-const STAFF = ['Maëva', 'Collègue'];
 const DAY_NAMES = ['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
 const DAY_SHORT = ['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'];
 
@@ -643,6 +643,20 @@ function fmtDate(iso){ const d=parseISO(iso); return DAY_NAMES[d.getDay()]+' '+d
 function fmtDateShort(iso){ const d=parseISO(iso); return DAY_SHORT[d.getDay()]+' '+d.getDate()+' '+d.toLocaleDateString('fr-FR',{month:'short'}); }
 function normPhone(p){ return (p||'').replace(/\D/g,''); }
 
+/* ---------- Équipe du salon (store partagé maevaWeb.team.v1) ----------
+   Tableau de membres {id, name, active} réglé depuis l'espace gestion
+   (onglet Équipe). Identifiants stables 'maeva' et 'collegue'. Les
+   rendez-vous portent le NOM de la coiffeuse (staff / requestedStaff) :
+   la résolution membre ↔ rendez-vous se fait donc par nom, et un membre
+   renommé côté gestion voit ses rendez-vous migrés vers le nouveau nom
+   au moment de l'enregistrement — les données existantes continuent de
+   fonctionner sans conversion. */
+function defaultTeam(){
+  return [
+    {id:'maeva', name:'Maëva', active:true},
+    {id:'collegue', name:'Collègue', active:true}
+  ];
+}
 function defaultServices(){
   return [
     {id:'coupe-femme', name:'Coupe femme', category:'Coupe', duration:45, price:'', active:true},
@@ -722,6 +736,11 @@ const DB = {
   services(){ return DB.read(LS_KEYS.services, defaultServices); },
   saveServices(v){ DB.write(LS_KEYS.services, v); },
   photos(){ const v = DB.read(LS_KEYS.photos, ()=>[]); return Array.isArray(v) ? v : []; },
+  team(){
+    const v = DB.read(LS_KEYS.team, defaultTeam);
+    if(!Array.isArray(v)) return defaultTeam();
+    return v.filter(m=>m && m.id && m.name).map(m=>({id:String(m.id), name:String(m.name), active:m.active!==false}));
+  },
   settings(){ return DB.read(LS_KEYS.settings, defaultSettings); },
   saveSettings(v){ DB.write(LS_KEYS.settings, v); },
   appointments(){ return DB.read(LS_KEYS.appointments, seedAppointments); },
@@ -730,6 +749,28 @@ const DB = {
   serviceNames(a){ return a.serviceIds.map(id=>{ const s=DB.serviceById(id); return s?s.name:'Prestation'; }).join(' + '); },
   totalDuration(ids){ return ids.reduce((t,id)=>{ const s=DB.serviceById(id); return t+(s?s.duration:0); },0); }
 };
+
+/* Accès unique à l'équipe : membres, membres actifs, nom par id.
+   Le planning et la réservation n'utilisent QUE les membres actifs. */
+const TEAM = {
+  all(){ return DB.team(); },
+  actives(){ return DB.team().filter(m=>m.active); },
+  activeNames(){ return TEAM.actives().map(m=>m.name); },
+  nameById(id){ const m = DB.team().find(m=>m.id===id); return m ? m.name : null; },
+  memberForName(name){ return DB.team().find(m=>m.name===name) || null; }
+};
+
+/* Formateur de prix partagé : un nombre simple saisi côté gestion
+   (« 30 », « 30.5 », « 30,50 ») s'affiche avec le symbole € ; un prix
+   contenant déjà « € » ou du texte libre s'affiche tel quel ; vide →
+   « Tarif au salon ». */
+function fmtPrice(p){
+  const t = String(p==null ? '' : p).trim();
+  if(!t) return 'Tarif au salon';
+  if(t.indexOf('€')!==-1) return t;
+  if(/^\d+(?:[.,]\d{1,2})?$/.test(t)) return t+' €';
+  return t;
+}
 
 /* ---------- Moteur de disponibilité (repris de Sua Hair) ---------- */
 function openRanges(iso){
@@ -747,7 +788,7 @@ function staffFree(iso, staff, start, duration, ignoreId){
     overlaps(start,end,a.start,a.start+a.duration));
 }
 function freeStaffFor(iso, start, duration, ignoreId){
-  return STAFF.filter(s=>staffFree(iso,s,start,duration,ignoreId));
+  return TEAM.activeNames().filter(s=>staffFree(iso,s,start,duration,ignoreId));
 }
 function availableSlots(iso, duration, staffChoice, ignoreId){
   const ranges = openRanges(iso);
@@ -797,7 +838,7 @@ function renderServices(){
   const list = DB.services().filter(s=>s.active);
   $('#servicesList').innerHTML = list.map(s=>
     '<article class="svc" data-cat="'+s.category+'"><div class="cat-lbl">'+s.category+'</div><h3>'+s.name+'</h3>'+
-    '<div class="meta"><span class="duree">⏱ '+s.duration+' min</span><span class="tarif">'+(s.price? s.price : 'Tarif au salon')+'</span></div></article>'
+    '<div class="meta"><span class="duree">⏱ '+s.duration+' min</span><span class="tarif">'+fmtPrice(s.price)+'</span></div></article>'
   ).join('') || '<p style="color:var(--muted)">Aucune prestation active pour le moment.</p>';
 }
 function renderHours(){
@@ -836,7 +877,7 @@ function renderBookServices(){
   const list = DB.services().filter(s=>s.active);
   $('#bookServices').innerHTML = list.map(s=>
     '<button type="button" class="pick'+(W.services.has(s.id)?' sel':'')+'" data-id="'+s.id+'">'+
-    '<span class="nm">'+s.name+'<small>'+s.category+' · '+s.duration+' min · '+(s.price? s.price : 'Tarif au salon')+'</small></span>'+
+    '<span class="nm">'+s.name+'<small>'+s.category+' · '+s.duration+' min · '+fmtPrice(s.price)+'</small></span>'+
     '<span class="ck">'+(W.services.has(s.id)?'✓':'')+'</span></button>'
   ).join('');
   $$('#bookServices .pick').forEach(b=>b.addEventListener('click',()=>{
@@ -850,7 +891,10 @@ function renderBookServices(){
   $('#toStep2').disabled = W.services.size===0;
 }
 function renderStaff(){
-  const opts = [{v:'any',l:'Sans préférence'},{v:'Maëva',l:'Maëva'},{v:'Collègue',l:'Collègue'}];
+  // Choix de la coiffeuse : membres ACTIFS du store équipe + « Sans préférence ».
+  // Si la coiffeuse précédemment choisie a été désactivée, on retombe sur « Sans préférence ».
+  if(W.staff!=='any' && !TEAM.actives().some(m=>m.name===W.staff)) W.staff = 'any';
+  const opts = [{v:'any',l:'Sans préférence'}].concat(TEAM.actives().map(m=>({v:m.name, l:m.name})));
   $('#staffSeg').innerHTML = opts.map(o=>'<button type="button" data-v="'+o.v+'" class="'+(W.staff===o.v?'sel':'')+'">'+o.l+'</button>').join('');
   $$('#staffSeg button').forEach(b=>b.addEventListener('click',()=>{ W.staff=b.dataset.v; W.slot=null; renderStaff(); renderDates(); }));
 }

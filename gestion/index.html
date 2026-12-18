@@ -130,6 +130,13 @@ main{max-width:1180px;margin:0 auto;padding:22px 16px calc(var(--sb) + 40px)}
 .svc-row .sw{display:flex;align-items:center;gap:6px;font-weight:600}
 .svc-field{display:flex;flex-direction:column;gap:4px;min-width:0}
 .svc-field>span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--or);font-weight:700}
+/* ---------- Équipe ---------- */
+.team-row{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:end;border:1px solid var(--ligne);border-radius:14px;padding:12px;margin-bottom:10px;background:var(--noir2)}
+.team-row input{width:100%;background:var(--noir);border:1.5px solid rgba(201,162,75,.3);border-radius:10px;padding:10px;color:var(--creme)}
+.team-row .sw{display:flex;align-items:center;gap:6px;font-weight:600;padding-bottom:10px}
+.team-add{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end}
+.team-add input{width:100%;background:var(--noir);border:1.5px solid rgba(201,162,75,.3);border-radius:10px;padding:10px;color:var(--creme)}
+@media (max-width:720px){.team-row{grid-template-columns:1fr auto}.team-row [data-team-del]{grid-column:1/-1;justify-self:end}}
 .photo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin-top:12px}
 .photo-thumb{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--ligne);aspect-ratio:4/5;background:var(--noir)}
 .photo-thumb img{width:100%;height:100%;object-fit:cover;display:block}
@@ -285,6 +292,7 @@ footer{max-width:1180px;margin:0 auto;padding:0 16px calc(var(--sb) + 26px);colo
       <button class="tab on" data-view="today" type="button">Aujourd’hui</button>
       <button class="tab" data-view="rdv" type="button">Rendez-vous</button>
       <button class="tab" data-view="clients" type="button">Clientes</button>
+      <button class="tab" data-view="equipe" type="button">Équipe</button>
       <button class="tab" data-view="prestations" type="button">Prestations</button>
       <button class="tab" data-view="stats" type="button">Statistiques</button>
       <button class="tab" data-view="reglages" type="button">Réglages</button>
@@ -307,6 +315,7 @@ footer{max-width:1180px;margin:0 auto;padding:0 16px calc(var(--sb) + 26px);colo
       <button class="tab on" data-view="today" type="button">Aujourd’hui</button>
       <button class="tab" data-view="rdv" type="button">Rendez-vous</button>
       <button class="tab" data-view="clients" type="button">Clientes</button>
+      <button class="tab" data-view="equipe" type="button">Équipe</button>
       <button class="tab" data-view="prestations" type="button">Prestations</button>
       <button class="tab" data-view="stats" type="button">Statistiques</button>
       <button class="tab" data-view="reglages" type="button">Réglages</button>
@@ -346,6 +355,22 @@ footer{max-width:1180px;margin:0 auto;padding:0 16px calc(var(--sb) + 26px);colo
       <p class="sub">Fiches clientes, historique et carte fidélité : 10 prestations terminées = 1 offerte.</p>
       <div class="toolbar"><input type="search" id="clientSearch" placeholder="Rechercher une cliente…"></div>
       <div id="clientList"></div>
+    </section>
+
+    <!-- Équipe -->
+    <section class="view" id="view-equipe">
+      <h2>Équipe</h2>
+      <p class="sub">Les coiffeuses du salon : renommez, activez ou désactivez, ajoutez ou supprimez. Seules les coiffeuses actives apparaissent dans le planning et sont proposées à la réservation côté clientes. Un renommage se répercute sur les rendez-vous existants.</p>
+      <div id="teamList"></div>
+      <div class="card">
+        <h3 style="margin:0 0 12px">Ajouter une coiffeuse</h3>
+        <div class="team-add">
+          <div class="svc-field"><span>Nom</span><input id="newTeamName" placeholder="Prénom de la coiffeuse"></div>
+          <button class="btn gold small" id="addTeam" type="button">Ajouter</button>
+        </div>
+      </div>
+      <button class="btn gold" id="saveTeam" type="button">Enregistrer l’équipe</button>
+      <div class="msg" id="teamMsg"></div>
     </section>
 
     <!-- Prestations -->
@@ -442,9 +467,13 @@ const LS_KEYS = {
   appointments: 'maevaWeb.appointments.v2',
   settings: 'maevaWeb.settings.v2',
   myPhone: 'maevaWeb.myPhone.v2',
-  photos: 'maevaWeb.photos.v1'
+  photos: 'maevaWeb.photos.v1',
+  team: 'maevaWeb.team.v1'
 };
-const STAFF = ['Maëva', 'Collègue'];
+/* Équipe du salon : STAFF n'est plus une constante codée en dur — c'est la
+   liste des membres ACTIFS du store partagé maevaWeb.team.v1 (onglet
+   Équipe), recalculée à chaque rendu par refreshStaff(). */
+let STAFF = [];
 const DAY_NAMES = ['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
 const STATUSES = [
   {k:'pending', l:'En attente'}, {k:'confirmed', l:'Confirmé'}, {k:'arrived', l:'Arrivée'},
@@ -462,6 +491,20 @@ function fmtDate(iso){ const d=parseISO(iso); return DAY_NAMES[d.getDay()]+' '+d
 function normPhone(p){ return (p||'').replace(/\D/g,''); }
 function esc(s){ return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
+/* ---------- Équipe du salon (store partagé maevaWeb.team.v1) ----------
+   Tableau de membres {id, name, active} réglé dans l'onglet Équipe.
+   Identifiants stables 'maeva' et 'collegue'. Les rendez-vous portent le
+   NOM de la coiffeuse (staff / requestedStaff) : la résolution membre ↔
+   rendez-vous se fait par nom, et un renommage enregistré ici migre les
+   rendez-vous existants vers le nouveau nom (voir le bouton Enregistrer
+   de l'onglet Équipe) — les données de démonstration continuent donc de
+   fonctionner sans conversion. */
+function defaultTeam(){
+  return [
+    {id:'maeva', name:'Maëva', active:true},
+    {id:'collegue', name:'Collègue', active:true}
+  ];
+}
 function defaultServices(){
   return [
     {id:'coupe-femme', name:'Coupe femme', category:'Coupe', duration:45, price:'', active:true},
@@ -537,6 +580,12 @@ const DB = {
   saveServices(v){ DB.write(LS_KEYS.services, v); },
   settings(){ return DB.read(LS_KEYS.settings, defaultSettings); },
   saveSettings(v){ DB.write(LS_KEYS.settings, v); },
+  team(){
+    const v = DB.read(LS_KEYS.team, defaultTeam);
+    if(!Array.isArray(v)) return defaultTeam();
+    return v.filter(m=>m && m.id && m.name).map(m=>({id:String(m.id), name:String(m.name), active:m.active!==false}));
+  },
+  saveTeam(v){ DB.write(LS_KEYS.team, v); },
   photos(){ const v = DB.read(LS_KEYS.photos, ()=>[]); return Array.isArray(v) ? v : []; },
   // Renvoie false si le stockage est plein : l'appelant garde alors l'existant.
   savePhotos(v){ try{ DB.write(LS_KEYS.photos, v); return true; }catch(e){ return false; } },
@@ -550,6 +599,18 @@ const DB = {
     if(a){ a.status = status; DB.saveAppointments(appts); }
   }
 };
+
+/* Accès unique à l'équipe : membres, membres actifs, nom par id.
+   STAFF (utilisé par le planning et les statistiques) est recalculé par
+   refreshStaff() à chaque rendu depuis les membres ACTIFS du store. */
+const TEAM = {
+  all(){ return DB.team(); },
+  actives(){ return DB.team().filter(m=>m.active); },
+  activeNames(){ return TEAM.actives().map(m=>m.name); },
+  nameById(id){ const m = DB.team().find(m=>m.id===id); return m ? m.name : null; },
+  memberForName(name){ return DB.team().find(m=>m.name===name) || null; }
+};
+function refreshStaff(){ STAFF = TEAM.activeNames(); }
 const $ = sel => document.querySelector(sel);
 const $$ = sel => Array.from(document.querySelectorAll(sel));
 function showMsg(el, txt, ok){ el.textContent=txt; el.className='msg '+(ok?'ok':'err'); }
@@ -597,6 +658,7 @@ function ensureDemoData(){
   const checks = [
     [LS_KEYS.appointments, seedAppointments, v=>Array.isArray(v)],
     [LS_KEYS.services, defaultServices, v=>Array.isArray(v) && v.length>0],
+    [LS_KEYS.team, defaultTeam, v=>Array.isArray(v) && v.length>0 && v.every(m=>m && m.id && m.name)],
     [LS_KEYS.settings, defaultSettings, v=>!!(v && v.hours && typeof v.hours==='object')]
   ];
   checks.forEach(([key, gen, isValid])=>{
@@ -625,7 +687,8 @@ function showView(name){
 $$('#tabs .tab').forEach(t=>t.addEventListener('click',()=>showView(t.dataset.view)));
 $$('#sideNav .tab').forEach(t=>t.addEventListener('click',()=>showView(t.dataset.view)));
 function renderAll(){
-  renderToday(); renderRdv(); renderClients(); renderServicesForm(); renderSettings(); renderStats();
+  refreshStaff();
+  renderToday(); renderRdv(); renderClients(); renderTeamForm(); renderServicesForm(); renderSettings(); renderStats();
 }
 
 /* ---------- Vue Aujourd'hui : planning en grille ---------- */
@@ -633,6 +696,7 @@ const TL_START = 540, TL_END = 1080, TL_PX = 0.72; // 9 h → 18 h
 const TL_PAD = 14; // marge verticale : les libellés d'heures sont centrés sur leur trait (translateY(-50%)),
 // sans cette marge le 09:00 en haut et le 18:00 en bas sortaient de la grille et étaient tronqués.
 function renderToday(){
+  refreshStaff(); // colonnes du planning = membres ACTIFS du store équipe
   const iso = $('#todayDate').value || todayISO();
   $('#todayDate').value = iso;
   $('#todayTitle').textContent = iso===todayISO() ? 'Aujourd’hui — '+fmtDate(iso) : fmtDate(iso);
@@ -662,6 +726,15 @@ function renderToday(){
     html += '<div class="tl-body" style="height:'+height+'px;grid-row:2">'+col+'</div>';
   });
   $('#timeline').innerHTML = html;
+  // Nombre de colonnes variable selon l'équipe : la grille CSS prévoit 2
+  // coiffeuses ; on ajuste le gabarit en ligne (largeur de la colonne des
+  // heures selon le point de rupture, puis une colonne par membre actif)
+  // et on autorise le défilement horizontal au-delà de 2 coiffeuses.
+  const tlEl = $('#timeline');
+  const tlHw = window.matchMedia('(min-width:1024px)').matches ? 72 : 42;
+  tlEl.style.gridTemplateColumns = tlHw+'px' + STAFF.map(()=>' 1fr').join('');
+  tlEl.style.minWidth = STAFF.length>2 ? (tlHw + STAFF.length*150)+'px' : '';
+  tlEl.parentElement.style.overflowX = STAFF.length>2 ? 'auto' : '';
   $$('#timeline [data-blk]').forEach(b=>b.addEventListener('click',()=>{
     const a = DB.appointments().find(x=>x.id===b.dataset.blk);
     if(a) renderDayDetail(a);
@@ -714,7 +787,18 @@ $('#todayDate').addEventListener('change', renderToday);
 $('#todayBtn').addEventListener('click', ()=>{ $('#todayDate').value = todayISO(); renderToday(); });
 
 /* ---------- Rendez-vous : liste jour / semaine ---------- */
+function syncRdvStaffOptions(){
+  // Le filtre « coiffeuse » de la liste suit l'équipe du store (membres
+  // actifs ou non : les rendez-vous passés d'un membre désactivé restent
+  // filtrables), en conservant la sélection en cours si elle existe encore.
+  const sel = $('#rdvStaff');
+  const cur = sel.value;
+  const names = DB.team().map(m=>m.name);
+  sel.innerHTML = '<option value="">Toutes les coiffeuses</option>' + names.map(n=>'<option value="'+esc(n)+'">'+esc(n)+'</option>').join('');
+  if(names.indexOf(cur)!==-1) sel.value = cur;
+}
 function renderRdv(){
+  syncRdvStaffOptions();
   const base = $('#rdvDate').value || todayISO();
   $('#rdvDate').value = base;
   const mode = $('#rdvMode').value, staff = $('#rdvStaff').value, q = ($('#rdvSearch').value||'').toLowerCase();
@@ -770,6 +854,88 @@ function renderClients(){
   }));
 }
 $('#clientSearch').addEventListener('input', renderClients);
+
+/* ---------- Équipe : édition (store partagé maevaWeb.team.v1) ---------- */
+function renderTeamForm(){
+  const list = DB.team();
+  $('#teamList').innerHTML = list.length ? list.map((m,i)=>
+    '<div class="team-row" data-i="'+i+'">'+
+    '<div class="svc-field"><span>Nom</span><input data-tf="name" value="'+esc(m.name)+'" aria-label="Nom de la coiffeuse"></div>'+
+    '<label class="sw"><input data-tf="active" type="checkbox" '+(m.active?'checked':'')+'> Active</label>'+
+    '<button class="btn danger small" data-team-del="'+i+'" type="button" title="Supprimer ce membre de l’équipe">Supprimer</button>'+
+    '</div>'
+  ).join('') : '<div class="empty">Aucun membre dans l’équipe.</div>';
+  // Suppression : on part des valeurs affichées (collectTeam) pour ne pas
+  // perdre les modifications non enregistrées des autres lignes.
+  $$('#teamList [data-team-del]').forEach(b=>b.addEventListener('click',()=>{
+    const idx = Number(b.dataset.teamDel);
+    const list2 = collectTeam();
+    const target = list2[idx];
+    if(!target) return;
+    // Garde-fou : jamais supprimer la dernière coiffeuse ACTIVE.
+    if(target.active && list2.filter(m=>m.active).length<=1){
+      showMsg($('#teamMsg'),'Impossible de supprimer « '+target.name+' » : c’est la dernière coiffeuse active. Ajoutez ou activez d’abord une autre coiffeuse.', false);
+      return;
+    }
+    const nRdv = DB.appointments().filter(a=>a.staff===target.name || a.requestedStaff===target.name).length;
+    let txt = 'Supprimer définitivement « '+target.name+' » de l’équipe ?\nElle ne sera plus proposée à la réservation.';
+    if(nRdv) txt += '\nAttention : '+nRdv+' rendez-vous portent son nom — ils resteront affichés dans l’historique.';
+    if(!confirm(txt)) return;
+    list2.splice(idx,1);
+    DB.saveTeam(list2);
+    refreshStaff();
+    renderAll();
+    showMsg($('#teamMsg'),'« '+target.name+' » a été retirée de l’équipe.', true);
+  }));
+}
+function collectTeam(){
+  return $$('#teamList .team-row').map((row,i)=>{
+    const old = DB.team()[i];
+    if(!old) return null;
+    return { id: old.id,
+      name: row.querySelector('[data-tf="name"]').value.trim() || old.name,
+      active: row.querySelector('[data-tf="active"]').checked };
+  }).filter(Boolean);
+}
+$('#saveTeam').addEventListener('click',()=>{
+  const before = DB.team();
+  const list = collectTeam();
+  // Garde-fou : il doit rester au moins une coiffeuse active.
+  if(!list.some(m=>m.active)){
+    showMsg($('#teamMsg'),'Il faut au moins une coiffeuse active dans l’équipe.', false);
+    renderTeamForm();
+    return;
+  }
+  // Renommages (même id, nom différent) : les rendez-vous portent des noms,
+  // on les migre vers le nouveau nom pour que planning, listes et choix
+  // clientes affichent partout le nouveau nom sans perdre l'historique.
+  const renames = {};
+  list.forEach(m=>{ const old = before.find(x=>x.id===m.id); if(old && old.name!==m.name) renames[old.name] = m.name; });
+  DB.saveTeam(list);
+  if(Object.keys(renames).length){
+    const appts = DB.appointments();
+    let touched = false;
+    appts.forEach(a=>{
+      if(renames[a.staff]){ a.staff = renames[a.staff]; touched = true; }
+      if(renames[a.requestedStaff]){ a.requestedStaff = renames[a.requestedStaff]; touched = true; }
+    });
+    if(touched) DB.saveAppointments(appts);
+  }
+  refreshStaff();
+  renderAll();
+  showMsg($('#teamMsg'),'Équipe enregistrée — planning et site clientes sont à jour.', true);
+});
+$('#addTeam').addEventListener('click',()=>{
+  const name = $('#newTeamName').value.trim();
+  if(!name){ return; }
+  const list = DB.team();
+  list.push({ id:'team-'+Date.now(), name, active:true });
+  DB.saveTeam(list);
+  $('#newTeamName').value = '';
+  refreshStaff();
+  renderAll();
+  showMsg($('#teamMsg'),'Coiffeuse « '+name+' » ajoutée à l’équipe.', true);
+});
 
 /* ---------- Prestations : édition ---------- */
 function renderServicesForm(){
