@@ -125,9 +125,15 @@ main{max-width:1180px;margin:0 auto;padding:22px 16px calc(var(--sb) + 40px)}
 .hist p{margin:3px 0;color:var(--creme2);font-size:15px}
 
 /* ---------- Prestations & réglages ---------- */
-.svc-row{display:grid;grid-template-columns:1.4fr .7fr 1fr .6fr auto;gap:10px;align-items:center;border:1px solid var(--ligne);border-radius:14px;padding:12px;margin-bottom:10px;background:var(--noir2)}
+.svc-row{display:grid;grid-template-columns:1.4fr .7fr 1fr .9fr auto auto;gap:10px;align-items:center;border:1px solid var(--ligne);border-radius:14px;padding:12px;margin-bottom:10px;background:var(--noir2)}
 .svc-row input,.svc-row select{width:100%;background:var(--noir);border:1.5px solid rgba(201,162,75,.3);border-radius:10px;padding:10px;color:var(--creme)}
 .svc-row .sw{display:flex;align-items:center;gap:6px;font-weight:600}
+.svc-field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.svc-field>span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--or);font-weight:700}
+.photo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin-top:12px}
+.photo-thumb{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--ligne);aspect-ratio:4/5;background:var(--noir)}
+.photo-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.photo-thumb button{position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:50%;border:1px solid #8a3434;background:rgba(20,10,10,.85);color:#F3C1C1;font-size:15px;line-height:1;cursor:pointer}
 @media (max-width:720px){.svc-row{grid-template-columns:1fr 1fr}}
 .set-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
 .set-grid .card{margin:0}
@@ -350,10 +356,10 @@ footer{max-width:1180px;margin:0 auto;padding:0 16px calc(var(--sb) + 26px);colo
       <div class="card">
         <h3 style="margin:0 0 12px">Ajouter une prestation</h3>
         <div class="svc-row" style="border:none;padding:0;background:transparent">
-          <input id="newSvcName" placeholder="Nom de la prestation">
-          <input id="newSvcDur" type="number" min="5" step="5" placeholder="Durée (min)">
-          <input id="newSvcCat" placeholder="Catégorie">
-          <input id="newSvcPrice" placeholder="Tarif (optionnel)">
+          <div class="svc-field"><span>Nom</span><input id="newSvcName" placeholder="Nom de la prestation"></div>
+          <div class="svc-field"><span>Durée (min)</span><input id="newSvcDur" type="number" min="5" step="5" placeholder="Durée (min)"></div>
+          <div class="svc-field"><span>Catégorie</span><input id="newSvcCat" placeholder="Catégorie"></div>
+          <div class="svc-field"><span>Tarif — optionnel</span><input id="newSvcPrice" placeholder="Vide = « Tarif au salon »"></div>
           <button class="btn gold small" id="addSvc" type="button">Ajouter</button>
         </div>
       </div>
@@ -369,6 +375,15 @@ footer{max-width:1180px;margin:0 auto;padding:0 16px calc(var(--sb) + 26px);colo
         <h3 style="margin:0 0 6px">📞 À rappeler — rendez-vous de demain</h3>
         <p style="color:var(--muted);margin:0 0 12px">Les clientes à appeler pour confirmer leur rendez-vous du lendemain.</p>
         <div id="remindList"></div>
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 6px">🖼 Photos de la galerie</h3>
+        <p style="color:var(--muted);margin:0 0 6px">Ajoutez les photos du salon : elles s’affichent dans la galerie du site clientes, à la place des emplacements d’attente. Chaque photo est réduite (max 1 200 px de large) avant enregistrement.</p>
+        <p style="color:var(--muted);margin:0 0 12px">Photos enregistrées sur cet appareil (version de démonstration).</p>
+        <label class="btn gold small" for="photoInput" style="cursor:pointer">Ajouter des photos</label>
+        <input id="photoInput" type="file" accept="image/*" multiple hidden>
+        <div class="photo-grid" id="photoGrid"></div>
+        <div class="msg" id="photoMsg"></div>
       </div>
       <div class="set-grid">
         <div class="card">
@@ -394,7 +409,7 @@ footer{max-width:1180px;margin:0 auto;padding:0 16px calc(var(--sb) + 26px);colo
         </div>
         <div class="card">
           <h3 style="margin:0 0 12px">Données de démonstration</h3>
-          <p style="color:var(--muted);margin:0 0 12px">Réinitialise les prestations, horaires et rendez-vous d’exemple partagés avec le site clientes.</p>
+          <p style="color:var(--muted);margin:0 0 12px">Réinitialise les prestations, horaires et rendez-vous d’exemple partagés avec le site clientes. Les photos de la galerie sont conservées.</p>
           <button class="btn danger small" id="resetDemo" type="button">Tout réinitialiser (démo)</button>
         </div>
       </div>
@@ -426,7 +441,8 @@ const LS_KEYS = {
   services: 'maevaWeb.services.v2',
   appointments: 'maevaWeb.appointments.v2',
   settings: 'maevaWeb.settings.v2',
-  myPhone: 'maevaWeb.myPhone.v2'
+  myPhone: 'maevaWeb.myPhone.v2',
+  photos: 'maevaWeb.photos.v1'
 };
 const STAFF = ['Maëva', 'Collègue'];
 const DAY_NAMES = ['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
@@ -521,6 +537,9 @@ const DB = {
   saveServices(v){ DB.write(LS_KEYS.services, v); },
   settings(){ return DB.read(LS_KEYS.settings, defaultSettings); },
   saveSettings(v){ DB.write(LS_KEYS.settings, v); },
+  photos(){ const v = DB.read(LS_KEYS.photos, ()=>[]); return Array.isArray(v) ? v : []; },
+  // Renvoie false si le stockage est plein : l'appelant garde alors l'existant.
+  savePhotos(v){ try{ DB.write(LS_KEYS.photos, v); return true; }catch(e){ return false; } },
   appointments(){ return DB.read(LS_KEYS.appointments, seedAppointments); },
   saveAppointments(v){ DB.write(LS_KEYS.appointments, v); },
   serviceById(id){ return DB.services().find(s=>s.id===id); },
@@ -757,13 +776,28 @@ function renderServicesForm(){
   const list = DB.services();
   $('#svcList').innerHTML = list.map((s,i)=>
     '<div class="svc-row" data-i="'+i+'">'+
-    '<input data-f="name" value="'+esc(s.name)+'" aria-label="Nom">'+
-    '<input data-f="duration" type="number" min="5" step="5" value="'+s.duration+'" aria-label="Durée en minutes">'+
-    '<input data-f="category" value="'+esc(s.category)+'" aria-label="Catégorie">'+
-    '<input data-f="price" value="'+esc(s.price||'')+'" placeholder="Tarif (vide = au salon)" aria-label="Tarif">'+
+    '<div class="svc-field"><span>Nom</span><input data-f="name" value="'+esc(s.name)+'" aria-label="Nom"></div>'+
+    '<div class="svc-field"><span>Durée (min)</span><input data-f="duration" type="number" min="5" step="5" value="'+s.duration+'" aria-label="Durée en minutes"></div>'+
+    '<div class="svc-field"><span>Catégorie</span><input data-f="category" value="'+esc(s.category)+'" aria-label="Catégorie"></div>'+
+    '<div class="svc-field"><span>Tarif — vide = « au salon »</span><input data-f="price" value="'+esc(s.price||'')+'" placeholder="Tarif libre" aria-label="Tarif"></div>'+
     '<label class="sw"><input data-f="active" type="checkbox" '+(s.active?'checked':'')+'> Active</label>'+
+    '<button class="btn danger small" data-del="'+i+'" type="button" title="Supprimer cette prestation">Supprimer</button>'+
     '</div>'
   ).join('');
+  // Suppression d'une prestation : on part des valeurs actuellement affichées
+  // (collectServices) pour ne pas perdre les modifications non enregistrées
+  // des autres lignes, on demande confirmation, puis on enregistre tout de suite.
+  $$('#svcList [data-del]').forEach(b=>b.addEventListener('click',()=>{
+    const idx = Number(b.dataset.del);
+    const list2 = collectServices();
+    const target = list2[idx];
+    if(!target) return;
+    if(!confirm('Supprimer définitivement la prestation « '+target.name+' » ?\nElle ne s’affichera plus côté clientes.')) return;
+    list2.splice(idx,1);
+    DB.saveServices(list2);
+    renderServicesForm();
+    showMsg($('#svcMsg'),'Prestation « '+target.name+' » supprimée.', true);
+  }));
 }
 function collectServices(){
   return $$('#svcList .svc-row').map((row,i)=>{
@@ -816,7 +850,67 @@ function renderSettings(){
   }));
   $('#codeSetting').value = st.demoCode || '1111';
   renderReminders();
+  renderPhotos();
 }
+
+/* ---------- Réglages : photos de la galerie (store partagé maevaWeb.photos.v1) ---------- */
+function renderPhotos(){
+  const photos = DB.photos();
+  $('#photoGrid').innerHTML = photos.length ? photos.map((src,i)=>
+    '<div class="photo-thumb"><img src="'+src+'" alt="Photo du salon '+(i+1)+'"><button type="button" data-photo-del="'+i+'" title="Supprimer cette photo" aria-label="Supprimer cette photo">×</button></div>'
+  ).join('') : '<p style="color:var(--muted)">Aucune photo pour le moment — la galerie clientes affiche les emplacements d’attente.</p>';
+  $$('#photoGrid [data-photo-del]').forEach(b=>b.addEventListener('click',()=>{
+    const list = DB.photos();
+    list.splice(Number(b.dataset.photoDel),1);
+    if(DB.savePhotos(list)){
+      renderPhotos();
+      showMsg($('#photoMsg'),'Photo supprimée — la galerie clientes est à jour.', true);
+    } else {
+      showMsg($('#photoMsg'),'Stockage plein sur cet appareil : suppression non enregistrée.', false);
+    }
+  }));
+}
+// Réduit une image à 1 200 px de large max, ré-encodée en JPEG qualité 0,82 :
+// indispensable pour tenir dans le quota du localStorage (données locales, démo).
+function resizePhoto(file){
+  return new Promise((resolve,reject)=>{
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = ()=>{
+      URL.revokeObjectURL(url);
+      const MAXW = 1200;
+      const scale = Math.min(1, MAXW / (img.naturalWidth||MAXW));
+      const w = Math.max(1, Math.round((img.naturalWidth||MAXW)*scale));
+      const h = Math.max(1, Math.round((img.naturalHeight||MAXW)*scale));
+      const canvas = document.createElement('canvas');
+      canvas.width = w; canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0,0,w,h);
+      ctx.drawImage(img,0,0,w,h);
+      resolve(canvas.toDataURL('image/jpeg', 0.82));
+    };
+    img.onerror = ()=>{ URL.revokeObjectURL(url); reject(new Error('image illisible')); };
+    img.src = url;
+  });
+}
+$('#photoInput').addEventListener('change', async e=>{
+  const files = Array.from(e.target.files||[]);
+  e.target.value = '';
+  if(!files.length) return;
+  const added = [];
+  for(const f of files){
+    if(!f.type || f.type.indexOf('image/')!==0) continue;
+    try{ added.push(await resizePhoto(f)); }catch(err){ /* image illisible : ignorée */ }
+  }
+  if(!added.length){ showMsg($('#photoMsg'),'Aucune image lisible dans la sélection.', false); return; }
+  // Garde quota : si l'écriture échoue, on n'écrase pas l'existant et on le dit clairement.
+  if(DB.savePhotos(DB.photos().concat(added))){
+    renderPhotos();
+    showMsg($('#photoMsg'), added.length+' photo(s) ajoutée(s) — la galerie clientes est à jour.', true);
+  } else {
+    showMsg($('#photoMsg'),'Stockage plein sur cet appareil : photo(s) non enregistrée(s), la galerie actuelle est conservée. Supprimez d’anciennes photos puis réessayez.', false);
+  }
+});
 function renderReminders(){
   const tomorrow = addDays(todayISO(),1);
   const list = DB.appointments().filter(a=>a.date===tomorrow && (a.status==='pending' || a.status==='confirmed'))
@@ -849,7 +943,7 @@ $('#saveCode').addEventListener('click',()=>{
 });
 $('#resetDemo').addEventListener('click',()=>{
   if(!confirm('Réinitialiser toutes les données de démonstration (prestations, horaires, rendez-vous) ?')) return;
-  Object.values(LS_KEYS).forEach(k=>localStorage.removeItem(k));
+  Object.entries(LS_KEYS).forEach(([name,k])=>{ if(name!=='photos') localStorage.removeItem(k); }); // les photos de la galerie sont conservées
   renderAll();
 });
 

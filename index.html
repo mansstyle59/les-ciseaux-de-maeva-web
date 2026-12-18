@@ -159,6 +159,9 @@ section.bloc[id],.hero[id]{scroll-margin-top:88px}
 .tile.t4{background:linear-gradient(210deg,#6B551F,#241B0E)}
 .tile.t5{background:linear-gradient(170deg,#463619,#150F08)}
 .tile.t6{background:linear-gradient(190deg,#33270F,#1A1409)}
+.tile.photo{padding:0}
+.tile.photo::after{display:none}
+.tile.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 
 /* ---------- Infos ---------- */
 .infos{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
@@ -521,8 +524,8 @@ footer .flogo-img{display:block;width:200px;max-width:70vw;height:auto;margin:0 
 </section>
 
 <section class="bloc reveal" id="galerie">
-  <div class="sec-head"><div class="kicker">Galerie</div><h2>Le salon en images</h2><p>Les photos du salon arriveront bientôt.</p></div>
-  <div class="gal">
+  <div class="sec-head"><div class="kicker">Galerie</div><h2>Le salon en images</h2><p id="galSub">Les photos du salon arriveront bientôt.</p></div>
+  <div class="gal" id="galGrid">
     <div class="tile t1">L’espace coupe</div>
     <div class="tile t2">L’espace couleur</div>
     <div class="tile t3">Le bac &amp; soin</div>
@@ -623,7 +626,8 @@ const LS_KEYS = {
   services: 'maevaWeb.services.v2',
   appointments: 'maevaWeb.appointments.v2',
   settings: 'maevaWeb.settings.v2',
-  myPhone: 'maevaWeb.myPhone.v2'
+  myPhone: 'maevaWeb.myPhone.v2',
+  photos: 'maevaWeb.photos.v1'
 };
 const STAFF = ['Maëva', 'Collègue'];
 const DAY_NAMES = ['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
@@ -717,6 +721,7 @@ const DB = {
   write(key, value){ localStorage.setItem(key, JSON.stringify(value)); },
   services(){ return DB.read(LS_KEYS.services, defaultServices); },
   saveServices(v){ DB.write(LS_KEYS.services, v); },
+  photos(){ const v = DB.read(LS_KEYS.photos, ()=>[]); return Array.isArray(v) ? v : []; },
   settings(){ return DB.read(LS_KEYS.settings, defaultSettings); },
   saveSettings(v){ DB.write(LS_KEYS.settings, v); },
   appointments(){ return DB.read(LS_KEYS.appointments, seedAppointments); },
@@ -1032,9 +1037,20 @@ $('#mySearch').addEventListener('click', renderMyAppointments);
   setTimeout(()=>$('#preloader').classList.add('hide'),2600);
 })();
 
+/* ---------- Galerie : photos ajoutées depuis l'espace gestion ---------- */
+function renderGallery(){
+  const photos = DB.photos();
+  if(!photos.length) return; // aucune photo réglée : on garde les emplacements « arriveront bientôt »
+  $('#galSub').textContent = 'Des photos réelles du salon.';
+  $('#galGrid').innerHTML = photos.map((src,i)=>
+    '<div class="tile photo"><img src="'+src+'" alt="Photo du salon '+(i+1)+'" loading="lazy"></div>'
+  ).join('');
+}
+
 /* ---------- Démarrage ---------- */
 renderCategories();
 renderServices();
+renderGallery();
 renderHours();
 renderBookServices();
 renderNextSlots();
