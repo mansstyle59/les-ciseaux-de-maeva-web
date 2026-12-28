@@ -36,7 +36,7 @@ section{padding:84px 5vw;max-width:1180px;margin:0 auto}
 .hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:130px 5vw 70px;background:radial-gradient(ellipse at 50% 0%,rgba(201,163,92,.22),transparent 55%),linear-gradient(rgba(10,8,6,.55),rgba(10,8,6,.85)),url(assets/hero-modele1.jpg) center/cover;position:relative}
 .hero .logo{width:150px;height:150px;object-fit:cover;border-radius:50%;border:3px solid var(--or);box-shadow:0 0 0 8px rgba(201,163,92,.15),0 0 60px rgba(201,163,92,.55);margin-bottom:26px}
 .eyebrow{letter-spacing:.45em;text-transform:uppercase;color:var(--or2);font-size:.75rem;margin-bottom:14px}
-.hero h1{font-size:clamp(2.6rem,7vw,5.2rem);line-height:1.02;font-weight:900;background:linear-gradient(120deg,#f6dd9a,#c9a35c 45%,#fff2cf 70%,#a8823c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1{font-size:clamp(2.6rem,7vw,5.2rem);line-height:1.02;font-weight:900;color:#e8c97a;text-shadow:0 2px 26px rgba(201,163,92,.45)}
 .hero h1 .ltr{display:inline-block;opacity:0;transform:translateY(26px) rotate(4deg);animation:rise .7s forwards}
 @keyframes rise{to{opacity:1;transform:none}}
 .hero p{max-width:640px;color:#e6dcc4;font-size:1.12rem;margin:18px auto 30px;font-weight:300}
@@ -243,7 +243,7 @@ function filtrer(c){filtre=c;afficherServices()}
 afficherServices();
 /* Réservation en 4 étapes, avec anti-chevauchement par coiffeuse */
 var resa={service:null,staff:'Maëva',date:null,start:null,nom:'',tel:''};var etape=1;
-function ouvrirResa(id){document.getElementById('modal-resa').classList.add('ouvert');document.body.style.overflow='hidden';if(id)choisirPresta(id,true);remplirChoixPresta();allerEtape(1)}
+function ouvrirResa(id){resa.date=null;resa.start=null;document.getElementById('modal-resa').classList.add('ouvert');document.body.style.overflow='hidden';if(id)choisirPresta(id,true);remplirChoixPresta();allerEtape(1)}
 function fermerResa(){document.getElementById('modal-resa').classList.remove('ouvert');document.body.style.overflow=''}
 function choisirPresta(id,silencieux){resa.service=SERVICES.find(function(s){return s.id===id});remplirChoixPresta();if(!silencieux){ouvrirResa()}}
 function remplirChoixPresta(){document.getElementById('choix-presta').innerHTML=SERVICES.map(function(s){return '<button type="button" class="'+(resa.service&&resa.service.id===s.id?'on':'')+'" onclick="choisirPresta(\''+s.id+'\',true)"><span>'+s.name+'</span><span>⏱ '+s.dur+' min · Tarif au salon</span></button>'}).join('')}
